@@ -1,6 +1,3 @@
-## 🍵 AutoMQ vs Other Streaming Platforms
-
-
 <table>
   <tr>
     <th>Feature</th>
