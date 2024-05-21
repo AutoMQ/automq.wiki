@@ -1,3 +1,11 @@
+# Background
+Redesigning streaming systems based on cloud object storage, such as S3, has become an industry consensus. In recent years, numerous innovations based on object storage have emerged within the Apache Kafka ecosystem, including [AutoMQ](https://github.com/AutoMQ/automq)'s shared storage architecture based on EBS and S3, Confluent's [tiered storage](https://docs.confluent.io/platform/current/clusters/tiered-storage.html), Warpstream's '[direct write to S3](directly on top of S3)' architecture, and Redpanda's [shadow indexing](https://redpanda.com/blog/software-engineer-building-tiered-storage). These storage architecture not only significantly reduce costs by migrating data to distributed object storage like S3 but also simplify the architecture of Kafka streaming systems and enhance their elasticity.
+
+Our project, [AutoMQ](https://github.com/AutoMQ/automq), utilizes a shared storage architecture based on S3 and EBS, which has proven to offer exceptional cost-effectiveness and elasticity in cloud environments. In private data centers, this innovative storage architecture can also create Kafka streaming systems with low latency, low cost, high throughput, and ultimate elasticiy. Ceph can serve not only as low-latency block storage but also as a cost-effective object storage service. If you have deployed Ceph in your environment, this tutorial will guide you on how to build a Kafka streaming system in your private data center that offloads storage to Ceph, achieving an optimal balance of latency, cost, and resilience.
+
+> Tips: AutoMQ is a cloud-native fork of Kafka that reinvents Kafka's storage layer with a shared storage architecture. Therefore, you can regard AutoMQ simply as an enhanced Kafka streaming system.
+
+![image](https://github.com/AutoMQ/automq/blob/main/docs/images/automq_vs_kafka.gif)
 
 # AutoMQ Runs on the Ceph Storage System
 AutoMQ utilizes EBS and S3 for storage, while CEPH supports both POSIX and S3 access protocols, making it an ideal storage backend for AutoMQ. Below is a guide for deploying AutoMQ on CEPH.
