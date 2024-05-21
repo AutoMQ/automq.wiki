@@ -1,5 +1,5 @@
 
-# Kafka's Storage-Compute Separation Architecture: Offloading Storage to Ceph
+# AutoMQ Runs on the Ceph Storage System
 AutoMQ utilizes EBS and S3 for storage, while CEPH supports both POSIX and S3 access protocols, making it an ideal storage backend for AutoMQ. Below is a guide for deploying AutoMQ on CEPH.
 
 ### Prerequisites
