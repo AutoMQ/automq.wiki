@@ -1,1 +1,1 @@
-Welcome to the automq wiki!
+Welcome to the AutoMQ wiki!
