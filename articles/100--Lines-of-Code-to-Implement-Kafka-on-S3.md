@@ -35,11 +35,17 @@ Implementing S3 WAL is both a natural progression of the AutoMQ Shared WAL archi
 
 ## S3WAL Benchmark
 AutoMQ has made numerous optimizations to the performance of S3 WAL, particularly its latency performance. In our test scenarios, the average latency for S3 WAL Append is 168ms, with P99 at 296ms.
+
 ![](https://image.automq.com/20250117bot/y7wp71.png)
+
 Kafka Produce request processing latency averages 170ms, with P99 at 346ms.
+
 ![](https://image.automq.com/20250117bot/16juio.png)
+
 The average send latency is 230ms, with P99 at 489ms.
+
 ![](https://image.automq.com/20250117bot/paybao.png)
+
 ## How AutoMQ Achieves S3 WAL with a Few Hundred Lines of Code
 In the AutoMQ GitHub repository, you can find the core stream repository S3Stream[2]. The class com.automq.stream.s3.wal.WriteAheadLog contains the top-level abstraction of the WAL, while the implementation class ObjectWALService includes over 100 lines of implementation code for S3 WAL. In this sense, we have indeed utilized over 100 lines of implementation code along with the existing EBS WAL code infrastructure to fully build AutoMQ on S3.
 
@@ -51,6 +57,6 @@ This article has revealed the core concept of the shared storage architecture ba
 
 ### References
 
-[1]. AutoMQ: https://github.com/AutoMQ/automq
-[2]. S3Stream: https://github.com/AutoMQ/automq/tree/main/s3stream
-[3]. Deploy the direct S3 cluster of AutoMQ: https://docs.automq.com/automq/getting-started/deploy-direct-s3-cluster
+1. [AutoMQ](https://github.com/AutoMQ/automq)
+2. [S3Stream](https://github.com/AutoMQ/automq/tree/main/s3stream)
+3. [Deploy the direct S3 cluster of AutoMQ](https://docs.automq.com/automq/getting-started/deploy-direct-s3-cluster)
