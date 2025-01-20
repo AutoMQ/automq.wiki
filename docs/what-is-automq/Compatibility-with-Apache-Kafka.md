@@ -8,6 +8,8 @@
 
 AutoMQ is a next-generation Apache Kafka® distribution redesigned based on cloud-native concepts. It is compatible with the Apache Kafka® protocol and features. This article provides a detailed overview of the compatibility of different AutoMQ versions.
 
+
+
 ## Apache Kafka® Compatibility Overview
 
 In terms of technical architecture, AutoMQ reuses the compute layer code of Apache Kafka® and only replaces minimal components at the storage layer. This ensures complete compatibility with relevant versions of Apache Kafka®. Applications based on Apache Kafka® can be seamlessly replaced with AutoMQ.
