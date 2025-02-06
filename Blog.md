@@ -1,6 +1,7 @@
 ## AutoMQ Blog
  
  
+* [How to Perform a Performance Test on AutoMQ](https://github.com/automq/automq/wiki/How-to-Perform-a-Performance-Test-on-AutoMQ)
 * [Introducing AutoMQ Table Topic: Seamless Integration with S3 Tables and Iceberg](https://github.com/automq/automq/wiki/Introducing-AutoMQ-Table-Topic:-Seamless-Integration-with-S3-Tables-and-Iceberg)
 * [AutoMQ Officially Achieves SOC 2 Type 1, GDPR, and ISO 27001 Compliance Certification](https://github.com/automq/automq/wiki/AutoMQ-Officially-Achieves-SOC-2-Type-1,-GDPR,-and-ISO-27001-Compliance-Certification)
 * [Asia's GOAT, Poizon uses AutoMQ Kafka to build observability platform for massive data](https://github.com/automq/automq/wiki/Asia's-GOAT,-Poizon-uses-AutoMQ-Kafka-to-build-observability-platform-for-massive-data)
@@ -23,8 +24,8 @@
 * [How to monitor Kafka and AutoMQ](https://github.com/automq/automq/wiki/How-to-monitor-Kafka-and-AutoMQ)
 * [How to use Redpanda Console Manage AutoMQ](https://github.com/automq/automq/wiki/How-to-use-Redpanda-Console-Manage-AutoMQ)
 * [Lnsight: Metadata Management in AutoMQ](https://github.com/automq/automq/wiki/Lnsight:-Metadata-Management-in-AutoMQ)
-* [Challenges of Custom Cache Implementation in Netty-Based Streaming Systems: Memory Fragmentation and OOM Issues](https://github.com/automq/automq/wiki/Challenges-of-Custom-Cache-Implementation-in-Netty-Based-Streaming-Systems:-Memory-Fragmentation-and-OOM-Issues)
 * [Use Kafdrop to Manage AutoMQ](https://github.com/automq/automq/wiki/Use-Kafdrop-to-Manage-AutoMQ)
+* [Challenges of Custom Cache Implementation in Netty-Based Streaming Systems: Memory Fragmentation and OOM Issues](https://github.com/automq/automq/wiki/Challenges-of-Custom-Cache-Implementation-in-Netty-Based-Streaming-Systems:-Memory-Fragmentation-and-OOM-Issues)
 * [How to Monitor AutoMQ Cluster using Guance Cloud](https://github.com/automq/automq/wiki/How-to-Monitor-AutoMQ-Cluster-using-Guance-Cloud)
 * [Deploy AutoMQ on CubeFS](https://github.com/automq/automq/wiki/Deploy-AutoMQ-on-CubeFS)
 * [AutoMQ vs Kafka: An Independent In-Depth Evaluation and Comparison by Xiaohongshu](https://github.com/automq/automq/wiki/AutoMQ-vs-Kafka:-An-Independent-In-Depth-Evaluation-and-Comparison-by-Xiaohongshu)
