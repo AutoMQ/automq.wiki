@@ -1,6 +1,12 @@
 ## AutoMQ Blog
  
  
+* [AutoMQ Kafka: 10x Cost Efficiency via AWS Auto Scaling](https://github.com/automq/automq/wiki/AutoMQ-Kafka:-10x-Cost-Efficiency-via-AWS-Auto-Scaling)
+* [Mastering Message Cleanup with Apache Kafka](https://github.com/automq/automq/wiki/Mastering-Message-Cleanup-with-Apache-Kafka)
+* [Challenges and Solutions for Flink Offset Management During  Kafka Cluster Migration](https://github.com/automq/automq/wiki/Challenges-and-Solutions-for-Flink-Offset-Management-During--Kafka-Cluster-Migration)
+* [Experience AutoMQ Enterprise Edition on EKS at zero cost.](https://github.com/automq/automq/wiki/Experience-AutoMQ-Enterprise-Edition-on-EKS-at-zero-cost.)
+* [How AutoMQ Saves Nearly 100% of Kafka's Cross-AZ Traffic Costs](https://github.com/automq/automq/wiki/How-AutoMQ-Saves-Nearly-100%-of-Kafka's-Cross-AZ-Traffic-Costs)
+* [How does AutoMQ's BYOC mode manage cloud permissions](https://github.com/automq/automq/wiki/How-does-AutoMQ's-BYOC-mode-manage-cloud-permissions)
 * [How to Perform a Performance Test on AutoMQ](https://github.com/automq/automq/wiki/How-to-Perform-a-Performance-Test-on-AutoMQ)
 * [Introducing AutoMQ Table Topic: Seamless Integration with S3 Tables and Iceberg](https://github.com/automq/automq/wiki/Introducing-AutoMQ-Table-Topic:-Seamless-Integration-with-S3-Tables-and-Iceberg)
 * [AutoMQ Officially Achieves SOC 2 Type 1, GDPR, and ISO 27001 Compliance Certification](https://github.com/automq/automq/wiki/AutoMQ-Officially-Achieves-SOC-2-Type-1,-GDPR,-and-ISO-27001-Compliance-Certification)
