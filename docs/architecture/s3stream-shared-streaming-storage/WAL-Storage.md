@@ -108,7 +108,7 @@ Given that AWS's S3 Express and EBS cloud storage can only be distributed within
 
 ## References
 
-\[1\]. How AutoMQ Achieves High-Performance WAL on Bare Metal: https://mp.weixin.qq.com/s/rPBOFyVXbmauj-Yjy-rkbg
+\[1\]. How AutoMQ Achieves High-Performance WAL Based on Raw Devices: https://www.automq.com/blog/principle-analysis-how-automq-implements-high-performance-wal-based-on-raw-devices
 
 \[2\]. Azure Regional EBS: https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy#zone-redundant-storage-for-managed-disks
 
