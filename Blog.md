@@ -1,6 +1,9 @@
 ## AutoMQ Blog
  
  
+* [How do we run Kafka 100% on the object storage ](https://github.com/automq/automq/wiki/How-do-we-run-Kafka-100%-on-the-object-storage-)
+* [How Kafka AI Agents Leverage Real-Time Data for Smart Decision Making](https://github.com/automq/automq/wiki/How-Kafka-AI-Agents-Leverage-Real-Time-Data-for-Smart-Decision-Making)
+* [Understanding Kafka Producer Part 2](https://github.com/automq/automq/wiki/Understanding-Kafka-Producer-Part-2)
 * [AutoMQ & Tinybird: Real-Time User Data Analytics for Precision Marketing](https://github.com/automq/automq/wiki/AutoMQ-&-Tinybird:-Real-Time-User-Data-Analytics-for-Precision-Marketing)
 * [Kafka Exactly Once Semantics Implementation: Idempotence and Transactional Messages](https://github.com/automq/automq/wiki/Kafka-Exactly-Once-Semantics-Implementation:-Idempotence-and-Transactional-Messages)
 * [Understanding Kafka Producer Part 1](https://github.com/automq/automq/wiki/Understanding-Kafka-Producer-Part-1)
