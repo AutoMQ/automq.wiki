@@ -1,7 +1,11 @@
 ## AutoMQ Blog
  
  
+* [AutoMQ: Achieving Auto Partition Reassignment In Kafka Without Cruise Control ](https://github.com/automq/automq/wiki/AutoMQ:-Achieving-Auto-Partition-Reassignment-In-Kafka-Without-Cruise-Control-)
+* [How AutoMQ Reduces Nearly 100% of Kafka Cross-Zone Data Transfer Cost ](https://github.com/automq/automq/wiki/How-AutoMQ-Reduces-Nearly-100%-of-Kafka-Cross-Zone-Data-Transfer-Cost-)
+* [How AutoMQ Saves Nearly 100% of Kafka's Cross-AZ Traffic Costs](https://github.com/automq/automq/wiki/How-AutoMQ-Saves-Nearly-100%-of-Kafka's-Cross-AZ-Traffic-Costs)
 * [How do we run Kafka 100% on the object storage ](https://github.com/automq/automq/wiki/How-do-we-run-Kafka-100%-on-the-object-storage-)
+* [Leveraging Shift Left Architecture with Lakehouse and Data Streaming](https://github.com/automq/automq/wiki/Leveraging-Shift-Left-Architecture-with-Lakehouse-and-Data-Streaming)
 * [How Kafka AI Agents Leverage Real-Time Data for Smart Decision Making](https://github.com/automq/automq/wiki/How-Kafka-AI-Agents-Leverage-Real-Time-Data-for-Smart-Decision-Making)
 * [Understanding Kafka Producer Part 2](https://github.com/automq/automq/wiki/Understanding-Kafka-Producer-Part-2)
 * [AutoMQ & Tinybird: Real-Time User Data Analytics for Precision Marketing](https://github.com/automq/automq/wiki/AutoMQ-&-Tinybird:-Real-Time-User-Data-Analytics-for-Precision-Marketing)
@@ -15,7 +19,6 @@
 * [Mastering Message Cleanup with Apache Kafka](https://github.com/automq/automq/wiki/Mastering-Message-Cleanup-with-Apache-Kafka)
 * [Challenges and Solutions for Flink Offset Management During  Kafka Cluster Migration](https://github.com/automq/automq/wiki/Challenges-and-Solutions-for-Flink-Offset-Management-During--Kafka-Cluster-Migration)
 * [Experience AutoMQ Enterprise Edition on EKS at zero cost.](https://github.com/automq/automq/wiki/Experience-AutoMQ-Enterprise-Edition-on-EKS-at-zero-cost.)
-* [How AutoMQ Saves Nearly 100% of Kafka's Cross-AZ Traffic Costs](https://github.com/automq/automq/wiki/How-AutoMQ-Saves-Nearly-100%-of-Kafka's-Cross-AZ-Traffic-Costs)
 * [How does AutoMQ's BYOC mode manage cloud permissions](https://github.com/automq/automq/wiki/How-does-AutoMQ's-BYOC-mode-manage-cloud-permissions)
 * [How to Perform a Performance Test on AutoMQ](https://github.com/automq/automq/wiki/How-to-Perform-a-Performance-Test-on-AutoMQ)
 * [Introducing AutoMQ Table Topic: Seamless Integration with S3 Tables and Iceberg](https://github.com/automq/automq/wiki/Introducing-AutoMQ-Table-Topic:-Seamless-Integration-with-S3-Tables-and-Iceberg)
