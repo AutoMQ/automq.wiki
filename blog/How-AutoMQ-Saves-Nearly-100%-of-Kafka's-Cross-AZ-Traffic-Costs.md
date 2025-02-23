@@ -6,10 +6,6 @@
 
 
 
-TAG：Cross AZ Traffic Cost、Apache Kafka、WrapStream
-
-
-
 Apache Kafka serves as a channel for log collection, CDC, and data entry into the lake. Kafka requires more machine resources to cope with high throughput traffic and disk resources to cope with data storage. In the Big Data system, Kafka occupies an undeniable cost.
 
 When deploying and maintaining Kafka, SRE usually focuses on the cost of ECS machines and EBS storage, which can be estimated at the moment of deployment. However, after actual operation for a period of time, it may be found that the cross-AZ traffic fees \(AWS, GCP) in the bill account for 80% to 90% of the overall cost. Unlike mainstream public clouds such as Alibaba Cloud Ali Cloud Aliyun in China, all cross-AZ traffic needs to be charged on Google Cloud and AWS. When deploying multiple AZ, if the application has a large amount of traffic, a large amount of cross-AZ fees will be generated. When Kafka is deployed as a traffic-intensive application with multiple AZ, this traffic cost often accounts for a large proportion of the cost.
@@ -32,7 +28,7 @@ Although Apache Kafka's multi-AZ deployment architecture can solve the problem o
 
 - Consumers can avoid generating cross-AZ traffic by setting client.rack to consume partitions/replicas with the same AZ.
 
-![](https://image.automq.com/wiki/blog/how-automq-saves-nearly-100-of-kafkax27s-cross-az-traffic-costs/1.png)
+![](https://image.automq.com/wiki/blog/how-automq-saves-90-of-kafkax27s-cross-az-traffic-costs/1.png)
 
 
 
@@ -75,7 +71,7 @@ Speaking of cross-AZ communication, the usual practice is based on Communication
 > AutoMQ S3 CROSS ZONE ROUTER is available in 1.3.0 version and is currently in Early Access.
 
 
-![](https://image.automq.com/wiki/blog/how-automq-saves-nearly-100-of-kafkax27s-cross-az-traffic-costs/2.png)
+![](https://image.automq.com/wiki/blog/how-automq-saves-90-of-kafkax27s-cross-az-traffic-costs/2.png)
 
 
 
@@ -100,7 +96,7 @@ S3 CROSS ZONE ROUTER intercepts METADATA and PRODUCE requests at the KafkaApis l
 
 AutoMQ achieves multi-point writing to Kafka partitions by intercepting METADATA and PRODUCE. Each AZ broker can provide PRODUCE services for any partition, ultimately achieving no cross-AZ traffic fees between Producer and Broker.
 
-![](https://image.automq.com/wiki/blog/how-automq-saves-nearly-100-of-kafkax27s-cross-az-traffic-costs/3.png)
+![](https://image.automq.com/wiki/blog/how-automq-saves-90-of-kafkax27s-cross-az-traffic-costs/3.png)
 
 
 
