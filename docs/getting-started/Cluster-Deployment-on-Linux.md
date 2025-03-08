@@ -30,7 +30,7 @@ AutoMQ supports deployment in a Private Cloud. You can choose to build your own 
 
 
 
-- Download the binary installation package to install AutoMQ. Refer to: [Software Artifact▸](https://docs.automq.com/automq/releases/software-artifact)。
+- Download the binary installation package to install AutoMQ. Refer to [Software Artifact▸](https://docs.automq.com/automq/releases/software-artifact).
 
 - Create two custom-named object storage buckets, such as automq-data and automq-ops.
 
@@ -347,7 +347,7 @@ brokers:
 
 - ``` brokers ``` ：Broker node list, needs to be replaced with actual values;
 
-#### Data Volume Path
+#### [Optional] EBS WAL: Configure the Path for the Data Volume.
 
 The default location for AutoMQ to store metadata and WAL data is the /tmp directory. For better suitability in production or formal testing environments, it is recommended to add global configurations in the cluster configuration template. Set the metadata directory log.dirs and the WAL data directory s3.wal.path to paths that are set to persistent storage. The configuration reference is as follows:
 
@@ -360,6 +360,25 @@ global:
     s3.ops.buckets=1@s3://xxx_bucket?region=us-east-1
     log.dirs=/root/kraft-logs
     s3.wal.path=/root/kraft-logs/s3wal
+   
+  ...
+
+```
+
+#### [Optional] Direct S3 Cluster Configuration.
+
+No local data storage volume is needed; data is persisted directly to object storage. The configuration reference is as follows:
+
+```
+
+global:
+  ...
+  configs: |
+    s3.data.buckets=0@s3://xxx_bucket?region=us-east-1
+    s3.ops.buckets=1@s3://xxx_bucket?region=us-east-1
+    log.dirs=/root/kraft-logs
+    # Complete Format 0@s3://$bucket?region=$region[&endpoint=$endpoint][&pathStyle=$enablePathStyle][&batchInterval=$batchInterval][&maxBytesInBatch=$maxBytesInBatch][&maxUnflushedBytes=$maxUnflushedBytes][&maxInflightUploadCount=$maxInflightUploadCount].
+    s3.wal.path=0@s3://xxx_bucket?region=us-east-1
    
   ...
 
