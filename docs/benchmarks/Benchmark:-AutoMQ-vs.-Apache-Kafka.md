@@ -162,7 +162,7 @@ Catch-up reads mainly focus on two points:
 
 
 
-#### Test
+#### Testing
 
 This test measures the catch-up read performance of AutoMQ and Apache Kafka under the same cluster scale. The test scenario is as follows:
 
@@ -285,7 +285,7 @@ Detailed data on transmission latency and E2E latency:
 <table>
   
 <thead><tr>
-<th colspan="1" rowspan="2">Pub Latency(ms)<br/></th>
+<th colspan="1" rowspan="1">Pub Latency(ms)<br/></th>
 <th colspan="2" rowspan="1">500 MiB/s<br/></th>
 <th colspan="2" rowspan="1">1 GiB/s<br/></th>
 <th colspan="2" rowspan="1">Throughput Limit<br/></th>
@@ -293,6 +293,7 @@ Detailed data on transmission latency and E2E latency:
 <tbody>
 
 <tr>
+<td colspan="1" rowspan="1">Comparison Item<br/></td>
 <td colspan="1" rowspan="1">AutoMQ<br/></td>
 <td colspan="1" rowspan="1">Apache Kafka<br/></td>
 <td colspan="1" rowspan="1">AutoMQ<br/></td>
@@ -379,13 +380,14 @@ Detailed data on transmission latency and E2E latency:
 <table>
   
 <thead><tr>
-<th colspan="1" rowspan="2">E2E Latency(ms)<br/></th>
+<th colspan="1" rowspan="1">E2E Latency(ms)<br/></th>
 <th colspan="2" rowspan="1">1 GiB/s<br/></th>
 <th colspan="2" rowspan="1">Throughput Limit<br/></th>
 </tr></thead>
 <tbody>
 
 <tr>
+<td colspan="1" rowspan="1">Comparison Item<br/></td>
 <td colspan="1" rowspan="1">AutoMQ<br/></td>
 <td colspan="1" rowspan="1">Apache Kafka<br/></td>
 <td colspan="1" rowspan="1">AutoMQ 2200 MiB/s<br/></td>
