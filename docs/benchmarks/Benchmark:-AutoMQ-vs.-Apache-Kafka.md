@@ -123,6 +123,45 @@ AutoMQ installation configuration file: [partition-reassignment.yaml](https://gi
 | Reassignment impact<br/> | Maximum send latency 2.2s<br/> | Continuous send latency jitter 1ms ~ 90ms within 12min<br/> |
 
 
+![](https://image.automq.com/wiki/docs/benchmarks/benchmark-automq-vs-apache-kafka/1.png)
+
+
+
+#### Analysis
+
+AutoMQ partition reassignment only requires uploading buffered data in EBS to S3 to safely open on the new node. Uploading 500 MiB of data typically completes within 2 seconds. The reassignment duration of an AutoMQ partition is independent of the partition's data size, averaging around 1.5 seconds. During reassignment, AutoMQ partitions return a *NOT_LEADER_OR_FOLLOWER* error code to the client. Once reassignment completes, the client updates to the new Topic routing table and internally retries sending to the new node, causing a temporary increase in send latency for that partition, which returns to normal levels post-reassignment.
+
+Apache Kafka partition reassignment involves copying the partition replicas to new nodes. While copying historical data, it also needs to catch up with new incoming data. The reassignment duration is calculated as the partition data size divided by (reassignment throughput limit minus partition write throughput). In actual production environments, partition reassignment typically takes hours. For instance, in this test, reassigning a 30 GiB partition took 12 minutes. Besides the long reassignment duration, Apache Kafka reassignment requires reading cold data from the hard disk. Even with throttling set, it can still cause latency jitter by competing for page cache, affecting service quality, as indicated by the green curve fluctuations in the figure.
+
+### 0 -> 1 GiB/s Extreme Elasticity
+
+Kafka operators usually prepare Kafka cluster capacity based on historical experience. However, unexpected popular events and activities can cause a sudden surge in cluster traffic. In such cases, it is essential to quickly scale out the cluster and self-balance partitions to handle the sudden traffic spike.
+
+
+Extreme Elasticity, AutoMQ cluster auto-emergency elasticity from 0 MiB/s to 1 GiB/s takes only 4 minutes.
+
+
+
+#### Testing
+
+The purpose of this test is to measure the emergency auto-scaling elasticity feature of AutoMQ, automatically scaling from 0 MiB/s to 1 GiB/s. The specific test scenario is as follows:
+
+1. The cluster initially has only one Broker, with the auto-scaling emergency elasticity capacity set to 1 GiB/s, and a 1000-partition Topic is created.
+
+2. Start OpenMessaging, directly setting the send traffic to 1 GiB/s.
+
+Driver files: [apache-kafka-driver.yaml](https://github.com/AutoMQ/openmessaging-benchmark/blob/main/driver-kafka/kafka-driver.yaml), [automq-for-kafka-driver.yaml](https://github.com/AutoMQ/openmessaging-benchmark/blob/main/driver-automq-for-kafka/driver.yaml)
+
+Load file: [emergency-scaling.yaml](https://github.com/AutoMQ/openmessaging-benchmark/blob/main/driver-automq-for-kafka/workloads/emergency-scaling.yaml)
+
+AutoMQ installation configuration file: [emergency-scaling.yaml](https://github.com/AutoMQ/openmessaging-benchmark/blob/main/driver-automq-for-kafka/amq-install/emergency-scaling.yaml.tpl)
+
+
+| Analysis Items<br/> | Monitoring and Alerting<br/> | Bulk Expansion<br/> | Auto Balancing<br/> | Total<br/> |
+| - | - | - | - | - |
+| 0 -\> 1 GiB/s Elasticity Time<br/> | 70s<br/> | 80s<br/> | 90s<br/> | 4min<br/> |
+
+
 ![](https://image.automq.com/wiki/docs/benchmarks/benchmark-automq-vs-apache-kafka/2.png)
 
 
@@ -162,7 +201,7 @@ Catch-up reads mainly focus on two points:
 
 
 
-#### Test
+#### Testing
 
 This test measures the catch-up read performance of AutoMQ and Apache Kafka under the same cluster scale. The test scenario is as follows:
 
@@ -285,7 +324,7 @@ Detailed data on transmission latency and E2E latency:
 <table>
   
 <thead><tr>
-<th colspan="1" rowspan="2">Pub Latency(ms)<br/></th>
+<th colspan="1" rowspan="1">Pub Latency(ms)<br/></th>
 <th colspan="2" rowspan="1">500 MiB/s<br/></th>
 <th colspan="2" rowspan="1">1 GiB/s<br/></th>
 <th colspan="2" rowspan="1">Throughput Limit<br/></th>
@@ -293,6 +332,7 @@ Detailed data on transmission latency and E2E latency:
 <tbody>
 
 <tr>
+<td colspan="1" rowspan="1">Comparison Item<br/></td>
 <td colspan="1" rowspan="1">AutoMQ<br/></td>
 <td colspan="1" rowspan="1">Apache Kafka<br/></td>
 <td colspan="1" rowspan="1">AutoMQ<br/></td>
@@ -379,13 +419,14 @@ Detailed data on transmission latency and E2E latency:
 <table>
   
 <thead><tr>
-<th colspan="1" rowspan="2">E2E Latency(ms)<br/></th>
+<th colspan="1" rowspan="1">E2E Latency(ms)<br/></th>
 <th colspan="2" rowspan="1">1 GiB/s<br/></th>
 <th colspan="2" rowspan="1">Throughput Limit<br/></th>
 </tr></thead>
 <tbody>
 
 <tr>
+<td colspan="1" rowspan="1">Comparison Item<br/></td>
 <td colspan="1" rowspan="1">AutoMQ<br/></td>
 <td colspan="1" rowspan="1">Apache Kafka<br/></td>
 <td colspan="1" rowspan="1">AutoMQ 2200 MiB/s<br/></td>
