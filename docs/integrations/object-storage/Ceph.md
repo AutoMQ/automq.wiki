@@ -255,7 +255,7 @@ bin/kafka-server-start.sh --s3-url="s3://s3.cn-northwest-1.amazonaws.com.cn?s3-a
 
 #### Parameter Explanation
 
-When using the startup command, any unspecified parameters will adopt the [default configurations of Apache Kafka](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html). For [new parameters introduced by AutoMQ](https://docs.automq.com/automq/deployment/configuration), AutoMQ's default values will be used. To override the default configurations, you can add additional --override key=value parameters at the end of the command.
+When using the startup command, any unspecified parameters will adopt the [default configurations of Apache Kafka](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html). For [new parameters introduced by AutoMQ](https://docs.automq.com/docs/automq/deployment/configuration), AutoMQ's default values will be used. To override the default configurations, you can add additional --override key=value parameters at the end of the command.
 
 
 | Parameter Name | Required | Description |

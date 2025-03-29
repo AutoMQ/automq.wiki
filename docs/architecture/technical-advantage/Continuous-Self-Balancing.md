@@ -67,7 +67,7 @@ NOTE: In this scenario, to facilitate observation, the partition reassignment co
 
 ## Quick Experience
 
-Refer to [Example: Continuous Data Self-Balancing▸](https://docs.automq.com/automq/getting-started/example-continuous-data-self-balancing) to experience the continuous data self-balancing capabilities of AutoMQ.
+Refer to [Example: Continuous Data Self-Balancing▸](https://docs.automq.com/docs/automq/getting-started/example-continuous-data-self-balancing) to experience the continuous data self-balancing capabilities of AutoMQ.
 
 ## References
 
