@@ -56,6 +56,6 @@ In the architecture of AutoMQ, partition reassignment within seconds is the foun
 
 ## Quick Experience
 
-Refer to [Example: Partition Reassignment in Seconds▸](https://docs.automq.com/automq/getting-started/example-partition-reassignment-in-seconds) to experience the partition reassignment capabilities of AutoMQ in seconds.
+Refer to [Example: Partition Reassignment in Seconds▸](https://docs.automq.com/docs/automq/getting-started/example-partition-reassignment-in-seconds) to experience the partition reassignment capabilities of AutoMQ in seconds.
 
 

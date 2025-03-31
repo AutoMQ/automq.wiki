@@ -35,7 +35,7 @@ AutoMQ accesses object storage services using the AWS S3 SDK. Most cloud provide
 
 ### Dependency on Access Control Policies
 
-When accessing object storage, to ensure security, you can restrict access by setting minimal permissions. The configuration methods are similar across major cloud providers. Refer to [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) for detailed steps.
+When accessing object storage, to ensure security, you can restrict access by setting minimal permissions. The configuration methods are similar across major cloud providers. Refer to [Cluster Deployment on Linux▸](https://docs.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) for detailed steps.
 
 ### Testing Object Storage Compatibility
 
@@ -74,7 +74,7 @@ bin/automq-kafka-admin.sh generate-s3-url \
 
 ### Deploy AutoMQ
 
-Please refer to [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux)
+Please refer to [Cluster Deployment on Linux▸](https://docs.automq.com/docs/automq/getting-started/cluster-deployment-on-linux)
 
 
 
