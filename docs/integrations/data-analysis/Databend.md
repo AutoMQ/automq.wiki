@@ -30,7 +30,7 @@ create table users (
 
 ### Prepare AutoMQ and Test Data
 
-Refer to [Deploy Locally▸](https://docs.automq.com/automq/getting-started/deploy-locally) to deploy AutoMQ, ensuring network connectivity between AutoMQ and Databend.
+Refer to [Deploy Locally▸](https://docs.automq.com/docs/automq/getting-started/deploy-locally) to deploy AutoMQ, ensuring network connectivity between AutoMQ and Databend.
 
 Quickly create a Topic named example_topic in AutoMQ and write a test JSON data into it, following the steps below.
 
