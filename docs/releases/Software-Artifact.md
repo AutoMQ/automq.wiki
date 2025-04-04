@@ -6,7 +6,7 @@
 
 
 
-AutoMQ is a cloud-native Kafka distribution fully developed in Java, supporting most Java platforms. For optimal performance, it is recommended to deploy on a Linux operating system, preferably with amd64 or arm64 architecture. For more deployment guidance, refer to [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux).
+AutoMQ is a cloud-native Kafka distribution fully developed in Java, supporting most Java platforms. For optimal performance, it is recommended to deploy on a Linux operating system, preferably with amd64 or arm64 architecture. For more deployment guidance, refer to [Cluster Deployment on Linux▸](https://docs.automq.com/docs/automq/getting-started/cluster-deployment-on-linux).
 
 ## Versioning
 
@@ -24,7 +24,7 @@ Each AutoMQ version is compatible with specific versions of Apache Kafka. Refer 
 
 ### Community Edition
 
-Referencing [Licensing▸](https://docs.automq.com/automq/what-is-automq/licensing), developers can deploy a cluster based on the AutoMQ Community Edition, which is free and open-sourced. You can find the source code for the AutoMQ Community Edition in the [GitHub repository](https://github.com/AutoMQ/automq).
+Referencing [Licensing▸](https://docs.automq.com/docs/automq/what-is-automq/licensing), developers can deploy a cluster based on the AutoMQ Community Edition, which is free and open-sourced. You can find the source code for the AutoMQ Community Edition in the [GitHub repository](https://github.com/AutoMQ/automq).
 
 
 
@@ -152,7 +152,7 @@ For more historical versions, please visit [this link](https://hub.docker.com/r/
 
 ### Business Edition
 
-Referencing [Licensing▸](https://docs.automq.com/automq/what-is-automq/licensing), enterprise users can purchase the Business Edition provided by AutoMQ Inc., which includes technical support and maintenance services. If you need to evaluate or learn more about the Business Edition, [please fill out the form, and our product experts will contact you as soon as possible.](https://www.automq.com/contact)
+Referencing [Licensing▸](https://docs.automq.com/docs/automq/what-is-automq/licensing), enterprise users can purchase the Business Edition provided by AutoMQ Inc., which includes technical support and maintenance services. If you need to evaluate or learn more about the Business Edition, [please fill out the form, and our product experts will contact you as soon as possible.](https://www.automq.com/contact)
 
 
 
