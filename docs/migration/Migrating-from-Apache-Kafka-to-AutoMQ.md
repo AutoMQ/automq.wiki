@@ -62,7 +62,7 @@ The overall migration plan can be referenced in the process diagram below:
 
 ### Step 1: **Create a Migration Task and Synchronize Data**
 
-Refer to [Overview▸](https://docs.automq.com/automq-cloud/using-automq-for-kafka/migrate-to-automq-for-kafka/overview), AutoMQ recommends using an independent MirrorMaker2 Connector for each batch task to perform data synchronization for better isolation. The following parameters need to be filled based on the actual situation:
+Refer to [Overview▸](https://docs.automq.com/docs/automq-cloud/using-automq-for-kafka/migrate-to-automq-for-kafka/overview), AutoMQ recommends using an independent MirrorMaker2 Connector for each batch task to perform data synchronization for better isolation. The following parameters need to be filled based on the actual situation:
 
 - **Source Cluster:** Specify the source cluster that needs reassignment.
 

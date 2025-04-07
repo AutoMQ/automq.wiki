@@ -16,7 +16,7 @@ AutoMQ Cloud has gradually been listed in major cloud marketplaces and can curre
 
 ### Related Content
 
-- For more information on the differences between the commercial paid version and the Community Edition, please refer to [Licensing▸](https://docs.automq.com/automq/what-is-automq/licensing)
+- For more information on the differences between the commercial paid version and the Community Edition, please refer to [Licensing▸](https://docs.automq.com/docs/automq/what-is-automq/licensing)
 
 
 
