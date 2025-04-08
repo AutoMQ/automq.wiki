@@ -6,15 +6,15 @@
 
 
 
+# Architecture
+
 Apache Kafka® was created in 2011, designed for traditional data centers. It leveraged the classic Shared Nothing architecture to address horizontal scalability issues and gradually evolved to the Tiered Storage architecture to benefit from the cost advantages of cloud storage. Today, AutoMQ introduces a more refined Shared Storage architecture that fully harnesses the benefits of cloud-native environments, offering ten times the cost advantage and a hundredfold increase in operational efficiency compared to Apache Kafka®.
 
-## Kafka Architecture Evolution
+## Shared Nothing Architecture
 
-![](https://image.automq.com/wiki/docs/architecture/overview/1.gif)
+![](https://image.automq.com/wiki/docs/architecture/overview/1.png)
 
 
-
-### Shared Nothing Architecture
 
 The Shared Nothing architecture, as the most classic design of Apache Kafka®, addresses scalability issues in distributed storage software within traditional data center environments by integrating storage and computation. Kafka employs a replication mechanism based on ISR[1] to ensure data durability and system availability.
 
@@ -30,7 +30,11 @@ On the other hand, Apache Kafka® requires triple replication. When deploying on
 
 - Choosing local disks as the storage medium for the Broker, which is relatively cost-effective. However, users face high operational costs, and the advantages of moving to the cloud are diminished.
 
-### Tiered Storage Architecture
+## Tiered Storage Architecture
+
+![](https://image.automq.com/wiki/docs/architecture/overview/2.png)
+
+
 
 As cloud computing matures and scales up, the first to benefit is object storage. With its low storage costs and pay-as-you-go pricing model, object storage has driven a significant evolution of storage software towards a Tiered Storage architecture.
 
@@ -50,39 +54,29 @@ However, the Tiered Storage architecture does not fundamentally solve the proble
 
 Simply put, the primary storage in a Tiered Storage architecture does not fundamentally differ from a Shared Nothing architecture. Aside from reduced space, the partition storage layout in the file system and the ISR replication mechanism remain unchanged.
 
-### Shared Storage Architecture
+## Shared Storage Architecture
 
-AutoMQ's introduction of the Shared Storage architecture has completely replaced Apache Kafka's storage layer, innovatively offloading data to cloud storage and transforming the Broker into a stateless entity. In this architecture:
-
-- Data is persistently written to raw EBS devices using Direct IO and then uploaded to object storage in near real-time.
-
-- EBS acts as shared WAL storage in this architecture, used solely for recovery pathways, requiring only a minimal-sized EBS volume, such as 10 GiB.
-
-- EBS is often misunderstood as local disk storage, but in fact, EBS is a fully shareable cloud storage service. AutoMQ innovatively uses multi-attach and NVMe protocol's PR lock mechanism to employ EBS as shared WAL storage.
-
-## AutoMQ Shared Storage Architecture Overview
-
-![](https://image.automq.com/wiki/docs/architecture/overview/2.png)
+![](https://image.automq.com/wiki/docs/architecture/overview/3.png)
 
 
 
-The Shared Storage architecture introduced by AutoMQ follows the principle of separating storage and compute. By offloading storage to cloud services, it makes the computation layer completely stateless, rendering the entire architecture elastic and fully exploiting cloud-native advantages.
+AutoMQ's Shared Storage architecture fully replaces Apache Kafka's storage layer, innovatively offloading data to cloud storage to make the Broker stateless. AutoMQ's Shared Storage architecture consists of WAL\[2\] storage and object storage. All data is stored in near real-time in object storage. In this architecture:
 
-- Shared Storage Layer: AutoMQ selects the largest object storage and EBS storage from cloud providers as the storage medium for the shared storage layer. EBS serves as shared WAL storage, while object storage functions as the primary data store.
+- Object storage serves as the primary data storage, offering a flexible, pay-as-you-go, low-cost data storage solution.
 
-- Stateless Compute Layer: AutoMQ replaces Apache Kafka's native Log storage with its self-developed stream storage library—S3Stream, offloading Broker storage to cloud storage. This leverages EBS's high performance, object storage's low cost, and high throughput characteristics, making the compute layer stateless.
+- Due to the high latency and low IOPS characteristics of Object storage, AutoMQ introduces a WAL storage layer to enhance data write efficiency and reduce IOPS consumption.
 
-- Control Layer: After fully offloading the storage state, AutoMQ makes it incredibly easy to achieve second-level partition reassignment, automatic scaling, and continuous self-balancing of traffic. Consequently, AutoMQ has built-in Controller components within its core, such as the Auto Scaling and Auto Balancing components, which are responsible for cluster scaling and traffic self-balancing, respectively.
+- WAL storage can choose from various storage services on different Cloud providers' platforms. Options include Regional EBS services with multi-AZ disaster recovery, file storage services like AWS EFS and FSx, and even Object storage that can be used concurrently as WAL and primary data storage.
+
+
+
+AutoMQ encapsulates these storage modules into a self-developed streaming repository called **S3Stream**, and then replaces the native Apache Kafka® Log storage with S3Stream, making the entire Broker node completely stateless. This greatly facilitates features like second-level partition reassignment, automatic scaling, and self-balancing of traffic. To achieve this, AutoMQ has built-in Controller components within its kernel, such as Auto Scaling and Auto Balancing components, which are responsible for cluster scaling operations and traffic rebalancing respectively.
 
 ## References
 
 \[1\]. Kafka ISR Replication Mechanism: https://kafka.apache.org/documentation/#replication
 
 \[2\]. WAL Wiki：https://en.wikipedia.org/wiki/Write-ahead_logging
-
-\[3\]. AWS EBS Multi-Attach: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html
-
-\[4\]. NVMe Reservations：https://aws.amazon.com/blogs/aws/new-nvme-reservations-for-amazon-elastic-block-store-io2-volumes/
 
 
 

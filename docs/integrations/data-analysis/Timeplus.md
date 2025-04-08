@@ -12,7 +12,7 @@ This article describes how to import AutoMQ data into Timeplus using the Timeplu
 
 ## Prepare AutoMQ and Test Data
 
-Refer to [Deploy Locally▸](https://docs.automq.com/automq/getting-started/deploy-locally) for deploying AutoMQ, ensuring network connectivity between AutoMQ and Timeplus.
+Refer to [Deploy Locally▸](https://docs.automq.com/docs/automq/getting-started/deploy-locally) for deploying AutoMQ, ensuring network connectivity between AutoMQ and Timeplus.
 
 
 If IP whitelisting is required, add the static IP of the Timeplus service to the whitelist:
