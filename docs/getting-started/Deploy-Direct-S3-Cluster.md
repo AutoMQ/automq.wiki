@@ -87,15 +87,15 @@ Use the access key and secret key of the S3-compatible service to populate envir
 
 After starting the AutoMQ cluster, you can run the following demo program to verify its functionality
 
-1. [Example: Produce & Consume Message▸](https://docs.automq.com/automq/getting-started/example-produce-consume-message)
+1. [Example: Produce & Consume Message▸](https://docs.automq.com/docs/automq/getting-started/example-produce-consume-message)
 
-2. [Example: Simple Benchmark▸](https://docs.automq.com/automq/getting-started/example-simple-benchmark)
+2. [Example: Simple Benchmark▸](https://docs.automq.com/docs/automq/getting-started/example-simple-benchmark)
 
-3. [Example: Partition Reassignment in Seconds▸](https://docs.automq.com/automq/getting-started/example-partition-reassignment-in-seconds)
+3. [Example: Partition Reassignment in Seconds▸](https://docs.automq.com/docs/automq/getting-started/example-partition-reassignment-in-seconds)
 
-4. [Example: Self-Balancing When Cluster Nodes Change▸](https://docs.automq.com/automq/getting-started/example-self-balancing-when-cluster-nodes-change)
+4. [Example: Self-Balancing When Cluster Nodes Change▸](https://docs.automq.com/docs/automq/getting-started/example-self-balancing-when-cluster-nodes-change)
 
-5. [Example: Continuous Data Self-Balancing▸](https://docs.automq.com/automq/getting-started/example-continuous-data-self-balancing)
+5. [Example: Continuous Data Self-Balancing▸](https://docs.automq.com/docs/automq/getting-started/example-continuous-data-self-balancing)
 
 ## Stop and Uninstall the AutoMQ Cluster
 
