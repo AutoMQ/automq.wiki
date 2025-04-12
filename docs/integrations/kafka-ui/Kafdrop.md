@@ -28,7 +28,7 @@ This tutorial will teach you how to start the Kafdrop service and use it alongsi
 
 ## Install and Start the AutoMQ Cluster.
 
-You can refer to the AutoMQ official documentation for the deployment of the AutoMQ cluster: [Cluster Deployment on Linux Hosts | AutoMQ](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) \[2\]
+You can refer to the AutoMQ official documentation for the deployment of the AutoMQ cluster: [Cluster Deployment on Linux Hosts | AutoMQ](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) \[2\]
 
 ## Start Kafdrop Service
 
@@ -134,7 +134,7 @@ This tutorial explores the key features and functionalities of Kafdrop, as well 
 
 \[1\] Kafdrop: https://github.com/obsidiandynamics/kafdrop
 
-\[2\] Cluster Deployment on Linux Hosts | AutoMQ: https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux
+\[2\] Cluster Deployment on Linux Hosts | AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
 
 \[3\] Kafdrop Deployment Method: https://github.com/obsidiandynamics/kafdrop/blob/master/README.md#getting-started
 
