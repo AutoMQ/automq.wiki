@@ -44,7 +44,7 @@ Before performing the data migration, ensure the following prerequisites are met
 
 ### Deploying AutoMQ
 
-Refer to the official AutoMQ documentation: [QuickStart | AutoMQ](https://docs.automq.com/automq/getting-started) \[3\]
+Refer to the official AutoMQ documentation: [QuickStart | AutoMQ](https://www.automq.com/docs/automq/getting-started/deploy-locally) \[3\]
 
 ### Deploying Kafka
 
@@ -399,11 +399,11 @@ We hope this article offers valuable reference and guidance for your data reassi
 
 ## References
 
-\[1\] AutoMQ: https://docs.automq.com/automq/what-is-automq/overview
+\[1\] AutoMQ: https://www.automq.com/docs/automq/what-is-automq/overview
 
 \[2\] CloudCanal: https://www.clougence.com/?src=cc-doc
 
-\[3\] QuickStart | AutoMQ: https://docs.automq.com/automq/getting-started
+\[3\] QuickStart | AutoMQ: https://www.automq.com/docs/automq/getting-started/deploy-locally
 
 \[4\] QuickStart | Kafka: https://kafka.apache.org/quickstart
 

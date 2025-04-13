@@ -67,7 +67,6 @@
 
   * [RisingWave](https://github.com/automq/automq/wiki/RisingWave)
   * [Databend](https://github.com/automq/automq/wiki/Databend)
-  * [Timeplus](https://github.com/automq/automq/wiki/Timeplus)
   * [Apache Doris](https://github.com/automq/automq/wiki/Apache-Doris)
   * [Flink](https://github.com/automq/automq/wiki/Flink)
   * [StarRocks](https://github.com/automq/automq/wiki/StarRocks)

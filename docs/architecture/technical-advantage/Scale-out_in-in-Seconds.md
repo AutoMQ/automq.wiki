@@ -14,11 +14,11 @@ In the cloud-native era, leveraging the elasticity provided by cloud providers, 
 
 
 
-AutoMQ's capability for rapid scaling relies on an atomic capability, namely partition reassignment in seconds (see [Partition Reassignment in Seconds▸](https://docs.automq.com/automq/architecture/technical-advantage/partition-reassignment-in-seconds)).
+AutoMQ's capability for rapid scaling relies on an atomic capability, namely partition reassignment in seconds (see [Partition Reassignment in Seconds▸](https://docs.automq.com/docs/automq/architecture/technical-advantage/partition-reassignment-in-seconds)).
 
 
 
-When using Auto Scaling Groups (ASG) or Kubernetes' Horizontal Pod Autoscaler (HPA)[3] to add nodes, you only need to reassign some partitions in the cluster to the new nodes to achieve traffic self-balancing (see [Continuous Self-Balancing▸](https://docs.automq.com/automq/architecture/technical-advantage/continuous-self-balancing)), which can often be completed within ten seconds.
+When using Auto Scaling Groups (ASG) or Kubernetes' Horizontal Pod Autoscaler (HPA)[3] to add nodes, you only need to reassign some partitions in the cluster to the new nodes to achieve traffic self-balancing (see [Continuous Self-Balancing▸](https://docs.automq.com/docs/automq/architecture/technical-advantage/continuous-self-balancing)), which can often be completed within ten seconds.
 
 ### Triggering Scaling
 
