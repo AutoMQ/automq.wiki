@@ -19,7 +19,7 @@ Deploying AutoMQ in a single-node environment allows you to experience message s
 - At least 8GB of free memory
 
 
-If downloading container images is slow, refer to [Docker Hub Mirror Configuration▸](https://docs.automq.com/automq/reference/docker-hub-mirror-configuration)
+If downloading container images is slow, refer to [Docker Hub Mirror Configuration▸](https://docs.automq.com/docs/automq/reference/docker-hub-mirror-configuration)
 
 
 
@@ -46,15 +46,15 @@ localhost:9094,localhost:9095
 
 After starting the AutoMQ cluster, you can run the following demo program to verify its functionality.
 
-1. [Example: Produce & Consume Message▸](https://docs.automq.com/automq/getting-started/example-produce-consume-message)
+1. [Example: Produce & Consume Message▸](https://docs.automq.com/docs/automq/getting-started/example-produce-consume-message)
 
-2. [Example: Simple Benchmark▸](https://docs.automq.com/automq/getting-started/example-simple-benchmark)
+2. [Example: Simple Benchmark▸](https://docs.automq.com/docs/automq/getting-started/example-simple-benchmark)
 
-3. [Example: Partition Reassignment in Seconds▸](https://docs.automq.com/automq/getting-started/example-partition-reassignment-in-seconds)
+3. [Example: Partition Reassignment in Seconds▸](https://docs.automq.com/docs/automq/getting-started/example-partition-reassignment-in-seconds)
 
-4. [Example: Self-Balancing When Cluster Nodes Change▸](https://docs.automq.com/automq/getting-started/example-self-balancing-when-cluster-nodes-change)
+4. [Example: Self-Balancing When Cluster Nodes Change▸](https://docs.automq.com/docs/automq/getting-started/example-self-balancing-when-cluster-nodes-change)
 
-5. [Example: Continuous Data Self-Balancing▸](https://docs.automq.com/automq/getting-started/example-continuous-data-self-balancing)
+5. [Example: Continuous Data Self-Balancing▸](https://docs.automq.com/docs/automq/getting-started/example-continuous-data-self-balancing)
 
 ## Stop and Uninstall the AutoMQ Cluster
 
@@ -68,15 +68,15 @@ curl https://download.automq.com/community_edition/standalone_deployment/stop_un
 
 ## Related Content
 
-- To download software artifacts, refer to [Software Artifact▸](https://docs.automq.com/automq/releases/software-artifact).
+- To download software artifacts, refer to [Software Artifact▸](https://docs.automq.com/docs/automq/releases/software-artifact).
 
 - For deploying an AutoMQ cluster in a production environment, please refer to:
 
-    - [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux)
+    - [Cluster Deployment on Linux▸](https://docs.automq.com/docs/automq/getting-started/cluster-deployment-on-linux)
 
-    - [Cluster Deployment on Kubernetes▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-kubernetes)
+    - [Cluster Deployment on Kubernetes▸](https://docs.automq.com/docs/automq/getting-started/cluster-deployment-on-kubernetes)
 
-- [Try AutoMQ Cloud on the Cloud Marketplace▸](https://docs.automq.com/automq/reference/try-automq-cloud-on-the-cloud-marketplace)
+- [Try AutoMQ Cloud on the Cloud Marketplace▸](https://docs.automq.com/docs/automq/reference/try-automq-cloud-on-the-cloud-marketplace)
 
 
 

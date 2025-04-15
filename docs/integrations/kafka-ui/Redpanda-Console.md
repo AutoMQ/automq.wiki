@@ -38,7 +38,7 @@ This tutorial will teach you how to start the Redpanda Console service and use i
 
 ### Deploy AutoMQ Cluster
 
-Please refer to the official AutoMQ documentation: [Cluster Deployment | AutoMQ](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) \[3\].
+Please refer to the official AutoMQ documentation: [Cluster Deployment | AutoMQ](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) \[3\].
 
 ### Deploy Redpanda Console
 
@@ -180,7 +180,7 @@ This article introduced the integration process of Redpanda Console with AutoMQ,
 
 \[2\] Redpanda: https://redpanda.com/
 
-\[3\] Cluster Deployment of AutoMQ: https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux
+\[3\] Cluster Deployment of AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
 
 \[4\] Quick Start: https://github.com/redpanda-data/console?tab=readme-ov-file#quick-start
 
