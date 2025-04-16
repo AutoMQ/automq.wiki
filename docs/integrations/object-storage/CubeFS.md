@@ -167,11 +167,11 @@ aws s3 ls --endpoint=http://127.0.0.1:17410
 
 ### Install and Start the AutoMQ Cluster.
 
-Refer to the official AutoMQ documentation for deploying the AutoMQ cluster: [Cluster Deployment on Linux | AutoMQ](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) \[8\]
+Refer to the official AutoMQ documentation for deploying the AutoMQ cluster: [Cluster Deployment on Linux | AutoMQ](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) \[8\]
 
 
 
-At this point, you have completed the AutoMQ cluster deployment on CubeFS, providing a low-cost, low-latency, and highly elastic Kafka cluster. If you want to further experience features such as second-level partition reassignment and self-balancing, you can refer to the [official example](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) \[9\].
+At this point, you have completed the AutoMQ cluster deployment on CubeFS, providing a low-cost, low-latency, and highly elastic Kafka cluster. If you want to further experience features such as second-level partition reassignment and self-balancing, you can refer to the [official example](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) \[9\].
 
 
 
@@ -191,8 +191,8 @@ At this point, you have completed the AutoMQ cluster deployment on CubeFS, provi
 
 \[7\] CubeFS AWS SDK: https://www.cubefs.io/docs/master/user-guide/objectnode.html
 
-\[8\] Cluster Deployment on Linux | AutoMQ: https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux
+\[8\] Cluster Deployment on Linux | AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
 
-\[9\] Official Example: https://docs.automq.com/automq/getting-started
+\[9\] Official Example: https://www.automq.com/docs/automq/getting-started/deploy-locally
 
 
