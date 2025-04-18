@@ -14,14 +14,14 @@ AutoMQ is designed based on block storage and object storage, such as AWS EBS an
 
 ### Related Content
 
-- [Runs on Cloud▸](https://docs.automq.com/automq/deployment/runs-on-cloud)
+- [Runs on Cloud▸](https://docs.automq.com/docs/automq/deployment/runs-on-cloud)
 
-- [Runs on CEPH▸](https://docs.automq.com/automq/deployment/runs-on-ceph)
+- [Runs on CEPH▸](https://docs.automq.com/docs/automq/deployment/runs-on-ceph)
 
-- [Runs on CubeFS▸](https://docs.automq.com/automq/deployment/runs-on-cubefs)
+- [Runs on CubeFS▸](https://docs.automq.com/docs/automq/deployment/runs-on-cubefs)
 
-- [Runs on MinIO▸](https://docs.automq.com/automq/deployment/runs-on-minio)
+- [Runs on MinIO▸](https://docs.automq.com/docs/automq/deployment/runs-on-minio)
 
-- [Runs on HDFS▸](https://docs.automq.com/automq/deployment/runs-on-hdfs)
+- [Runs on HDFS▸](https://docs.automq.com/docs/automq/deployment/runs-on-hdfs)
 
 
