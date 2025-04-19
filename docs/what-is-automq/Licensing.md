@@ -488,7 +488,7 @@ The AutoMQ Business Edition is designed for enterprise-level needs, offering ful
 
 ## Related Content
 
-[Software Artifact▸](https://docs.automq.com/automq/releases/software-artifact)
+[Software Artifact▸](https://docs.automq.com/docs/automq/releases/software-artifact)
 
 
 

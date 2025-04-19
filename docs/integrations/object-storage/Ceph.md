@@ -255,7 +255,7 @@ bin/kafka-server-start.sh --s3-url="s3://s3.cn-northwest-1.amazonaws.com.cn?s3-a
 
 #### Parameter Explanation
 
-When using the startup command, any unspecified parameters will adopt the [default configurations of Apache Kafka](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html). For [new parameters introduced by AutoMQ](https://docs.automq.com/automq/deployment/configuration), AutoMQ's default values will be used. To override the default configurations, you can add additional --override key=value parameters at the end of the command.
+When using the startup command, any unspecified parameters will adopt the [default configurations of Apache Kafka](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html). For [new parameters introduced by AutoMQ](https://docs.automq.com/docs/automq/deployment/configuration), AutoMQ's default values will be used. To override the default configurations, you can add additional --override key=value parameters at the end of the command.
 
 
 | Parameter Name | Required | Description |
@@ -272,7 +272,7 @@ When using the startup command, any unspecified parameters will adopt the [defau
 
 
 
-> Tips: To enable continuous traffic self-balancing or run [Example: Self-Balancing When Cluster Nodes Change](https://docs.automq.com/automq/getting-started/example-self-balancing-when-cluster-nodes-change), it is recommended to explicitly specify the parameter --override autobalancer.controller.enable=true when starting the Controller.
+> Tips: To enable continuous traffic self-balancing or run [Example: Self-Balancing When Cluster Nodes Change](https://www.automq.com/docs/automq/getting-started/example-self-balancing-when-cluster-nodes-change), it is recommended to explicitly specify the parameter --override autobalancer.controller.enable=true when starting the Controller.
 
 
 #### Background Operation
@@ -330,7 +330,7 @@ bin/kafka-server-start.sh ...\
 
 
 
-At this point, you have completed the deployment of an AutoMQ cluster based on Ceph, resulting in a low-cost, low-latency, and second-level elastic Kafka cluster. If you wish to further experience AutoMQ's second-level partition reassignment, self-balancing, and other features, you can refer to the [official example](https://docs.automq.com/automq/getting-started).
+At this point, you have completed the deployment of an AutoMQ cluster based on Ceph, resulting in a low-cost, low-latency, and second-level elastic Kafka cluster. If you wish to further experience AutoMQ's second-level partition reassignment, self-balancing, and other features, you can refer to the [official example](https://www.automq.com/docs/automq/getting-started/deploy-locally).
 
 
 
