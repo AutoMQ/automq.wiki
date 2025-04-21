@@ -36,7 +36,7 @@ Furthermore, based on metrics observability data, it is also possible to query e
 
 ### Enable Metric Fetching Interface in AutoMQ
 
-Refer to the AutoMQ documentation: [Cluster Deployment | AutoMQ](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) \[4\]. Before deployment and startup, add the following configuration parameters to enable the Prometheus scraping interface. After starting the AutoMQ cluster with the following parameters, each node will additionally open an HTTP interface for scraping AutoMQ monitoring metrics. The format of the metrics follows the Prometheus metrics format.
+Refer to the AutoMQ documentation: [Cluster Deployment | AutoMQ](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) \[4\]. Before deployment and startup, add the following configuration parameters to enable the Prometheus scraping interface. After starting the AutoMQ cluster with the following parameters, each node will additionally open an HTTP interface for scraping AutoMQ monitoring metrics. The format of the metrics follows the Prometheus metrics format.
 
 ```
 
@@ -59,7 +59,7 @@ kafka_request_time_mean_milliseconds{otel_scope_name="io.opentelemetry.jmx",type
 
 ```
 
-For more information about metrics, refer to the AutoMQ official documentation: [Metrics | AutoMQ](https://docs.automq.com/automq/observability/metrics) \[5\].
+For more information about metrics, refer to the AutoMQ official documentation: [Metrics | AutoMQ](https://www.automq.com/docs/automq/observability/metrics) \[5\].
 
 ### Install and Configure DataKit Collection Tool
 
@@ -174,11 +174,11 @@ This article introduced how to seamlessly integrate the cloud observability plat
 
 \[3\] AutoMQ: https://www.automq.com
 
-\[4\] Cluster Deployment of AutoMQ: https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux
+\[4\] Cluster Deployment of AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
 
 \[5\] Host Installation - Observability Cloud Documentation: https://docs.guance.com/datakit/datakit-install/
 
-\[6\] Metrics | AutoMQ：https://docs.automq.com/automq/observability/metrics
+\[6\] Metrics | AutoMQ：https://www.automq.com/docs/automq/observability/metrics
 
 \[7\] Dashboard Example: https://console.guance.com/scene/dashboard/createDashboard?w=wksp_63b96920660e4962a07429b65ef163e7&lak=Scene 
 
