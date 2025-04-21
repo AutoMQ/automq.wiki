@@ -48,7 +48,7 @@ Today, I also take this opportunity to introduce some of the testing capabilitie
 
 Unit testing is a mandatory requirement for all modules, where Mock Everything is needed for testing, relying on component libraries including JUnit, Mockito, Awaitility \[3\], etc. Taking AutoMQ's core module, S3Stream, as an example, current unit tests cover approximately 80% of classes and over 60% of lines, with ongoing efforts to further improve these metrics.
 
-import PJMKKJ from './R6OowHykTinqgmkGq1jcZsumn5e/1.png';
+![](https://image.automq.com/wiki/blog/R6OowHykTinqgmkGq1jcZsumn5e/1.png)
 
 
 
@@ -58,7 +58,7 @@ import PJMKKJ from './R6OowHykTinqgmkGq1jcZsumn5e/1.png';
 
 Integrating all or part of the software modules, along with external dependencies for testing, is routine. Leading external dependency software usually provides integration test suites, for example, Test::RedisServer. After the widespread containerization of software, using TestContainer for integration testing has become very convenient; it integrates most stateful software. For instance, relying on Adobe's S3Mock component \[4\], we developed a series of integration test cases that incorporate S3Stream with object storage dependencies, covering scenarios such as Compaction, concurrent Append, concurrent Fetch, hot/cold reads, dynamic Payload, Stream operations, Cache eviction, and dynamic configuration. Every attempt to modify S3Stream through a Pull Request must pass corresponding unit and integration tests.
 
-import RIFDKJ from './R6OowHykTinqgmkGq1jcZsumn5e/2.png';
+![](https://image.automq.com/wiki/blog/R6OowHykTinqgmkGq1jcZsumn5e/2.png)
 
 
 
@@ -70,7 +70,7 @@ End-to-End Testing \(E2E Test) is a software testing method designed to simulate
 
 Thanks to AutoMQ's separation of storage and compute architecture, we've reused all of Apache Kafka's compute layer code, achieving 100% compatibility that allows AutoMQ to fully utilize Apache Kafka's E2E testing infrastructure. Kafka uses a matrix-based testing method that supports running a test case across different Kafka cluster sizes and even different cluster configurations, maximizing the value of each test case. For example, a Producer throughput test case will be run on a cluster with 5 nodes, with the first matrix providing 4 different cluster configuration combinations and the second matrix offering 2 combinations, totaling 6 scenarios for this test case.
 
-import DCFTHJ from './R6OowHykTinqgmkGq1jcZsumn5e/3.png';
+![](https://image.automq.com/wiki/blog/R6OowHykTinqgmkGq1jcZsumn5e/3.png)
 
 
 
@@ -82,7 +82,7 @@ AutoMQ, developed based on the KRaft version of Kafka, thus excluding E2E test c
 
 As a data-intensive software, throughput and latency performance metrics are crucial. AutoMQ conducts tests using the OpenMessaging Benchmark framework \[5\] and also uses it to compare technical indicators with other products. Shown below is a latency comparison chart of AutoMQ under a specific traffic model, with more technical indicators detailed in the performance white paper \[6\].
 
-import SKGGAT from './R6OowHykTinqgmkGq1jcZsumn5e/4.png';
+![](https://image.automq.com/wiki/blog/R6OowHykTinqgmkGq1jcZsumn5e/4.png)
 
 
 
@@ -115,7 +115,7 @@ For software like AutoMQ, which encompasses distributed systems, high concurrenc
 
 These use cases typically run against a backdrop of elastic traffic, triggering automatic scaling of the cluster as demonstrated in the figure below, which shows an AutoMQ cluster frequently scaling up and down during an endurance test.
 
-import GEDACU from './R6OowHykTinqgmkGq1jcZsumn5e/5.png';
+![](https://image.automq.com/wiki/blog/R6OowHykTinqgmkGq1jcZsumn5e/5.png)
 
 
 
@@ -125,7 +125,7 @@ import GEDACU from './R6OowHykTinqgmkGq1jcZsumn5e/5.png';
 
 Fault injection testing is also an indispensable final component of basic software validation. Whether AutoMQ can perform disaster recovery as expected in scenarios of ECS failure, severe network packet loss, EBS hanging, or S3 unavailability is something that needs prolonged verification. By integrating fault injection testing with endurance tests, using the Chaos Mesh component\[7\], all test cases are run in a cluster environment with random, periodic fault injections to verify if AutoMQ's performance meets expectations.
 
-import JRKCGS from './R6OowHykTinqgmkGq1jcZsumn5e/6.png';
+![](https://image.automq.com/wiki/blog/R6OowHykTinqgmkGq1jcZsumn5e/6.png)
 
 
 

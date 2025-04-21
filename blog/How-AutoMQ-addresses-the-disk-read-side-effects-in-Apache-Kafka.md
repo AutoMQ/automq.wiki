@@ -37,7 +37,7 @@ An important challenge in Kafka operation and maintenance is to deal with the la
 
 The main reason why Kafka cannot solve this side effect is that its own storage implementation strongly depends on local storage. All Kafka data is stored on the local disk of the Broker. During cold reading, a large amount of disk I/O is consumed, which limits the performance when other read and write requests need to access the disk. Even if the commercialized company of Kafka, Confluent, implements the tiered storage depicted by KIP-405, the problem has not been completely solved. In the implementation of Kafka tiered storage, Kafka still requires the last LogSegment of the partition to be on the local disk, and the Broker and local storage are still strongly dependent. Therefore, Kafka cannot completely read data from S3 or memory during cold reading, and there must be requests that need to read data from the last LogSegment of the partition. When the data of LogSegment is relatively large, the problem of hard disk I/O contention will be more serious. In general, Kafka uses tiered storage to try to reduce the impact of cold reading side effects to a certain extent, but it does not fundamentally solve the problem.
 
-import JHAHSD from './JA8NwbkOFi2UiXkHCkXcMgJDnNh/1.png';
+![](https://image.automq.com/wiki/blog/JA8NwbkOFi2UiXkHCkXcMgJDnNh/1.png)
 
 
 
@@ -73,7 +73,7 @@ But if a cold read occurs, when the Kafka network thread writes data to the netw
 
 Kafka's network thread pool is shared by the client's read and write network requests. During cold reading, a large number of network threads in the Kafka network thread pool are synchronously waiting for the system call to return, which will block new network requests from being processed, and also further increase the delay of consumer consumption. The following figure shows how sendfile affects the processing of network threads during cold reading, thereby further slowing down the overall production and consumption efficiency.
 
-import JFBAOQ from './JA8NwbkOFi2UiXkHCkXcMgJDnNh/2.png';
+![](https://image.automq.com/wiki/blog/JA8NwbkOFi2UiXkHCkXcMgJDnNh/2.png)
 
 
 
@@ -91,7 +91,7 @@ Object storage is the most scalable, cost-effective, and technically beneficial 
 
 AutoMQ's use of object storage as the main storage not only brings ultimate cost and elasticity advantages, but another very important benefit is that it effectively isolates cold and hot data, fundamentally solving the problem of Kafka's hard disk I/O contention. In AutoMQ's read-write model, during cold reading, data will be directly loaded from object storage, rather than reading data from the local disk, which naturally isolates cold reading, and naturally will not occupy the local disk's I/O.
 
-import UBVJIQ from './JA8NwbkOFi2UiXkHCkXcMgJDnNh/3.png';
+![](https://image.automq.com/wiki/blog/JA8NwbkOFi2UiXkHCkXcMgJDnNh/3.png)
 
 
 
@@ -158,5 +158,3 @@ The results in the following table come from the actual performance comparison r
 ## Summary
 
 This article focuses on the principles of the problems Kafka encounters during cold reads, as well as the solutions provided by AutoMQ. In the next article of "Kafka Pain Points Series", we will explore the No.1 pain point of Kafka, that is, elasticity. Please stay tuned.
-
-

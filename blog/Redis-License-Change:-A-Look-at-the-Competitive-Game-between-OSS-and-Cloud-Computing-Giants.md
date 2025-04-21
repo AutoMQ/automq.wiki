@@ -17,7 +17,7 @@ Some may misconstrue this change as Redis abandoning open source. However, this 
 
 On the one hand, cloud vendors are constantly reaping the benefits of open source, while on the other hand, they have set up many unfair competition terms to hinder open source software from providing services in the cloud. This has led many open source software to become free labor for cloud vendors, greatly dampening the enthusiasm of open source software developers. These unfair cloud rules include cross-AZ traffic fees, cross-VPC communication traffic fees, etc. For example, as pointed out in Confluent's blog\[1\], nearly 60% of the cost expenditure of Kafka on AWS cloud is network traffic fees, while AWS's own Kafka managed service MSK does not need to pay these extra fees. Cloud vendors can arm themselves with rules to gain competitive advantages, and open source software can naturally optimize open source licenses and compete with the services provided by cloud vendors in a fairer environment.
 
-import MUNBOM from './O4BVwa0JkiMoFzkwkjAcJKz1nof/1.png';
+![](https://image.automq.com/wiki/blog/O4BVwa0JkiMoFzkwkjAcJKz1nof/1.png)
 
 
 
@@ -54,7 +54,3 @@ Like other open source enthusiasts, we as entrepreneurs also enjoy sharing and d
 [\[2\] Wiki:Business Source License](https://en.wikipedia.org/wiki/Business_Source_License)
 
 [\[3\] The battle between real open source vs. faux open source heats up](https://www.zdnet.com/article/the-battle-between-real-open-source-vs-faux-open-source-heats-up/)
-
-
-
-

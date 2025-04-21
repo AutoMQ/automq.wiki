@@ -10,7 +10,7 @@
 
 Apache Kafka, due to its integrated storage and compute architecture, relies heavily on the completion of extensive data synchronization for partition reassignment. For example, a Kafka partition with a throughput of 100MB/s generates about 8.2TB of data per day. If there is a need to reassign this partition to another Broker, it requires full data replication. Even for nodes with a 1 Gbps bandwidth, this reassignment could take hours, almost negating real-time elasticity capabilities of an Apache Kafka cluster.
 
-import EPPBJA from './XUbww6FcPiqmY1kDGfYcg4jonrh/1.png';
+![](https://image.automq.com/wiki/blog/XUbww6FcPiqmY1kDGfYcg4jonrh/1.png)
 
 
 
@@ -36,7 +36,7 @@ As illustrated below, taking the reassignment of partition P1 from Broker-0 to B
 
 - Step6 Partition recovery and data recovery: Broker \(ElasticLog: Apply) During partition recovery, it first reports to the Controller to open P1's corresponding Meta Stream, retrieves P1's metadata from object storage based on the Meta Stream, thereby restoring P1's corresponding checkpoints \(Leader Epoch/SegmentList, etc.), and then proceeds with data recovery based on P1's shutdown state \(whether it was a cleaned shutdown).
 
-import FDUVUN from './XUbww6FcPiqmY1kDGfYcg4jonrh/2.png';
+![](https://image.automq.com/wiki/blog/XUbww6FcPiqmY1kDGfYcg4jonrh/2.png)
 
 
 
@@ -127,7 +127,7 @@ ElasticLog is an implementation of LocalLog based on S3Stream, where the partiti
 
 - The partition metadata \(producerSnapshot, LeaderEpoch, Streamids, SegmentList ...) are mapped as key-value pairs into the Meta Stream
 
-import TATKSI from './XUbww6FcPiqmY1kDGfYcg4jonrh/3.png';
+![](https://image.automq.com/wiki/blog/XUbww6FcPiqmY1kDGfYcg4jonrh/3.png)
 
 
 
@@ -354,7 +354,7 @@ In AutoMQ, due to the separation of storage and compute, the scaling process doe
 
 AutoMQ possesses remarkable scaling capabilities, able to complete a scaling process supporting 1GB of traffic within 5 minutes:
 
-import HTHESF from './XUbww6FcPiqmY1kDGfYcg4jonrh/4.png';
+![](https://image.automq.com/wiki/blog/XUbww6FcPiqmY1kDGfYcg4jonrh/4.png)
 
 
 
@@ -366,10 +366,4 @@ Another advantage of the AutoMQ architecture is its ability to perform serverles
 
 In traditional architectures, scaling often requires manually adjusting the scale of servers or pre-allocating certain resources. However, the separation of storage and compute in AutoMQ's architecture makes the scaling process more flexible and automated. By leveraging container HPA and cloud providers' auto scaling groups, compute resources can be automatically adjusted based on actual traffic needs without the need to consider data migration issues related to storage. This allows the system to better handle fluctuations in traffic, while also reducing the complexity of operations and hardware costs.
 
-import IUVESN from './XUbww6FcPiqmY1kDGfYcg4jonrh/5.png';
-
-
-
-
-
-
+![](https://image.automq.com/wiki/blog/XUbww6FcPiqmY1kDGfYcg4jonrh/5.png)

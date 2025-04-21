@@ -141,7 +141,7 @@ Upon successful writing here, Kraft generates a new metadata snapshot. After tha
 
 At this point, you can see from Minio's webUI that the data has already been written to the bucket we previously created.
 
-import UHSOSA from './UExBwSMEGiyMIzkgMc2cAxZFnlf/1.png';
+![](https://image.automq.com/wiki/blog/UExBwSMEGiyMIzkgMc2cAxZFnlf/1.png)
 
 
 
@@ -153,7 +153,7 @@ Thus, the preparation is complete.
 
 It can be observed that there is no clear mapping relationship between the data names in object storage and the topics. So, how do we read the actual data from the data stored in object storage?
 
-import JTKDSO from './UExBwSMEGiyMIzkgMc2cAxZFnlf/2.png';
+![](https://image.automq.com/wiki/blog/UExBwSMEGiyMIzkgMc2cAxZFnlf/2.png)
 
 
 
@@ -182,7 +182,7 @@ Files like 000000000000000xxxxxx-00000000xxx.checkpoint are snapshots generated 
 
 We can access the entire cluster's metadata information just like using the Zookeeper command line
 
-import HBKIGV from './UExBwSMEGiyMIzkgMc2cAxZFnlf/3.png';
+![](https://image.automq.com/wiki/blog/UExBwSMEGiyMIzkgMc2cAxZFnlf/3.png)
 
 
 
@@ -204,7 +204,7 @@ streams: used to store metadata information about stream flows
 
 
 
-import CCUUBK from './UExBwSMEGiyMIzkgMc2cAxZFnlf/4.png';
+![](https://image.automq.com/wiki/blog/UExBwSMEGiyMIzkgMc2cAxZFnlf/4.png)
 
 
 
@@ -227,7 +227,7 @@ Specifically, the kv node actually records the streamId of the MetaStream corres
 
 Reviewing the content of streams/3, there is no StreamObject here, indicating that the information in this stream is contained within the StreamSetObject.
 
-import OOVPLU from './UExBwSMEGiyMIzkgMc2cAxZFnlf/5.png';
+![](https://image.automq.com/wiki/blog/UExBwSMEGiyMIzkgMc2cAxZFnlf/5.png)
 
 
 
@@ -235,7 +235,7 @@ import OOVPLU from './UExBwSMEGiyMIzkgMc2cAxZFnlf/5.png';
 
 We examine the information in the StreamSetObject within the nodes node.
 
-import EEQSES from './UExBwSMEGiyMIzkgMc2cAxZFnlf/6.png';
+![](https://image.automq.com/wiki/blog/UExBwSMEGiyMIzkgMc2cAxZFnlf/6.png)
 
 
 
@@ -253,7 +253,7 @@ AutoMQ tracks data objects in object storage using objectId, and encodes them ba
 
 ##### Data File Format Analysis
 
-import UPSORG from './UExBwSMEGiyMIzkgMc2cAxZFnlf/7.png';
+![](https://image.automq.com/wiki/blog/UExBwSMEGiyMIzkgMc2cAxZFnlf/7.png)
 
 
 
@@ -359,7 +359,7 @@ Additionally, by examining the metadata of the previously mentioned StreamSetObj
 
 In reality, MetaStream is recorded in the s3Stream storage layer using a Key-Value format.
 
-import BCLHFS from './UExBwSMEGiyMIzkgMc2cAxZFnlf/8.png';
+![](https://image.automq.com/wiki/blog/UExBwSMEGiyMIzkgMc2cAxZFnlf/8.png)
 
 
 
@@ -460,5 +460,3 @@ As we can see, the data parsing was successful\! With this, we have completed th
 2. Technical Analysis: How AutoMQ achieves high performance WAL using raw devices: https://mp.weixin.qq.com/s/rPBOFyVXbmauj-Yjy-rkbg
 
 3. Kafka RecordBatch Message Format Documentation: https://kafka.apache.org/documentation/\#recordbatch
-
-

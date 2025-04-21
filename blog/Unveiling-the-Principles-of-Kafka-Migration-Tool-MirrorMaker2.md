@@ -126,7 +126,7 @@ MM2 creates the following types of Topics \(all Topics, except for heartbeats, a
 
 Understanding the specific MM2 workflow is crucial, especially grasping the roles of the mm2-offset-syncs.A.internal and A.checkpoints.internal Topics.
 
-import AFNIUI from './GOlWweNzuiAi1ekKmYIcPMMendg/1.png';
+![](https://image.automq.com/wiki/blog/GOlWweNzuiAi1ekKmYIcPMMendg/1.png)
 
 
 
@@ -154,7 +154,7 @@ Since OffsetSync does not synchronize based on time intervals, the result is tha
 
 Specifically, if the current message is within 100 offsets of the latest message in the previous OffsetSync, but there has been a significant time since the last synchronization of OffsetSync messages, a forced synchronization of OffsetSync messages will occur \(controlled by the offset.flush.internal.ms parameter, defaulting to 10s).
 
-import FNPJCF from './GOlWweNzuiAi1ekKmYIcPMMendg/2.png';
+![](https://image.automq.com/wiki/blog/GOlWweNzuiAi1ekKmYIcPMMendg/2.png)
 
 
 
@@ -225,7 +225,7 @@ private Map<String, ByteBuffer> performTaskAssignment(String leaderId, long maxO
 
 The figure below illustrates the load balancing situation with 3 Workers, 1 Connector, and 5 Tasks, as well as the scenario before and after Worker2 crashes.
 
-import UIATQM from './GOlWweNzuiAi1ekKmYIcPMMendg/3.png';
+![](https://image.automq.com/wiki/blog/GOlWweNzuiAi1ekKmYIcPMMendg/3.png)
 
 
 
@@ -250,7 +250,3 @@ Later, Kafka introduced Incremental Cooperative Rebalance\[4\], which incorporat
 \[6\] KIP-545: support automated consumer offset sync across clusters in MM 2.0: https://cwiki.apache.org/confluence/display/KAFKA/KIP-545%3A+support+automated+consumer+offset+sync+across+clusters+in+MM+2.0
 
 \[7\] KIP-656: MirrorMaker2 Exactly-once Semantics: https://cwiki.apache.org/confluence/display/KAFKA/KIP-656%3A+MirrorMaker2+Exactly-once+Semantics
-
-
-
-

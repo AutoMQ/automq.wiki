@@ -78,7 +78,7 @@ In order to improve Java applications' cold start time from minutes to milliseco
 
 Adding elasticity at the application layer is already complex, and the challenge is even greater at the infrastructure layer with products like databases, caches, message queues,streaming process and big data solutions. The requirements for distributed high availability and reliability mean that these products need to store data in multiple replicas. When dealing with large data volumes, achieving elasticity becomes very difficult, and data migration can impact business availability. To address this issue in the cloud environment, a cloud-native approach is essential. When designing AutoMQ \(A Cost-Effective Auto-Scaling Kafka distro), we prioritize elasticity as the highest priority. The core challenge is to offload storage to cloud services, such as pay-as-you-go S3, instead of maintaining a custom storage system. The graph below shows the traffic and node changes in AutoMQ online, demonstrating that AutoMQ automatically scales machines based on traffic. Using Spot instances for these machines can significantly reduce costs for enterprises, enabling true pay as you go functionality.
 
-import UOPRCJ from './NxMnwcG2qie9ydklfVDcJpz5nzg/1.png';
+![](https://image.automq.com/wiki/blog/NxMnwcG2qie9ydklfVDcJpz5nzg/1.png)
 
 
 
@@ -121,11 +121,3 @@ When selecting open-source foundational software, choose products with elasticit
 \[8\] https://aws.amazon.com/cn/apprunner/
 
 \[9\] https://www.mongodb.com/products/capabilities/serverless
-
-
-
-
-
-
-
-

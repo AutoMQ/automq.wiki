@@ -42,7 +42,7 @@ The biggest problem with stateful applications is the migration and recovery of 
 
 Although AutoMQ Kafka relies on EBS block storage in addition to object storage in its architecture, it essentially uses a stateless architecture. Primary storage is loosely coupled and acts as a buffer. The following diagram reveals the difference between Apache Kafka's multi-tier storage and AutoMQ's storage architecture. The EBS write buffer used by AutoMQ Kafka defaults to a fixed 3GB, which can be downsized to the second or even millisecond level in scaling scenarios \(depending on the specific model used).
 
-import ESHQKB from './W8L8wHEoOiuGVMk4iT1cphjMnoh/1.png';
+![](https://image.automq.com/wiki/blog/W8L8wHEoOiuGVMk4iT1cphjMnoh/1.png)
 
 
 
@@ -60,7 +60,7 @@ AutoMQ Kafka natively supports serverless. The speed and quality of the system's
 
 Taking Apache Kafka as an example, if Spot instances are used and instance replacement occurs, the entire cold start process is as follows. From the diagram, we can clearly see that when the data scale is large \(TB level) or there are partition hotspots, the process of manually completing partition migration, data copying, and traffic rebalancing in Apache Kafka's entire cold start time is very time-consuming, reaching hours or even days, while AutoMQ Kafka, due to its reliability and availability separation design, high reliability with a single replica, and no data copying in the entire partition movement process. The following diagram clearly shows that if Apache Kafka is used in scenarios with a large data scale, it is completely impossible to use Spot instances and provide serverless capabilities, because on the entire timeline of cold start, Apache Kafka's time consumption in partition movement and traffic rebalancing occupies an absolute proportion of the total time consumption. Without reducing these two time consumptions to the same order of magnitude as other cold start stages, the application of spot instances and serverless is out of the question.
 
-import NLPJJO from './W8L8wHEoOiuGVMk4iT1cphjMnoh/2.png';
+![](https://image.automq.com/wiki/blog/W8L8wHEoOiuGVMk4iT1cphjMnoh/2.png)
 
 
 
@@ -68,7 +68,7 @@ import NLPJJO from './W8L8wHEoOiuGVMk4iT1cphjMnoh/2.png';
 
 In contrast, AutoMQ Kafka, with its killer features such as second-level partition migration and continuous traffic rebalancing, not only reduces the time-consuming partition migration and rebalancing, which are high-risk and heavy-operation, to seconds, but also automates the entire process, making a leap forward compared to Apache Kafka. Once the software system itself has a short cold start time, it makes sense to optimize other stages around cold start. With the AutoMQ kernel no longer being the bottleneck for cold start, AutoMQ will continue to explore the use of container technology, GraalVM AOT compilation and other means to improve the efficiency of the entire end-to-end cold start, bringing faster and better elasticity.
 
-import PKHNVV from './W8L8wHEoOiuGVMk4iT1cphjMnoh/3.png';
+![](https://image.automq.com/wiki/blog/W8L8wHEoOiuGVMk4iT1cphjMnoh/3.png)
 
 
 
@@ -78,7 +78,7 @@ The general process of Spot instance recovery follows the following process: fir
 
 AutoMQ makes full use of this instance termination signal. By sensing this instance termination signal and then executing the operation of flushing the EBS cache data in advance during the waiting time after the instance receives the termination signal, a graceful shutdown can be completed. Different cloud manufacturers have different ways of allowing users to sense this termination signal, but they basically reserve at least 10 seconds of waiting time to allow the application to execute a graceful shutdown, which is completely sufficient for AutoMQ.
 
-import HAOKLK from './W8L8wHEoOiuGVMk4iT1cphjMnoh/4.png';
+![](https://image.automq.com/wiki/blog/W8L8wHEoOiuGVMk4iT1cphjMnoh/4.png)
 
 
 
@@ -93,7 +93,7 @@ The previous section mentioned that AutoMQ Kafka uses a short waiting time after
 
 Through this disaster recovery mechanism, even in the worst case, AutoMQ Kafka can still complete automated disaster recovery, and the entire process is business-insensitive.
 
-import RLMJBO from './W8L8wHEoOiuGVMk4iT1cphjMnoh/5.png';
+![](https://image.automq.com/wiki/blog/W8L8wHEoOiuGVMk4iT1cphjMnoh/5.png)
 
 
 
@@ -103,7 +103,7 @@ Although AutoMQ Kafka uses a large number of Spot instances to reduce costs, it 
 - **Kraft nodes use on-demand instances** : The core capabilities that AutoMQ relies on depend on KRaft. To ensure the reliability of metadata, the nodes that participate in Raft elections and ensure metadata consistency still use on-demand instances to ensure their stability.
 - **Broker clusters support mixed deployment of on-demand and Spot instances** : Looking at the actual usage of AWS Spot instances, for a 30-machine AutoMQ Kafka cluster, there will be several instance replacements within a day. This kind of sporadic instance replacement is basically business-insensitive in AutoMQ's stateless and extreme elasticity design. The replacement of Spot instances will only cause second-level RT jitter on some partition data reads and writes at certain times, which can meet the vast majority of Kafka application scenarios. Even so, AutoMQ has fully taken into account the demands of a part of users who are not sensitive to cost but have very strict requirements for RT jitter, allowing users to adjust the proportion of on-demand instances in the Broker cluster to balance cost and jitter frequency.
 
-import BUHVLR from './W8L8wHEoOiuGVMk4iT1cphjMnoh/6.png';
+![](https://image.automq.com/wiki/blog/W8L8wHEoOiuGVMk4iT1cphjMnoh/6.png)
 
 
 
@@ -111,7 +111,7 @@ import BUHVLR from './W8L8wHEoOiuGVMk4iT1cphjMnoh/6.png';
 
 In addition to the problem of being interruptible, Spot instances also have the problem of being prone to inventory shortages. For cloud manufacturers, on-demand instances have SLAs and need to be prioritized to ensure sufficient inventory. If a region or availability zone is short of computing instance inventory, it will be prioritized to meet the supply of on-demand instances. Under this rule, the Spot instance inventory capacity in some unpopular regions or availability zones is prone to shortages, and there may be situations where Spot instances cannot be purchased when instance replacement is needed.
 
-import CGEEQO from './W8L8wHEoOiuGVMk4iT1cphjMnoh/7.png';
+![](https://image.automq.com/wiki/blog/W8L8wHEoOiuGVMk4iT1cphjMnoh/7.png)
 
 
 
@@ -132,5 +132,3 @@ Taking the Kafka provided by AutoMQ as an example, if you can tolerate the secon
 
 
 Last but not least, if this article has been helpful and insightful to you, come to the [AutoMQ Github repository](https://github.com/AutoMQ/automq) and give us a little star.
-
-

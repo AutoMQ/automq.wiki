@@ -34,7 +34,7 @@ Hence, we have the opportunity to implement a built-in, lightweight auto balanci
 
 ## Overall Architecture
 
-import IRIUNC from './Ns7Nw3rKOi098xk0O8DcNULantd/1.png';
+![](https://image.automq.com/wiki/blog/Ns7Nw3rKOi098xk0O8DcNULantd/1.png)
 
 
 
@@ -68,7 +68,7 @@ Meanwhile, the Controller continuously consumes from the internal Topic, preproc
 
 Each Controller in AutoMQ maintains a respective ClusterModel, but only the Active Controller engages in decision-making and scheduling. When the Active Controller changes, the responsibility for decision-making and scheduling also shifts to the current Active Controller. Before starting the decision-making process, AutoMQ takes a snapshot of the ClusterModel and uses this snapshot state for subsequent scheduling. Once the snapshot is complete, the ClusterModel can continue to be updated. AutoMQ’s decision-making process employs a heuristic scheduling algorithm similar to Cruise Control, as illustrated below:
 
-import VNIMOA from './Ns7Nw3rKOi098xk0O8DcNULantd/2.png';
+![](https://image.automq.com/wiki/blog/Ns7Nw3rKOi098xk0O8DcNULantd/2.png)
 
 
 
@@ -214,7 +214,7 @@ $var$: The base of the logarithmic function, this parameter determines when the 
 
 The larger the $var$ value, the greater the deviation from the expected value, resulting in a lower score. When the deviation is within the average range, the score remains unchanged, indicating that reassignment of partitions within this range has no impact on the target. When the deviation is greater than the average range but less than the $var$ value, the score decreases linearly with the offset. When the deviation exceeds the $var$ value, as the offset approaches infinity, the score tends towards zero. The function curve is as follows \(axes are scaled for readability):
 
-import RDRNAE from './Ns7Nw3rKOi098xk0O8DcNULantd/3.png';
+![](https://image.automq.com/wiki/blog/Ns7Nw3rKOi098xk0O8DcNULantd/3.png)
 
 
 
@@ -228,7 +228,7 @@ The semantics of this function model are:
 
 The following figure demonstrates the traffic self-balancing effects using the above mathematical model \(Image source: AutoMQ internal LongRunning monitoring dashboard):
 
-import JTOGBV from './Ns7Nw3rKOi098xk0O8DcNULantd/4.png';
+![](https://image.automq.com/wiki/blog/Ns7Nw3rKOi098xk0O8DcNULantd/4.png)
 
 
 

@@ -31,7 +31,7 @@ Apache Kafka's serial processing model network framework primarily consists of f
 
 The core classes of the network framework and their interactions correspond to the thread model of Apache Kafka as shown in the figure below:
 
-import TNGJAJ from './RMs6wpySliTs8dkoKRecEHI6nAd/1.png';
+![](https://image.automq.com/wiki/blog/RMs6wpySliTs8dkoKRecEHI6nAd/1.png)
 
 
 
@@ -45,7 +45,7 @@ As can be seen, Kafka's thread model is similar to the server programs we develo
 
 So why is Apache Kafka considered to have a serial processing model? This is related to its KafkaChannel mute state machine, which is illustrated in the figure below:
 
-import MOCLCA from './RMs6wpySliTs8dkoKRecEHI6nAd/2.png';
+![](https://image.automq.com/wiki/blog/RMs6wpySliTs8dkoKRecEHI6nAd/2.png)
 
 
 
@@ -61,7 +61,7 @@ In a message production request scenario, assume a 1MB message production reques
 
 As illustrated below, even if the client sets max.in.flight.requests.per.connection = 5, MSG1 to MSG4 "arrive" at the server "simultaneously", MSG4 must wait until the previous three requests have been processed and responded before it can begin processing, resulting in a total send time for MSG4 of 4T.
 
-import LGCQHT from './RMs6wpySliTs8dkoKRecEHI6nAd/3.png';
+![](https://image.automq.com/wiki/blog/RMs6wpySliTs8dkoKRecEHI6nAd/3.png)
 
 
 
@@ -99,7 +99,7 @@ Consequently, AutoMQ optimizes Kafka's processing model into a pipeline mode, re
 
 Under the same conditions, where Apache Kafka previously required 4T to process four batches of messages, AutoMQ's pipeline processing model reduces the processing time to approximately 1.x T.
 
-import NVGDFV from './RMs6wpySliTs8dkoKRecEHI6nAd/4.png';
+![](https://image.automq.com/wiki/blog/RMs6wpySliTs8dkoKRecEHI6nAd/4.png)
 
 
 
@@ -107,7 +107,7 @@ Let's now explore from an implementation perspective how AutoMQ achieves a pipel
 
 First, the state machine of KafkaChannel's mute state has been simplified, retaining only two states: MUTE and NOT_MUTE. Unlike before, it no longer mutes the corresponding connections upon receiving requests, nor does it serially process requests throughout the entire chain. This approach fully leverages the capabilities of the network parsing layer, continuously parsing new requests from connections. Additionally, to support Quota capabilities and prevent excessive Inflight requests from causing memory OOM, a Flag has been added to indicate the reasons for the current MUTE state. A connection will revert to a NOT_MUTE readable state only when the Flag is cleared.
 
-import HKCQBD from './RMs6wpySliTs8dkoKRecEHI6nAd/5.png';
+![](https://image.automq.com/wiki/blog/RMs6wpySliTs8dkoKRecEHI6nAd/5.png)
 
 
 
@@ -121,7 +121,7 @@ AutoMQ has transformed RequestChannel into a multi-queue structure:
 
 Through the multi-queue model, requests from the same connection are placed into the same queue and handled by the specific KafkaRequestHandler responsible for business logic processing, ensuring sequential processing within the validation and ordering phases.
 
-import UEPCSN from './RMs6wpySliTs8dkoKRecEHI6nAd/6.png';
+![](https://image.automq.com/wiki/blog/RMs6wpySliTs8dkoKRecEHI6nAd/6.png)
 
 
 
@@ -188,5 +188,3 @@ The comparison of ultimate throughput performance for a single producer and a si
 ## Conclusion
 
 AutoMQ has enhanced the serial processing model of Apache Kafka® into a pipeline processing model through optimizations in its network handling, substantially increasing the write performance of single partitions. This improvement allows for single partition global order messages to meet the performance requirements of more scenarios. Despite the significant gains in peak throughput and reduced latency with the pipeline processing model, it is still recommended to find a reasonable method of data partitioning to avoid scenarios with a single producer and single partition, and to prevent partition hotspots as much as possible. The capability of a single partition always has its limits. Excessively increasing the throughput of a single partition not only results in larger granularity of cluster elasticity, reducing the cost-effectiveness of scalability, but also poses challenges to the non-scalable processing power of downstream consumers.
-
-

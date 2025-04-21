@@ -19,7 +19,7 @@ This article will delve into the evolutionary journey of Kafka's storage archite
 
 Apache Kafka®, widely used as a stream processing platform, has traditionally centered around a local disk-based Shared Nothing architecture. However, as cloud computing technologies advance, this traditional architecture is facing unprecedented challenges. The Shared Nothing architecture means there are no shared resources in the system; each node possesses its own storage and computing resources and performs tasks independently. While this architecture offers good scalability and fault tolerance in certain scenarios, its limitations in cloud environments are becoming increasingly apparent:
 
-import VNLBSP from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/1.png';
+![](https://image.automq.com/wiki/blog/Hn51wuE5hix9Fjk5lQ6c7FPdn06/1.png)
 
 
 
@@ -31,13 +31,13 @@ import VNLBSP from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/1.png';
 
 4. Lack of elasticity: The Shared Nothing architecture of Kafka clusters lacks flexibility in scaling. Each Broker node is strongly coupled with local disks, limiting the cluster's ability to adapt to dynamic workloads and achieve automatic scaling \[5\]. When data traffic surges, because partitions cannot be reassigned quickly, Kafka clusters struggle to rapidly expand resources to meet demand. Similarly, when the load decreases, it is also difficult to reduce resources in a timely manner, leading to low resource utilization and cost wastage. Users cannot take advantage of public cloud features such as resource sharing and pay-as-you-go, and must revert to the traditional data center practice of reserving resources, resulting in idle resource wastage. Even if scaling is manually performed, due to the replication of partition data, it remains a high-risk operation. Due to the lack of elasticity, it is not possible to scale the cluster in/out quickly, thus true pay-as-you-go, the application of cloud Spot instances, and genuine Serverless are out of the question.
 
-import NOOSFP from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/2.png';
+![](https://image.automq.com/wiki/blog/Hn51wuE5hix9Fjk5lQ6c7FPdn06/2.png)
 
 
 
 5. Multi-AZ network traffic costs: Cloud providers charge substantial fees for network transfers between multiple AZs. An analysis of Kafka's costs on Confluent's blog found that network costs can account for over 80% \[6\]. Deploying a Kafka cluster that supports multi-AZ disaster recovery with three replicas, based on the local disk-based Shared Nothing architecture, incurs significant network I/O and associated costs during client read/write operations and scaling, making it an uneconomical approach.
 
-import CHQMOD from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/3.png';
+![](https://image.automq.com/wiki/blog/Hn51wuE5hix9Fjk5lQ6c7FPdn06/3.png)
 
 
 
@@ -45,7 +45,7 @@ import CHQMOD from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/3.png';
 
 ## Tiered Storage Won't Fix Kafka
 
-import AGVQOJ from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/4.png';
+![](https://image.automq.com/wiki/blog/Hn51wuE5hix9Fjk5lQ6c7FPdn06/4.png)
 
 
 
@@ -55,7 +55,7 @@ The concept of Tiered Storage has been discussed in the Apache Kafka® community
 
 - Operational complexity: Although tiered storage is adopted, the operational complexity of Kafka has not been simplified; rather, it has introduced additional complexities due to the integration of object storage. Using tiered storage does not truly decouple brokers from local disks. Data reassignment during scaling and partition reassignment remains a complex and error-prone task. For example, even Confluent's Dedicated clusters, which use tiered storage, can still take several hours or longer to scale \[\[7\]\].
 
-import GKJBVI from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/5.png';
+![](https://image.automq.com/wiki/blog/Hn51wuE5hix9Fjk5lQ6c7FPdn06/5.png)
 
 
 
@@ -67,13 +67,13 @@ From the analysis above, it is clear that while tiered storage has somewhat addr
 
 ## Writing S3 directly Won't Fix Kafka Either
 
-import PNHJHQ from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/6.png';
+![](https://image.automq.com/wiki/blog/Hn51wuE5hix9Fjk5lQ6c7FPdn06/6.png)
 
 
 
 Although writing data directly into S3 object storage is an appealing solution \[6\], it is not a panacea for Kafka's problems. This method might solve elasticity and cost issues in a Shared Nothing architecture, but it sacrifices latency. If there could be a solution that balances latency and elasticity, why would I need to compromise? For streaming systems, latency is extremely important \[8\]. In scenarios such as financial transactions, online gaming, and streaming media, latency is a crucial and non-negotiable metric. Latency directly relates to the user experience, data processing efficiency, and the competitive edge of businesses. Sacrificing latency would cause streaming systems to lose key application scenarios, which contradicts Kafka's original design intention to achieve low latency.
 
-import CQOAJV from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/7.png';
+![](https://image.automq.com/wiki/blog/Hn51wuE5hix9Fjk5lQ6c7FPdn06/7.png)
 
 
 
@@ -85,7 +85,7 @@ Although writing directly to S3 may provide a cost-effective storage solution in
 
 ## Innovation in Shared Storage
 
-import FMOORQ from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/8.png';
+![](https://image.automq.com/wiki/blog/Hn51wuE5hix9Fjk5lQ6c7FPdn06/8.png)
 
 
 
@@ -101,7 +101,7 @@ If one does not understand the advantages of our storage architecture, it's easy
 
 We have been continuously striving to build the next generation of truly cloud-native streaming systems, which can fully exploit the potential of public cloud services. A critical characteristic of a truly cloud-native system is to fully utilize the scalable and technologically advanced cloud services available on the public cloud. The key here is the shift from the traditional hardware-centric software mindset to a design oriented towards cloud services. The EBS cloud service is fundamentally a distributed storage, implementing multi-replica technology similar to systems like HDFS, Bookekeeper, and due to its large-scale application in the cloud, it has a lower marginal cost. Therefore, cloud providers like Alibaba Cloud have invested over a decade in optimizing storage technology with over 15 million lines of C++ code supporting these advancements; AWS also uses integrated hardware and software technologies like Nitro Card\[13\] to even rewrite network protocols suitable for LANs embedded in the hardware, thereby providing highly durable, reliable, and low-latency cloud storage services. Believing that cloud storage is less reliable than local disks or has latency issues is now an outdated notion. The current mainstream cloud providers offer mature enough cloud disk services, and standing on the shoulders of giants rather than reinventing the wheel can better empower the innovation of cloud-native software.
 
-import NECVII from './Hn51wuE5hix9Fjk5lQ6c7FPdn06/9.png';
+![](https://image.automq.com/wiki/blog/Hn51wuE5hix9Fjk5lQ6c7FPdn06/9.png)
 
 
 
@@ -164,11 +164,3 @@ As cloud computing and cloud-native concepts evolve, Kafka faces significant cha
 \[16\] GCP Regional Persistent Disk: https://cloud.google.com/compute/docs/disks/high-availability-regional-persistent-disk
 
 \[17\] Azure ZRS Disk: https://learn.microsoft.com/en-us/azure/virtual-machines/disks-deploy-zrs?tabs=portal
-
-
-
-
-
-
-
-

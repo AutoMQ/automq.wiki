@@ -23,7 +23,7 @@ S3Stream has designed a cold-hot isolated cache system that consists of Log Cach
 
 Delta WAL, as a component in S3Stream that supports high-performance persistent WAL, is primarily used to efficiently persist data from Log Cache to raw devices. 
 
-import VLOKSQ from './EMVIw7htWi5XCTkBv18cCKUVngc/1.png';
+![](https://image.automq.com/wiki/blog/EMVIw7htWi5XCTkBv18cCKUVngc/1.png)
 
 
 
@@ -165,7 +165,7 @@ RecordHeader is the header information of each record in Delta WAL, defined in S
 
 SlidingWindow is the sliding window for writing in DeltaWAL, defined in SlidingWindowService.java. It is used to allocate the writing position for each record and control the writing of the record. It consists of several positions, as shown below: 
 
-import QBJNCD from './EMVIw7htWi5XCTkBv18cCKUVngc/2.png';
+![](https://image.automq.com/wiki/blog/EMVIw7htWi5XCTkBv18cCKUVngc/2.png)
 
 
 
@@ -183,7 +183,7 @@ import QBJNCD from './EMVIw7htWi5XCTkBv18cCKUVngc/2.png';
 
 AutoMQ has fully considered the billing items of the cloud disk and the characteristics of the underlying implementation in the design of writing implementation, in order to maximize performance and cost-effectiveness. Taking AWS EBS GP3 as an example, it provides 3000 IOPS for free, so the time threshold of Delta WAL is set to 1/3000 seconds by default, to match the free IOPS quota and avoid extra costs. In addition, AutoMQ has introduced a batch size threshold \(default is 256 KiB) to avoid sending too large Records to the cloud disk. The underlying implementation of the cloud disk will split records larger than 256 KiB into multiple 256 KiB small data blocks and write them to the persistent medium in sequence. AutoMQ's split operation ensures parallel writing at the bottom of the cloud disk, improving write performance. The following figure shows the specific writing process of Delta WAL:
 
-import SIQGBI from './EMVIw7htWi5XCTkBv18cCKUVngc/3.png';
+![](https://image.automq.com/wiki/blog/EMVIw7htWi5XCTkBv18cCKUVngc/3.png)
 
 
 
@@ -317,5 +317,3 @@ We can see that
 ##  Conclusion
 
 DeltaWAL, as a part of S3Stream, is one of the core components of AutoMQ. It is based on raw devices, avoiding Page Cache pollution, improving write performance, and faster recovery after crashes. In its implementation, we fully utilize the IOPS and bandwidth of the cloud disk to ensure the performance of DeltaWAL, thereby ensuring the low latency and high throughput of AutoMQ. In the future, we will support more features, such as dynamically changing the size of DeltaWAL, to meet more scenarios.
-
-
