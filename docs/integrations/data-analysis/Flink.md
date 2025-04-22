@@ -20,7 +20,7 @@ This document uses Flink version v1.19.0. Follow the official documentation [Fli
 
 ### Install and Launch AutoMQ
 
-Refer to the [AutoMQ Quick Start](https://docs.automq.com/automq/getting-started/deploy-locally) documentation to deploy an AutoMQ cluster locally. This example uses AutoMQ version v1.0.4.
+Refer to the [AutoMQ Quick Start](https://www.automq.com/docs/automq/getting-started/deploy-locally) documentation to deploy an AutoMQ cluster locally. This example uses AutoMQ version v1.0.4.
 
 
 

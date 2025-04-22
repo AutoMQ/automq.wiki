@@ -44,7 +44,7 @@ To monitor the status of the cluster, you will need the following setup:
 
 ### Deploy AutoMQ
 
-Refer to the AutoMQ documentation: [Cluster Deployment | AutoMQ](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) [5]. Before starting the deployment, add the following configuration parameters to enable the Prometheus scrape interface. After starting the AutoMQ cluster with these parameters, each node will open an additional HTTP interface to pull AutoMQ monitoring metrics. These metrics follow the Prometheus Metrics format.
+Refer to the AutoMQ documentation: [Cluster Deployment | AutoMQ](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) [5]. Before starting the deployment, add the following configuration parameters to enable the Prometheus scrape interface. After starting the AutoMQ cluster with these parameters, each node will open an additional HTTP interface to pull AutoMQ monitoring metrics. These metrics follow the Prometheus Metrics format.
 
 ```
 
@@ -67,7 +67,7 @@ kafka_request_time_mean_milliseconds{otel_scope_name="io.opentelemetry.jmx",type
 
 ```
 
-For more information on the metrics, refer to the AutoMQ official documentation: [Metrics | AutoMQ](https://docs.automq.com/automq/observability/metrics) [6].
+For more information on the metrics, refer to the AutoMQ official documentation: [Metrics | AutoMQ](https://www.automq.com/docs/automq/observability/metrics) [6].
 
 ### Deploying Prometheus
 
@@ -205,7 +205,7 @@ docker run -d \
 
 ```
 
-This way, you will have a Prometheus service collecting AutoMQ Metrics. For more information on integrating AutoMQ Metrics with Prometheus, refer to: [Integrate Metrics with Prometheus | AutoMQ](https://docs.automq.com/automq/observability/integrating-metrics-with-prometheus) [7].
+This way, you will have a Prometheus service collecting AutoMQ Metrics. For more information on integrating AutoMQ Metrics with Prometheus, refer to: [Integrate Metrics with Prometheus | AutoMQ](https://www.automq.com/docs/automq/observability/integrating-metrics-with-prometheus) [7].
 
 ### Deploy Nightingale Monitoring
 
@@ -541,11 +541,11 @@ This article elaborates on how to comprehensively monitor an AutoMQ cluster usin
 
 \[4\] Prometheus：https://prometheus.io/docs/prometheus/latest/getting_started/
 
-\[5\] Cluster Deployment | AutoMQ: https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux
+\[5\] Cluster Deployment | AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
 
-\[6\] Metrics | AutoMQ：https://docs.automq.com/automq/observability/metrics
+\[6\] Metrics | AutoMQ：https://www.automq.com/docs/automq/observability/metrics
 
-\[7\] Integrating Metrics into Prometheus: https://docs.automq.com/automq/observability/integrating-metrics-with-prometheus
+\[7\] Integrating Metrics into Prometheus: https://www.automq.com/docs/automq/observability/integrating-metrics-with-prometheus
 
 \[8\] Deployment Instructions: https://flashcat.cloud/docs/content/flashcat-monitor/nightingale-v7/install/intro/
 
