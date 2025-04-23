@@ -113,7 +113,7 @@ To validate the cost advantage of AutoMQ, deploy an AutoMQ cluster on AWS and si
 
 ### Test Plan
 
-- Refer to [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) for quick deployment of an AutoMQ cluster.
+- Refer to [Cluster Deployment on Linux▸](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) for quick deployment of an AutoMQ cluster.
 
 - Use the [OpenMessaging Benchmark Framework](https://openmessaging.cloud/docs/benchmarks/) to send and receive messages on the cluster continuously for 24 hours.
 

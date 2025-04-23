@@ -36,7 +36,7 @@ From the very first day of its design, AutoMQ fully considered the cold and hot 
 
 ## Cold Read Performance Evaluation of AutoMQ
 
-The following table results are derived from the actual benchmark of AutoMQ vs. Kafka ([Benchmark: AutoMQ vs. Apache Kafka▸](https://docs.automq.com/automq/benchmarks/benchmark-automq-vs-apache-kafka)), demonstrating that under the same load and machine types, AutoMQ maintains the same level of cold read performance as Kafka without affecting write throughput and latency.
+The following table results are derived from the actual benchmark of AutoMQ vs. Kafka ([Benchmark: AutoMQ vs. Apache Kafka▸](https://www.automq.com/docs/automq/benchmarks/benchmark-automq-vs-apache-kafka)), demonstrating that under the same load and machine types, AutoMQ maintains the same level of cold read performance as Kafka without affecting write throughput and latency.
 
 
 | Comparison Item<br/> | Send Latency During Cold Read<br/> | Impact on Send Traffic During Cold Read<br/> | Cold Read Efficiency<br/>(Time to Read 4TiB Data)<br/> |

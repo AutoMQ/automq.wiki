@@ -155,7 +155,7 @@ Finally, given that public cloud outages are inevitable, even though AutoMQ reli
 
 \[5\]. AutoMQ Performance Testing Framework: https://github.com/AutoMQ/openmessaging-benchmark
 
-\[6\]. AutoMQ Performance White Paper: https://docs.automq.com/docs/automq-s3kafka/CYxlwqDBHitThCkxSl2cePxrnBc
+\[6\]. AutoMQ Performance White Paper: https://www.automq.com/docs/automq/benchmarks/benchmark-automq-vs-apache-kafka
 
 \[7\]. Chaos Mesh components: https://chaos-mesh.org/
 

@@ -113,7 +113,7 @@ If offset rollbacks occur when switching consumers, a small number of messages w
 
 After understanding the background of cluster reassignment, it is recommended to choose the corresponding solution based on the current cluster situation:
 
-- **Migrating from Apache Kafka to AutoMQ:** Refer to the reassignment plan and implement the reassignment step by step in batches. [Migrating from Apache Kafka to AutoMQ▸](https://docs.automq.com/automq/migration/migrating-from-apache-kafka-to-automq)
+- **Migrating from Apache Kafka to AutoMQ:** Refer to the reassignment plan and implement the reassignment step by step in batches. [Migrating from Apache Kafka to AutoMQ▸](https://www.automq.com/docs/automq/migration/migrating-from-apache-kafka-to-automq)
 
 
 

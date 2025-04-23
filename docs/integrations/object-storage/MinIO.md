@@ -192,7 +192,7 @@ bin/kafka-server-start.sh --s3-url="s3://s3.cn-northwest-1.amazonaws.com.cn?s3-a
 
 #### Parameter Description
 
-When using the startup command, unspecified parameters will adopt [Apache Kafka's default configurations](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html). For [parameters newly added by AutoMQ](https://docs.automq.com/automq/deployment/configuration), AutoMQ's default values will be used. To override the default configurations, you can add additional --override key=value parameters at the end of the command.
+When using the startup command, unspecified parameters will adopt [Apache Kafka's default configurations](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html). For [parameters newly added by AutoMQ](https://www.automq.com/docs/automq/deployment/configuration), AutoMQ's default values will be used. To override the default configurations, you can add additional --override key=value parameters at the end of the command.
 
 
 | Parameter Name<br/> | Required<br/> | Description<br/> |
@@ -207,7 +207,7 @@ When using the startup command, unspecified parameters will adopt [Apache Kafka'
 | s3.wal.path<br/> | No<br/> | In a production environment, it is recommended to store AutoMQ WAL data on a newly mounted bare device for better performance. AutoMQ supports writing data to bare devices, reducing latency. Ensure the correct path is configured to store WAL data.<br/> |
 | autobalancer.controller.enable<br/> | No<br/> | Default value is false, which disables traffic self-balancing. When enabled, AutoMQ's auto balancer component will automatically reassign partitions to ensure overall traffic is balanced.<br/> |
 
-> Tips: To enable continuous traffic self-balancing or run [Example: Self-Balancing When Cluster Nodes Change](https://docs.automq.com/automq/getting-started/example-self-balancing-when-cluster-nodes-change), it is recommended to explicitly specify the parameter --override autobalancer.controller.enable=true when starting the Controller.
+> Tips: To enable continuous traffic self-balancing or run [Example: Self-Balancing When Cluster Nodes Change](https://www.automq.com/docs/automq/getting-started/example-self-balancing-when-cluster-nodes-change), it is recommended to explicitly specify the parameter --override autobalancer.controller.enable=true when starting the Controller.
 
 
 #### Background Running
@@ -259,7 +259,7 @@ bin/kafka-server-start.sh ...\
 
 
 
-At this point, you have completed the AutoMQ cluster deployment based on MinIO, and you have a low-cost, low-latency, second-level elastic Kafka cluster. If you want to further experience AutoMQ's second-level partition reassignment and continuous self-balancing features, you can refer to the [official example](https://docs.automq.com/automq/getting-started).
+At this point, you have completed the AutoMQ cluster deployment based on MinIO, and you have a low-cost, low-latency, second-level elastic Kafka cluster. If you want to further experience AutoMQ's second-level partition reassignment and continuous self-balancing features, you can refer to the [official example](https://www.automq.com/docs/automq/getting-started/deploy-locally).
 
 
 

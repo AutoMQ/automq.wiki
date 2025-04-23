@@ -20,7 +20,7 @@ In order to allow developers and friends interested in AutoMQ to better experien
 
 ## Get a dedicated link for zero-cost trial
 
-Fill in the [trial form ](https://www.automq.com/zh/quick-start#Enterprise)on the AutoMQ official website, and mark "zero-cost trial" in the  ``` business scenario and scale  ``` column. We will contact you within 30 minutes during working days and send you a dedicated free trial access link and the Helm Chart of AutoMQ Enterprise Edition trial. Then you can log in to the free trial platform as follows to get a free 3-day trial qualification.
+Fill in the [trial form ](https://www.automq.com/contact)on the AutoMQ official website, and mark "zero-cost trial" in the  ``` business scenario and scale  ``` column. We will contact you within 30 minutes during working days and send you a dedicated free trial access link and the Helm Chart of AutoMQ Enterprise Edition trial. Then you can log in to the free trial platform as follows to get a free 3-day trial qualification.
 
 ![](https://image.automq.com/wiki/blog/experience-automq-enterprise-edition-on-eks-at-zero-cost/2.png)
 

@@ -30,7 +30,7 @@ AutoMQ supports deployment in a Private Cloud. You can choose to build your own 
 
 
 
-- Download the binary installation package to install AutoMQ. Refer to: [Software Artifact▸](https://docs.automq.com/automq/releases/software-artifact)。
+- Download the binary installation package to install AutoMQ. Refer to [Software Artifact▸](https://www.automq.com/docs/automq/releases/software-artifact).
 
 - Create two custom-named object storage buckets, such as automq-data and automq-ops.
 
@@ -44,6 +44,11 @@ Please refer to the official website for more detailed information.
 
 - [Endpoint & Region](https://docs.aws.amazon.com/zh_cn/general/latest/gr/s3.html)
 
+
+It is recommended to restrict the resources to specific buckets in a production environment.
+
+
+
 ```
 
 {
@@ -56,11 +61,11 @@ Please refer to the official website for more detailed information.
                 "s3:PutObject",
                 "s3:GetObject",
                 "s3:AbortMultipartUpload",
-                "s3:DeleteObject"
+                "s3:DeleteObject",
+                "s3:ListBucket"
             ],
             "Resource": [
-                "arn:aws-cn:s3:::automq-data/*",
-                "arn:aws-cn:s3:::automq-ops/*"
+                "*"
             ]
         }
     ]
@@ -262,15 +267,15 @@ Allow group 'AutoMQ PoC' to manage objects in tenancy where any {target.bucket.n
 
 AutoMQ requires EBS and S3 services. As long as the cloud platform supports the standard protocols for these two services, AutoMQ can run on that platform. The AutoMQ Team will continuously improve the compatibility test reports for other cloud platforms. The completed compatibility tests are as follows:
 
-- [Runs on Cloud▸](https://docs.automq.com/automq/deployment/runs-on-cloud)
+- [Runs on Cloud▸](https://www.automq.com/docs/automq/deployment/runs-on-cloud)
 
-- [Runs on CEPH▸](https://docs.automq.com/automq/deployment/runs-on-ceph)
+- [Runs on CEPH▸](https://www.automq.com/docs/automq/deployment/runs-on-ceph)
 
-- [Runs on MinIO▸](https://docs.automq.com/automq/deployment/runs-on-minio)
+- [Runs on MinIO▸](https://www.automq.com/docs/automq/deployment/runs-on-minio)
 
-- [Runs on CubeFS▸](https://docs.automq.com/automq/deployment/runs-on-cubefs)
+- [Runs on CubeFS▸](https://www.automq.com/docs/automq/deployment/runs-on-cubefs)
 
-- [Runs on HDFS▸](https://docs.automq.com/automq/deployment/runs-on-hdfs)
+- [Runs on HDFS▸](https://www.automq.com/docs/automq/deployment/runs-on-hdfs)
 
 
 ## Install and Start the AutoMQ Cluster
@@ -347,7 +352,7 @@ brokers:
 
 - ``` brokers ``` ：Broker node list, needs to be replaced with actual values;
 
-#### Data Volume Path
+#### [Optional] EBS WAL: Configure the Path for the Data Volume.
 
 The default location for AutoMQ to store metadata and WAL data is the /tmp directory. For better suitability in production or formal testing environments, it is recommended to add global configurations in the cluster configuration template. Set the metadata directory log.dirs and the WAL data directory s3.wal.path to paths that are set to persistent storage. The configuration reference is as follows:
 
@@ -360,6 +365,25 @@ global:
     s3.ops.buckets=1@s3://xxx_bucket?region=us-east-1
     log.dirs=/root/kraft-logs
     s3.wal.path=/root/kraft-logs/s3wal
+   
+  ...
+
+```
+
+#### [Optional] Direct S3 Cluster Configuration.
+
+No local data storage volume is needed; data is persisted directly to object storage. The configuration reference is as follows:
+
+```
+
+global:
+  ...
+  configs: |
+    s3.data.buckets=0@s3://xxx_bucket?region=us-east-1
+    s3.ops.buckets=1@s3://xxx_bucket?region=us-east-1
+    log.dirs=/root/kraft-logs
+    # Complete Format 0@s3://$bucket?region=$region[&endpoint=$endpoint][&pathStyle=$enablePathStyle][&batchInterval=$batchInterval][&maxBytesInBatch=$maxBytesInBatch][&maxUnflushedBytes=$maxUnflushedBytes][&maxInflightUploadCount=$maxInflightUploadCount].
+    s3.wal.path=0@s3://xxx_bucket?region=us-east-1
    
   ...
 
@@ -398,15 +422,15 @@ KAFKA_S3_ACCESS_KEY=xxxx KAFKA_S3_SECRET_KEY=xxxx ./bin/kafka-server-start.sh -d
 
 After starting the AutoMQ cluster, you can run the following demo to verify its functionality.
 
-1. [Example: Produce & Consume Message▸](https://docs.automq.com/automq/getting-started/example-produce-consume-message)
+1. [Example: Produce & Consume Message▸](https://www.automq.com/docs/automq/getting-started/example-produce-consume-message)
 
-1. [Example: Simple Benchmark▸](https://docs.automq.com/automq/getting-started/example-simple-benchmark)
+1. [Example: Simple Benchmark▸](https://www.automq.com/docs/automq/getting-started/example-simple-benchmark)
 
-1. [Example: Partition Reassignment in Seconds▸](https://docs.automq.com/automq/getting-started/example-partition-reassignment-in-seconds)
+1. [Example: Partition Reassignment in Seconds▸](https://www.automq.com/docs/automq/getting-started/example-partition-reassignment-in-seconds)
 
-1. [Example: Self-Balancing When Cluster Nodes Change▸](https://docs.automq.com/automq/getting-started/example-self-balancing-when-cluster-nodes-change)
+1. [Example: Self-Balancing When Cluster Nodes Change▸](https://www.automq.com/docs/automq/getting-started/example-self-balancing-when-cluster-nodes-change)
 
-1. [Example: Continuous Data Self-Balancing▸](https://docs.automq.com/automq/getting-started/example-continuous-data-self-balancing)
+1. [Example: Continuous Data Self-Balancing▸](https://www.automq.com/docs/automq/getting-started/example-continuous-data-self-balancing)
 
 ## Stop and Uninstall the AutoMQ Cluster
 
@@ -428,6 +452,6 @@ bin/kafka-server-stop.sh
 
 ## Related Content
 
-[Try AutoMQ Cloud on the Cloud Marketplace▸](https://docs.automq.com/automq/reference/try-automq-cloud-on-the-cloud-marketplace)
+[Try AutoMQ Cloud on the Cloud Marketplace▸](https://www.automq.com/docs/automq/reference/try-automq-cloud-on-the-cloud-marketplace)
 
 

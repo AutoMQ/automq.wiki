@@ -30,10 +30,8 @@ Check the cluster status using CubeFS command-line tools to verify if the setup 
 
 ```
 
-# 执行命令
 ./build/bin/cfs-cli cluster info
 
-# 结果输出
 [Cluster]
   Cluster name       : cfs_dev
   Master leader      : 172.16.1.101:17010
@@ -200,7 +198,6 @@ AutoMQ provides the \`automq-kafka-admin.sh\` tool for quickly starting AutoMQ. 
 
 ```
 
-### 命令行使用示例
 bin/automq-kafka-admin.sh generate-s3-url \ 
 --s3-access-key=xxx \ 
 --s3-secret-key=yyy \ 
@@ -331,7 +328,7 @@ bin/kafka-server-start.sh --s3-url="s3://s3.cn-northwest-1.amazonaws.com.cn?s3-a
 
 #### Parameter Description
 
-When using the startup command, unspecified parameters will adopt[ Apache Kafka's default configuration](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html). For [new parameters introduced by AutoMQ](https://docs.automq.com/docs/automq-s3kafka/ORGBwfdbNi28aIksMrCcMUCbn0g), AutoMQ's default values will be used. To override the default configuration, you can append additional --override key=value parameters at the end of the command.
+When using the startup command, unspecified parameters will adopt[ Apache Kafka's default configuration](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html). For [new parameters introduced by AutoMQ](https://www.automq.com/docs/automq/deployment/configuration), AutoMQ's default values will be used. To override the default configuration, you can append additional --override key=value parameters at the end of the command.
 
 
 | Parameter Name<br/> | Mandatory<br/> | Description<br/> |
@@ -367,7 +364,7 @@ command > /dev/null 2>&1 &
 
 ```
 
-At this point, you have completed the deployment of an AutoMQ cluster based on CubeFS, having a low-cost, low-latency, second-level elastic Kafka cluster. If you want to further experience AutoMQ's second-level partition reassignment and continuous self-balancing features, you can refer to the [official examples](https://docs.automq.com/docs/automq-opensource/EvqhwAkpriAomHklOUzcUtybn7g).
+At this point, you have completed the deployment of an AutoMQ cluster based on CubeFS, having a low-cost, low-latency, second-level elastic Kafka cluster. If you want to further experience AutoMQ's second-level partition reassignment and continuous self-balancing features, you can refer to the [official examples](https://www.automq.com/docs/automq/getting-started/deploy-locally).
 
 
 

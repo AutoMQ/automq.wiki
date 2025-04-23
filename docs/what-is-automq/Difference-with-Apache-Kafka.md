@@ -32,7 +32,7 @@ A comparison of the two different architectures of Apache Kafka® and AutoMQ is 
 
 **Note:** 
 
-Apache Kafka has planned for tiered storage capabilities starting from version 3.6 (not yet production-ready), which supports offloading historical data to object storage services. This architecture has similarities and differences with AutoMQ's approach, which relies entirely on object storage for the storage layer. For a detailed comparison, refer to [Difference with Tiered Storage▸](https://docs.automq.com/automq/what-is-automq/difference-with-tiered-storage).
+Apache Kafka has planned for tiered storage capabilities starting from version 3.6 (not yet production-ready), which supports offloading historical data to object storage services. This architecture has similarities and differences with AutoMQ's approach, which relies entirely on object storage for the storage layer. For a detailed comparison, refer to [Difference with Tiered Storage▸](https://www.automq.com/docs/automq/what-is-automq/difference-with-tiered-storage).
 
 
 
@@ -72,7 +72,7 @@ The storage unit prices above are based on a comparison between AWS S3 US East E
 
 The cross-node replication traffic costs above are based on the cost of data transfer between AWS AZs.
 
-For a detailed cost comparison between AutoMQ and Apache Kafka, refer to [Cost-Effective: AutoMQ vs. Apache Kafka▸](https://docs.automq.com/automq/benchmarks/cost-effective-automq-vs-apache-kafka).
+For a detailed cost comparison between AutoMQ and Apache Kafka, refer to [Cost-Effective: AutoMQ vs. Apache Kafka▸](https://www.automq.com/docs/automq/benchmarks/cost-effective-automq-vs-apache-kafka).
 
 
 
@@ -92,7 +92,7 @@ As a redesigned, next-generation Kafka release, AutoMQ provides a cost-effective
 
 Referencing the architectural comparison above, AutoMQ abstracts the S3Stream storage repository to replace Apache Kafka's local log storage at the storage layer. The storage layer exposes the same Partition abstraction to the upper layers, allowing modules such as KRaft metadata management, Coordinator, ReplicaManager, and KafkaApis to reuse the original code logic. The storage layer reuses Apache Kafka's logic. AutoMQ supports 100% compatibility with Apache Kafka protocols and semantics and can continuously follow the latest features and bug fixes of Apache Kafka.
 
-For more details on the compatibility between AutoMQ and Apache Kafka, refer to [Compatibility with Apache Kafka▸](https://docs.automq.com/automq/what-is-automq/compatibility-with-apache-kafka).
+For more details on the compatibility between AutoMQ and Apache Kafka, refer to [Compatibility with Apache Kafka▸](https://www.automq.com/docs/automq/what-is-automq/compatibility-with-apache-kafka).
 
 
 

@@ -132,3 +132,5 @@ Taking the Kafka provided by AutoMQ as an example, if you can tolerate the secon
 
 
 Last but not least, if this article has been helpful and insightful to you, come to the [AutoMQ Github repository](https://github.com/AutoMQ/automq) and give us a little star.
+
+

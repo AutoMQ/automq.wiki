@@ -180,7 +180,7 @@ This article introduces the process of integrating Redpanda Console with AutoMQ,
 
 \[2\] Redpanda: https://redpanda.com/
 
-\[3\] Cluster Deployment of AutoMQ: https://docs.automq.com/docs/automq-opensource/IyXrw3lHriVPdQkQLDvcPGQdnNh
+\[3\] Cluster Deployment of AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
 
 \[4\] Quick Start: https://github.com/redpanda-data/console?tab=readme-ov-file#quick-start
 

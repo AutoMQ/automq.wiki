@@ -11,7 +11,7 @@ Prometheus is a widely adopted service for monitoring, alerting, and time series
 
 The feature of integrating metrics into Prometheus is only available in the Business Edition of AutoMQ. If you need to evaluate or learn more about the Business Edition, [please fill out the form, and our product experts will contact you shortly.](https://www.automq.com/contact)
 
-For more information on the differences between the Community Edition and the Business Edition, please refer to [Licensing▸](https://docs.automq.com/automq/what-is-automq/licensing).
+For more information on the differences between the Community Edition and the Business Edition, please refer to [Licensing▸](https://www.automq.com/docs/automq/what-is-automq/licensing).
 
 
 

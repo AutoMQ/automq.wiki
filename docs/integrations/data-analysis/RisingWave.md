@@ -12,7 +12,7 @@ This article will introduce how to import data from AutoMQ into the RisingWave d
 
 ## Prepare AutoMQ and Test Data
 
-Refer to [Deploy Locally▸](https://docs.automq.com/automq/getting-started/deploy-locally) to deploy AutoMQ, ensuring network connectivity between AutoMQ and RisingWave.
+Refer to [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally) to deploy AutoMQ, ensuring network connectivity between AutoMQ and RisingWave.
 
 Quickly create a Topic named `example_topic` in AutoMQ and write a test JSON message into it by following these steps.
 

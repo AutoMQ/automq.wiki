@@ -125,10 +125,8 @@ For demonstration purposes, we have adjusted some parameters
 
 ```shell
 
-# 创建topic
 ./kafka-topics.sh --create --topic automq-test --bootstrap-server 192.168.31.129:9092
 
-# 写入数据，这里执行3次，每次写入5000条
 ./kafka-producer-perf-test.sh --record-size=1024 --producer-props linger.ms=0 acks=-1 bootstrap.servers=main:9092 --num-records=50000 --throughput -1 --topic automq-test
 
 ```
@@ -173,7 +171,6 @@ Files like 000000000000000xxxxxx-00000000xxx.checkpoint are snapshots generated 
 
 ```shell
 
-# 打开快照文件
 ./kafka-metadata-shell.sh -s /tmp/kraft-combined-logs/__cluster_metadata-0/000000000000000xxxxxx-00000000xxx.checkpoint
 
 ```
@@ -455,8 +452,10 @@ As we can see, the data parsing was successful\! With this, we have completed th
 
 # Reference
 
-1. AutoMQ Configuration Documentation: https://docs.automq.com/docs/automq-s3kafka/ORGBwfdbNi28aIksMrCcMUCbn0g
+1. AutoMQ Configuration Documentation: https://www.automq.com/docs/automq/deployment/configuration
 
 2. Technical Analysis: How AutoMQ achieves high performance WAL using raw devices: https://mp.weixin.qq.com/s/rPBOFyVXbmauj-Yjy-rkbg
 
-3. Kafka RecordBatch Message Format Documentation: https://kafka.apache.org/documentation/\#recordbatch
+3. Kafka RecordBatch Message Format Documentation: https://kafka.apache.org/documentation#recordbatch
+
+

@@ -24,7 +24,7 @@ For simplicity, ZooKeeper runs as a single instance. The Kafka Broker, however, 
 
 ###  1. Enabling JMX Monitoring for Kafka
 
-According to Kafka's official documentation, you can obtain Kafka's metrics information through JMX. Refer to \[Kafka Documentation\]\(https://kafka.apache.org/documentation/\#monitoring). JMX stands for “Java Management Extensions”, which is a framework for monitoring and managing Java applications. It was once very popular and used in many JavaEE application server middleware, including the famous WebLogic, for configuration management and monitoring. Many scenarios involving the use of Zabbix monitoring software for application server middleware are also done through JMX. Key points of JMX technology include:
+According to Kafka's official documentation, you can obtain Kafka's metrics information through JMX. Refer to \[Kafka Documentation\]\(https://kafka.apache.org/documentation/#monitoring). JMX stands for “Java Management Extensions”, which is a framework for monitoring and managing Java applications. It was once very popular and used in many JavaEE application server middleware, including the famous WebLogic, for configuration management and monitoring. Many scenarios involving the use of Zabbix monitoring software for application server middleware are also done through JMX. Key points of JMX technology include:
 
 1. - In the JVM system, objects that need to be managed or monitored are called MBeans \(Managed Beans). We don't need to worry about whether it's a standard MBean, dynamic MBean, or model MBean; essentially, it's just a regular Java object.
 
@@ -233,7 +233,7 @@ model contains 662 documentable templates
 [info] Main Scala API documentation successful.
 [success] All package validations passed
 [info] Your package is ready in /home/xuqingkang/CMAK/target/universal/cmak-3.0.0.7.zip
-[success] Total time: 114 s (01:54), completed 2024年6月2日 上午10:39:58
+[success] Total time: 114 s (01:54)
 
 ```
 
@@ -291,7 +291,7 @@ In the source code of AutoMQ \(link: https://github.com/AutoMQ/automq), there ar
 
 ```
 
->cat install.sh //直接调用docker compose启动容器
+>cat install.sh
 start_containers() {
   docker compose -f ./docker-compose.yaml up -d
   echo "Done."

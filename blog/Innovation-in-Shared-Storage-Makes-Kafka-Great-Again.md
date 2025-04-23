@@ -164,3 +164,11 @@ As cloud computing and cloud-native concepts evolve, Kafka faces significant cha
 \[16\] GCP Regional Persistent Disk: https://cloud.google.com/compute/docs/disks/high-availability-regional-persistent-disk
 
 \[17\] Azure ZRS Disk: https://learn.microsoft.com/en-us/azure/virtual-machines/disks-deploy-zrs?tabs=portal
+
+
+
+
+
+
+
+

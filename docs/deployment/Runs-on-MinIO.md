@@ -70,7 +70,7 @@ The following are the necessary parameters required to generate the S3 URL:
 | --s3-data-bucket<br/> | automq-data<br/> | -<br/> |
 | --s3-ops-bucket<br/> | automq-ops<br/> | -<br/> |
 
-After completing the WAL and S3URL configuration, you can now deploy AutoMQ. Please follow the instructions in [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux).
+After completing the WAL and S3URL configuration, you can now deploy AutoMQ. Please follow the instructions in [Cluster Deployment on Linux▸](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux).
 
 
 

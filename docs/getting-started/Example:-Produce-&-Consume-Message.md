@@ -9,13 +9,13 @@
 This article aims to guide you through a simple message send and receive load to verify the core features of AutoMQ.
 
 
-After successfully installing AutoMQ using the [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) method, you will obtain a list of Bootstrap Server addresses similar to the following format:
+After successfully installing AutoMQ using the [Cluster Deployment on Linux▸](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) method, you will obtain a list of Bootstrap Server addresses similar to the following format:
 
 192.168.0.1:9092,192.168.0.2:9092
 
 
 
-If you installed it via [Deploy Locally▸](https://docs.automq.com/automq/getting-started/deploy-locally), the Bootstrap Server address will be:
+If you installed it via [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally), the Bootstrap Server address will be:
 
 broker1:9092,broker2:9092
 
@@ -32,7 +32,7 @@ In all steps, ensure to replace the Bootstrap Server address with the one you ac
 - Docker
 
 
-If the container image download is slow, refer to [Docker Hub Mirror Configuration▸](https://docs.automq.com/automq/reference/docker-hub-mirror-configuration)
+If the container image download is slow, refer to [Docker Hub Mirror Configuration▸](https://www.automq.com/docs/automq/reference/docker-hub-mirror-configuration)
 
 
 

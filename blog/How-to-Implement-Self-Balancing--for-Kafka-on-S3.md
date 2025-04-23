@@ -242,7 +242,7 @@ In this article, we have extensively explored how AutoMQ, through its built-in a
 
 \[1\] Cruise Control for Apache Kafka: https://github.com/linkedin/cruise-control
 
-\[2\] A Distinctive Cloud-Native Architecture of AutoMQ: https://docs.automq.com/docs/automq-s3kafka/X1DBwDdzWiCMmYkglGHcKdjqn9f
+\[2\] A Distinctive Cloud-Native Architecture of AutoMQ: https://www.automq.com/docs/automq/what-is-automq/overview
 
 \[3\] Analysis of Principles: How AutoMQ Achieves High Performance WAL on Bare Devices: Analysis of Principles: How AutoMQ Achieves High Performance WAL on Bare Devices
 

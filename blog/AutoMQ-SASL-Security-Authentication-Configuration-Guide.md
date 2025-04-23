@@ -26,7 +26,7 @@ Kafka servers support listening to connections on multiple ports. **This is conf
 
 ```
 
-举例：
+Examples:
 
 ```
 

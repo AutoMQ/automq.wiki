@@ -72,7 +72,7 @@ Produce JSON formatted test data, which should correspond to the previously ment
 
 {
   "id": 1,
-  "name": "测试用户",
+  "name": "testuser",
   "timestamp": "2023-11-10T12:00:00",
   "status": "active"
 }
@@ -85,7 +85,7 @@ Employ Kafka's command-line tools or programmatic approaches to write the test d
 
 ```bash
 
-echo '{"id": 1, "name": "测试用户", "timestamp": "2023-11-10T12:00:00", "status": "active"}' | sh kafka-console-producer.sh --broker-list 10.0.96.4:9092 --topic example_topic
+echo '{"id": 1, "name": "testuser", "timestamp": "2023-11-10T12:00:00", "status": "active"}' | sh kafka-console-producer.sh --broker-list 10.0.96.4:9092 --topic example_topic
 
 ```
 

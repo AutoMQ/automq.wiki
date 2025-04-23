@@ -56,7 +56,6 @@ AutoMQ provides the automq-kafka-admin.sh tool to quickly start AutoMQ. Simply p
 
 ```
 
-### 命令行使用示例
 bin/automq-kafka-admin.sh generate-s3-url \
 --s3-access-key=xxx \
 --s3-secret-key=yyy \

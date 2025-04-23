@@ -9,13 +9,13 @@
 This guide aims to walk you through verifying AutoMQ's second-level partition reassignment functionality. First, create a new Kafka topic with one partition and start a producer to write a specified amount of data into it. Then, reassign the partition between different AutoMQ brokers using the reassign command, and observe the time it takes to complete the partition reassignment.
 
 
-After successfully installing AutoMQ via [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux), you will obtain a list of Bootstrap Server addresses similar to the following format:
+After successfully installing AutoMQ via [Cluster Deployment on Linux▸](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux), you will obtain a list of Bootstrap Server addresses similar to the following format:
 
 192.168.0.1:9092,192.168.0.2:9092
 
 
 
-If you installed it through [Deploy Locally▸](https://docs.automq.com/automq/getting-started/deploy-locally), the Bootstrap Server addresses will be:
+If you installed it through [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally), the Bootstrap Server addresses will be:
 
 broker1:9092,broker2:9092
 
@@ -32,7 +32,7 @@ Throughout all steps, ensure you replace the Bootstrap Server addresses with the
 - Docker
 
 
-If downloading the container image is slow, please refer to [Docker Hub Mirror Configuration▸](https://docs.automq.com/automq/reference/docker-hub-mirror-configuration)
+If downloading the container image is slow, please refer to [Docker Hub Mirror Configuration▸](https://www.automq.com/docs/automq/reference/docker-hub-mirror-configuration)
 
 
 

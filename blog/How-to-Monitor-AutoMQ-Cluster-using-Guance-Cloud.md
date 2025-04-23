@@ -101,7 +101,7 @@ In this section, we will configure the AutoMQ collector for DataKit on the serve
 
   [[inputs.prom]]
   
-  urls = ["http://clientIP:8890/metrics"]   # clientIP 为你自己的服务器地址
+  urls = ["http://clientIP:8890/metrics"]
   source = "AutoMQ"
 
   ## Keep Exist Metric Name
@@ -176,11 +176,11 @@ In this article, we introduced how to perfectly integrate the Guance Cloud platf
 
 \[3\] AutoMQ: https://www.automq.com
 
-\[4\] Cluster Deployment of AutoMQ: https://docs.automq.com/en/docs/automq-opensource/IyXrw3lHriVPdQkQLDvcPGQdnNh
+\[4\] Cluster Deployment of AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
 
 \[5\] Host Installation - Guance Cloud Documentation: https://docs.guance.com/datakit/datakit-install/
 
-\[6\] Metrics | AutoMQ：https://docs.automq.com/docs/automq-opensource/ArHpwR9zsiLbqwkecNzcqOzXn4b
+\[6\] Metrics | AutoMQ：https://www.automq.com/docs/automq/observability/metrics
 
 \[7\] Dashboard Example: https://console.guance.com/scene/dashboard/createDashboard?w=wksp_63b96920660e4962a07429b65ef163e7&lak=Scene
 

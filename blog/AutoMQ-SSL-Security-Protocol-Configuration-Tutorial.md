@@ -260,7 +260,6 @@ Now, we want to configure the server with a CA-signed certificate. First, we nee
 ```
 
 keytool -keystore ssl.keystore.jks -alias localhost -certreq -file cert-file
-# cert-file即我们生成的csr文件
 
 ```
 

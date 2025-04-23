@@ -6,6 +6,10 @@
 
 
 
+# What Is AutoMQ
+
+
+
 AutoMQ re-engineers Kafka for the cloud by decoupling storage to object storage. While maintaining **100% compatibility** with Apache Kafka®, it offers users up to **10 times cost efficiency** and **100 times elasticity**. 
 
 ## Design Philosophy
@@ -27,6 +31,18 @@ Local disks lack scalability, so the Shared Nothing architecture typically achie
 Apache Kafka® natively supports a multi-replica mechanism to ensure data durability through replica redundancy. It enhances system availability via a fast failover mechanism achieved through leader election among different replicas.
 
 In cloud environments, EBS has a built-in 3-replica storage mechanism. If Kafka also implements a 3-replica storage system, it would result in data being stored 9 times, significantly increasing storage, bandwidth, and computational costs. AutoMQ Inc. believes that cloud-native Kafka no longer requires a multi-replica mechanism to provide both reliability and availability. By separating reliability to cloud storage and independently providing availability, it achieves true cloud-native implementation.
+
+## Storage Options
+
+The leading Public Cloud providers offer a variety of mature storage services, which can be broadly categorized into the following three types:
+
+- **Object Storage:** This is the largest scale storage service provided by Cloud providers, characterized by low cost and large data scale advantages. It serves as the foundation for modern data warehouses and data lakes, such as AWS S3.
+
+- **Block Storage:** This is a high-performance block storage service offered by Cloud providers, such as AWS EBS. It is known for its low latency, high performance, and relatively high cost.
+
+- **File Storage:** Primarily shared file storage services using the NFS protocol, providing flexible storage space and throughput capabilities, such as AWS EFS and AWS FSx.
+
+Different cloud providers have subtle differences in shared storage services. AutoMQ supports multi-modal shared storage and will select the best storage option on various Public Clouds to achieve multi-zone support with a shared storage architecture across all mainstream Public Clouds. This results in low latency, low cost, and stateless product effects.
 
 ## Technical Advantages
 
@@ -60,7 +76,7 @@ Unlike other vendors who reimplement the Kafka protocol, AutoMQ uses a minimal s
 
 ## Related Content
 
-- For a quick experience with AutoMQ, please refer to: [Deploy Locally▸](https://docs.automq.com/automq/getting-started/deploy-locally).
+- For a quick experience of AutoMQ, please refer to: [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally).
 
 
 

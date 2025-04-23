@@ -11,11 +11,17 @@
 
 
 
-## Intro
+
+> Editors's Note: AutoMQ is a next-generation, fully Apache Kafka-compatible platform that delivers up to 10x cost savings and ultra-fast scalability. In this article, Vu Trinh delves into one of AutoMQ's standout technical features: running Kafka entirely on object storage. It starts by explaining the tight-coupled architecture of traditional Kafka and the issues it faces regarding scalability and resource utilization. The article then introduces how AutoMQ addresses these challenges by writing all data to object storage, thereby enhancing efficiency and elasticity without sacrificing performance. Detailed explanations of AutoMQ’s storage architecture, message write and read processes, and data recovery mechanisms are provided, making this a must-read for anyone interested in modern streaming systems. Read the article：[How do we run Kafka 100% on the object storage? ](https://vutr.substack.com/p/how-do-we-run-kafka-100-on-the-object?r=2rj6sg&utm_campaign=post&utm_medium=web&triedRedirect=true)
+
+
+
+
+## **Intro** 
 
 This week, I’m excited to explore AutoMQ, a cloud-native, Kafka-compatible streaming system developed by former Alibaba engineers. In this article, we’ll dive into one of AutoMQ’s standout technical features: running Kafka entirely on object storage.
 
-# Overview 
+## **Overview** 
 
 > *Modern OS systems usually borrow unused memory \(RAM) portions for page cache. The frequently used disk data is populated to this cache, avoiding touching the disk directly too often, which lead to performance improvement*
 

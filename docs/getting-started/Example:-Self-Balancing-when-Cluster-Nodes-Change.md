@@ -9,13 +9,13 @@
 You can create a Topic with 16 partitions and send a balanced load. When starting and stopping Brokers, observe if partitions are reassigned automatically among different Brokers. This reassignment is a built-in feature of AutoMQ, ensuring automatic self-balancing distribution of data across the cluster. By monitoring the distribution of partitions and the load on Brokers, you can verify if the self-balancing feature works as expected.
 
 
-After successfully installing AutoMQ using [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux), you will get a list of Bootstrap Server addresses similar to the following:
+After successfully installing AutoMQ using [Cluster Deployment on Linux▸](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux), you will get a list of Bootstrap Server addresses similar to the following:
 
 192.168.0.1:9092,192.168.0.2:9092
 
 
 
-If you installed it via [Deploy Locally▸](https://docs.automq.com/automq/getting-started/deploy-locally), the Bootstrap Server addresses will be:
+If you installed it via [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally), the Bootstrap Server addresses will be:
 
 broker1:9092,broker2:9092
 
@@ -32,7 +32,7 @@ In all steps, ensure to replace the Bootstrap Server addresses with the actual a
 - Docker
 
 
-If downloading the container image is slow, refer to [Docker Hub Mirror Configuration▸](https://docs.automq.com/automq/reference/docker-hub-mirror-configuration)
+If downloading the container image is slow, refer to [Docker Hub Mirror Configuration▸](https://www.automq.com/docs/automq/reference/docker-hub-mirror-configuration)
 
 
 
@@ -317,7 +317,7 @@ Topic: self-balancing-topic        TopicId: 7mYxhYliSMq-FCrl4pcD5Q        Partit
 
 Restart broker2 to trigger the automatic reassignment of partitions. After several seconds of retries, the producers and consumers will resume normal operation.
 
-> Refer to [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) for the method to start Broker2.
+> Refer to [Cluster Deployment on Linux▸](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) for the method to start Broker2.
 
 
 At this point, recheck the partition distribution, and you will find that the partitions have already completed automatic reassignment.

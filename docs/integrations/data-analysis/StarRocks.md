@@ -38,7 +38,7 @@ PROPERTIES (
 
 ### Prepare AutoMQ and Test Data
 
-Refer to [Deploy Locally▸](https://docs.automq.com/automq/getting-started/deploy-locally) to deploy AutoMQ, ensuring that the network connectivity between AutoMQ and StarRocks is maintained.
+Refer to [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally) to deploy AutoMQ, ensuring that the network connectivity between AutoMQ and StarRocks is maintained.
 
 In AutoMQ, quickly create a topic named `example_topic` and write test JSON data into it by following these steps.
 

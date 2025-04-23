@@ -352,3 +352,7 @@ testDurationMinutes: 2100
 ```
 
 In addition, using two [c6in.2xlarge](https://aws.amazon.com/ec2/instance-types/c6i/) instances as workers, the network baseline bandwidth is [12.5Gbps](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/compute-optimized-instances.html)\(i.e.1600MiB/s), which can meet the needs of sending and receiving messages during peak traffic.
+
+
+
+

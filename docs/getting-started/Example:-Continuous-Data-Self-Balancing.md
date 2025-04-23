@@ -9,13 +9,13 @@
 You can create a Topic with multiple partitions and manually reassign the partitions to specific nodes to create an uneven distribution of partitions. Then, send an even load to all partitions and observe whether the partitions automatically reassign between different Brokers. This automatic reassignment is a built-in feature of AutoMQ, which ensures that data is automatically balanced across the cluster. By monitoring the distribution of partitions and the load on the Brokers, you can verify if the self-balancing feature is working as expected.
 
 
-After successfully installing AutoMQ using the [Cluster Deployment on Linux▸](https://docs.automq.com/automq/getting-started/cluster-deployment-on-linux) method, you will get a list of Bootstrap Server addresses similar to the following:
+After successfully installing AutoMQ using the [Cluster Deployment on Linux▸](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) method, you will get a list of Bootstrap Server addresses similar to the following:
 
 192.168.0.1:9092,192.168.0.2:9092
 
 
 
-If you installed using [Deploy Locally▸](https://docs.automq.com/automq/getting-started/deploy-locally), the Bootstrap Server address will be:
+If you installed using [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally), the Bootstrap Server address will be:
 
 broker1:9092,broker2:9092
 
@@ -32,7 +32,7 @@ In all steps, make sure to replace the Bootstrap Server address with the actual 
 - Docker
 
 
-If downloading the container image is slow, refer to [Docker Hub Mirror Configuration▸](https://docs.automq.com/automq/reference/docker-hub-mirror-configuration)
+If downloading the container image is slow, refer to [Docker Hub Mirror Configuration▸](https://www.automq.com/docs/automq/reference/docker-hub-mirror-configuration)
 
 
 
