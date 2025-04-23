@@ -28,19 +28,19 @@ AutoMQ Architecture
 
 ## Compatibility: Partial vs. 100%
 
-WarpStream opts to reimplement the Apache Kafka® protocol and currently **only supports the main APIs for producing and consuming messages**. Advanced features like transactional messages and ExactlyOnce are not yet supported, and some interfaces cannot be implemented due to architectural differences. For detailed information, please refer to the [reference link](https://docs.warpstream.com/warpstream/reference/protocol-and-feature-support).
+WarpStream has chosen to reimplement the Apache Kafka® protocol, currently supporting only the core data link API. The support for Admin-related APIs and older versions of APIs is incomplete, with certain interfaces being unimplementable due to architectural differences. For detailed information, please refer to [reference link](https://docs.warpstream.com/warpstream/reference/protocol-and-feature-support).
 
-AutoMQ reuses the computation layer code of Apache Kafka, only replacing the underlying storage, which ensures full compatibility with the corresponding version of Apache Kafka. Applications using Apache Kafka can switch to AutoMQ without modifying configurations. For more details on compatibility, please refer to [Compatibility with Apache Kafka▸](https://docs.automq.com/automq/what-is-automq/compatibility-with-apache-kafka).
+AutoMQ repurposes Apache Kafka's computation layer code, only replacing the underlying storage. This approach ensures that it is **fully compatible** with the corresponding version of Apache Kafka®. Applications using Apache Kafka® can switch to AutoMQ without modifying their configurations. For more compatibility details, please refer to [Compatibility with Apache Kafka▸](https://docs.automq.com/docs/automq/what-is-automq/compatibility-with-apache-kafka).
 
 ## Latency: Sub-second Vs Millisecond
 
 WarpStream uses agent components to forward messages to object storage. Accessing S3 incurs API billing and introduces hundreds of milliseconds of call latency, so batch processing is performed in the synchronous message writing path. This results in WarpStream's P99 write latency exceeding 620ms, with an end-to-end P99 latency reaching 1.27s.
 
-AutoMQ utilizes block storage EBS as a WAL cache in the message writing path. It returns a response once the message is written to EBS and asynchronously uploads it to object storage in the background, while using memory to quickly cache hot data, achieving millisecond-level message read and write latency.
+AutoMQ uses block storage EBS or file storage EFS as the WAL cache for message writing chains. It responds immediately after writing messages to EBS, asynchronously uploading to object storage in the background, while utilizing memory to quickly cache hot data, achieving millisecond-level message read and write latency.
 
 ## Openness: Closed Source Vs Source Available
 
-WarpStream is a commercial closed-source project that provides a Kafka protocol-compatible service. In contrast, AutoMQ offers a fully managed cloud service and private deployment options. The private deployment can opt for the Community Edition, which provides source code. For detailed information, please refer to [Licensing▸](https://docs.automq.com/automq/what-is-automq/licensing).
+WarpStream is a commercial closed-source project that provides services compatible with the Kafka protocol. In contrast, AutoMQ offers fully managed cloud services and private deployment options, with private deployment supporting the Community Edition, which includes source code. For detailed information, please refer to [Difference with AutoMQ Business Edition▸](https://docs.automq.com/docs/automq/what-is-automq/difference-with-automq-business-edition).
 
 ## Summary
 
@@ -51,7 +51,7 @@ While both AutoMQ and WarpStream use object storage, there are differences in th
 | - | - | - |
 | **Architecture**<br/> | Rewrite Kafka protocol<br/> | Aspect replacement for Kafka storage<br/> |
 | **Compatibility**<br/> | Partially compatible with Apache Kafka® features<br/> | Reuses Kafka compute layer code, fully compatible<br/> |
-| **Latency**<br/> | 400+ms write latency, 1-second end-to-end latency<br/> | < 10ms read/write latency<br/> |
+| **Latency**<br/> | 400\+ms write latency, 1s end-to-end latency<br/> | \< 10ms read/write latency<br/> |
 | **Openness**<br/> | Commercial closed-source<br/> | Commercial + source visible<br/> |
 
 

@@ -6,7 +6,9 @@
 
 
 
-S3Stream is a core stream storage component within AutoMQ that adheres to the concept of storage-compute separation. It offloads Apache Kafka®'s native ISR-based log storage layer to cloud storage EBS and object storage.
+# S3Stream: Shared Streaming Storage
+
+S3Stream is a core stream storage component in AutoMQ, adhering to AutoMQ's concept of decoupling storage and computation. It offloads Apache Kafka's built-in ISR-based log storage layer to object storage and provides accelerated WAL storage capabilities.
 
 
 
@@ -60,27 +62,25 @@ All data on the internet is generated in a streaming manner, then stored and com
 
 
 
-With the rapid development of big data, the demands on stream storage in terms of cost, latency, and throughput have correspondingly increased. However, no cloud storage service currently available can simultaneously meet all of these requirements.
-
-- Block storage has low latency but high costs.
-
-- Object storage is cost-effective, but each API call incurs a latency of around 100ms.
-
-- File storage charges based on bandwidth, making it unsuitable for high-throughput stream storage scenarios.
+Object storage offers significant advantages in terms of scalability and cost for big data, particularly within data lake ecosystems. However, inherent characteristics of object storage, such as 100ms-level latency per API call and billing by API usage, limit its application in low-latency and high-IOPS storage scenarios, which are critical requirements for stream storage.
 
 
 
-AutoMQ innovatively combines block storage EBS and object storage, leveraging their strengths to provide low-latency, high-throughput, cost-effective, and nearly "infinite" capacity stream storage capabilities.
+To overcome this limitation and make object storage suitable for stream storage scenarios, AutoMQ introduces a WAL (Write-Ahead Log) storage module within S3Stream. This module leverages centralized storage to mix data from all partitions of a node into a single WAL file or object, achieving high write efficiency and low IOPS consumption.
+
+
+
+AutoMQ innovatively combines WAL storage and object storage, addressing the deficiencies of object storage in stream storage scenarios by providing low latency, high throughput, low cost, and nearly unlimited capacity for stream storage.
 
 ## S3Stream Architecture
 
-![](https://image.automq.com/wiki/docs/architecture/s3stream-shared-streaming-storage/overview/1.gif)
+![](https://image.automq.com/wiki/docs/architecture/s3stream-shared-streaming-storage/overview/1.png)
 
 
 
-In the core architecture of S3Stream, data is first persistently written to the WAL and then uploaded to S3 storage in near real-time. Additionally, to efficiently support both Tailing Read and Catch-up Read models, S3Stream has a built-in Message Cache component to accelerate reads.
+In the core architecture of S3Stream, data is first durably written to the WAL and then almost in real-time uploaded to S3 storage. Additionally, to efficiently support both Tailing Read and Catch-up Read models, S3Stream incorporates a data caching component to accelerate read operations.
 
-- WAL Storage: Low-latency storage media is selected, with each WAL disk requiring only a few GiB of space, typically using cloud storage EBS.
+- WAL Storage: Select different storage media based on business latency and durability requirements, typically choosing between Block Storage or Object Storage.
 
 - S3 Storage: The largest object storage service offered by cloud providers is selected to provide high-throughput and cost-effective primary data storage services.
 
