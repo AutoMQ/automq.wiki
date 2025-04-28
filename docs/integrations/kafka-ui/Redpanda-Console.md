@@ -118,7 +118,7 @@ export CONFIG_FILEPATH="/etc/redpanda/redpanda-console-config.yaml"
 
 ## Access the Console Page
 
-After completing the deployment steps above, you can access the console service by entering the address in your browser (e.g., [http://{console_ip}:8080](http://localhost:8080)). The display will look like this:
+After completing the deployment steps above, you can access the console service by entering the address in your browser (e.g., [http://console_ip:8080](http://localhost:8080)). The display will look like this:
 
 ### **Cluster Overview**
 

@@ -2,6 +2,7 @@
  
  
 * [Kafka Running on S3 in 100 Lines of Code](https://github.com/automq/automq/wiki/Kafka-Running-on-S3-in-100-Lines-of-Code)
+* [AutoMQ Integration on Azure: Benchmark Insights](https://github.com/automq/automq/wiki/AutoMQ-Integration-on-Azure:-Benchmark-Insights)
 * [Differences Between Event Streaming and Message Queuing](https://github.com/automq/automq/wiki/Differences-Between-Event-Streaming-and-Message-Queuing)
 * [Self-Hosted Kafka vs Managed Kafka: Differences in Deploye](https://github.com/automq/automq/wiki/Self-Hosted-Kafka-vs-Managed-Kafka:-Differences-in-Deploye)
 * [Poizon's Data Platform: AutoMQ & ClickHouse Integration](https://github.com/automq/automq/wiki/Poizon's-Data-Platform:-AutoMQ-&-ClickHouse-Integration)
