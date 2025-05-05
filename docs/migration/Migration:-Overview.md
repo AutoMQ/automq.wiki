@@ -13,43 +13,80 @@ AutoMQ is a next-generation Kafka release redesigned based on cloud-native conce
 AutoMQ is compatible with Apache Kafka®, supporting seamless reassignment from other Kafka distributions provided by different vendors. The relevant information is listed below:
 
 <table>
-  
-<thead><tr>
-<th colspan="1" rowspan="1"><strong>Source Cluster</strong><br/></th>
-<th colspan="1" rowspan="1"><strong>Target Cluster</strong><br/></th>
-<th colspan="1" rowspan="1"><strong>Reassignment Support</strong><br/></th>
-</tr></thead>
-<tbody>
-
-<tr>
-<td colspan="1" rowspan="1">Apache Kafka<br/></td>
-<td colspan="1" rowspan="5">AutoMQ<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">AWS MSK<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">Confluent Platform<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">Alibaba Cloud Message Queue Kafka Edition<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">Tencent Cloud CKafka Edition<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-</tbody>
-
+    <thead>
+        <tr>
+            <th colspan="1" rowspan="1">
+                <strong>Source Cluster</strong>
+                <br/>
+            </th>
+            <th colspan="1" rowspan="1">
+                <strong>Target Cluster</strong>
+                <br/>
+            </th>
+            <th colspan="1" rowspan="1">
+                <strong>Reassignment Support</strong>
+                <br/>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Apache Kafka
+                <br/>
+            </td>
+            <td colspan="1" rowspan="5">
+                AutoMQ
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Supported
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                AWS MSK
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Supported
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Confluent Platform
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Supported
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Alibaba Cloud Message Queue Kafka Edition
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Supported
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Tencent Cloud CKafka Edition
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Supported
+                <br/>
+            </td>
+        </tr>
+    </tbody>
 </table>
+
 
 
 If the Kafka release you are currently using is not listed above, please contact the community for support and assistance.

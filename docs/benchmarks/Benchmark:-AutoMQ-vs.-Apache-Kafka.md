@@ -322,176 +322,469 @@ AutoMQ installation configuration file: [tail-read.yaml](https://github.com/Auto
 Detailed data on transmission latency and E2E latency:
 
 <table>
-  
-<thead><tr>
-<th colspan="1" rowspan="1">Pub Latency(ms)<br/></th>
-<th colspan="2" rowspan="1">500 MiB/s<br/></th>
-<th colspan="2" rowspan="1">1 GiB/s<br/></th>
-<th colspan="2" rowspan="1">Throughput Limit<br/></th>
-</tr></thead>
-<tbody>
-
-<tr>
-<td colspan="1" rowspan="1">Comparison Item<br/></td>
-<td colspan="1" rowspan="1">AutoMQ<br/></td>
-<td colspan="1" rowspan="1">Apache Kafka<br/></td>
-<td colspan="1" rowspan="1">AutoMQ<br/></td>
-<td colspan="1" rowspan="1">Apache Kafka<br/></td>
-<td colspan="1" rowspan="1">AutoMQ 2200 MiB/s<br/></td>
-<td colspan="1" rowspan="1">Apache Kafka 1100 MiB/s<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">AVG<br/></td>
-<td colspan="1" rowspan="1">2.116<br/></td>
-<td colspan="1" rowspan="1">1.832<br/></td>
-<td colspan="1" rowspan="1">2.431<br/></td>
-<td colspan="1" rowspan="1">3.901<br/></td>
-<td colspan="1" rowspan="1">5.058<br/></td>
-<td colspan="1" rowspan="1">4.591<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P50<br/></td>
-<td colspan="1" rowspan="1">1.953<br/></td>
-<td colspan="1" rowspan="1">1.380<br/></td>
-<td colspan="1" rowspan="1">2.118<br/></td>
-<td colspan="1" rowspan="1">2.137<br/></td>
-<td colspan="1" rowspan="1">3.034<br/></td>
-<td colspan="1" rowspan="1">2.380<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P75<br/></td>
-<td colspan="1" rowspan="1">2.271<br/></td>
-<td colspan="1" rowspan="1">1.618<br/></td>
-<td colspan="1" rowspan="1">2.503<br/></td>
-<td colspan="1" rowspan="1">3.095<br/></td>
-<td colspan="1" rowspan="1">3.906<br/></td>
-<td colspan="1" rowspan="1">3.637<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P95<br/></td>
-<td colspan="1" rowspan="1">2.997<br/></td>
-<td colspan="1" rowspan="1">2.618<br/></td>
-<td colspan="1" rowspan="1">3.859<br/></td>
-<td colspan="1" rowspan="1">8.254<br/></td>
-<td colspan="1" rowspan="1">9.555<br/></td>
-<td colspan="1" rowspan="1">10.951<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P99<br/></td>
-<td colspan="1" rowspan="1">6.368<br/></td>
-<td colspan="1" rowspan="1">12.274<br/></td>
-<td colspan="1" rowspan="1">8.968<br/></td>
-<td colspan="1" rowspan="1">50.762<br/></td>
-<td colspan="1" rowspan="1">37.373<br/></td>
-<td colspan="1" rowspan="1">60.207<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P999<br/></td>
-<td colspan="1" rowspan="1">13.829<br/></td>
-<td colspan="1" rowspan="1">55.401<br/></td>
-<td colspan="1" rowspan="1">25.492<br/></td>
-<td colspan="1" rowspan="1">119.033<br/></td>
-<td colspan="1" rowspan="1">331.729<br/></td>
-<td colspan="1" rowspan="1">134.814<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P9999<br/></td>
-<td colspan="1" rowspan="1">32.467<br/></td>
-<td colspan="1" rowspan="1">76.304<br/></td>
-<td colspan="1" rowspan="1">65.24<br/></td>
-<td colspan="1" rowspan="1">233.89<br/></td>
-<td colspan="1" rowspan="1">813.415<br/></td>
-<td colspan="1" rowspan="1">220.280<br/></td>
-</tr>
-
-</tbody>
-
+    <thead>
+        <tr>
+            <th colspan="1" rowspan="1">
+                Pub Latency(ms)
+                <br/>
+            </th>
+            <th colspan="2" rowspan="1">
+                500 MiB/s
+                <br/>
+            </th>
+            <th colspan="2" rowspan="1">
+                1 GiB/s
+                <br/>
+            </th>
+            <th colspan="2" rowspan="1">
+                Throughput Limit
+                <br/>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Comparison Item
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                AutoMQ
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Apache Kafka
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                AutoMQ
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Apache Kafka
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                AutoMQ 2200 MiB/s
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Apache Kafka 1100 MiB/s
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                AVG
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2.116
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                1.832
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2.431
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.901
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                5.058
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                4.591
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P50
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                1.953
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                1.380
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2.118
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2.137
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.034
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2.380
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P75
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2.271
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                1.618
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2.503
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.095
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.906
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.637
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P95
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2.997
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2.618
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.859
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                8.254
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                9.555
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                10.951
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P99
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                6.368
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                12.274
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                8.968
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                50.762
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                37.373
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                60.207
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P999
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                13.829
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                55.401
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                25.492
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                119.033
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                331.729
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                134.814
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P9999
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                32.467
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                76.304
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                65.24
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                233.89
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                813.415
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                220.280
+                <br/>
+            </td>
+        </tr>
+    </tbody>
 </table>
+
 
 
 <table>
-  
-<thead><tr>
-<th colspan="1" rowspan="1">E2E Latency(ms)<br/></th>
-<th colspan="2" rowspan="1">1 GiB/s<br/></th>
-<th colspan="2" rowspan="1">Throughput Limit<br/></th>
-</tr></thead>
-<tbody>
-
-<tr>
-<td colspan="1" rowspan="1">Comparison Item<br/></td>
-<td colspan="1" rowspan="1">AutoMQ<br/></td>
-<td colspan="1" rowspan="1">Apache Kafka<br/></td>
-<td colspan="1" rowspan="1">AutoMQ 2200 MiB/s<br/></td>
-<td colspan="1" rowspan="1">Apache Kafka 1100 MiB/s<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">AVG<br/></td>
-<td colspan="1" rowspan="1">4.405<br/></td>
-<td colspan="1" rowspan="1">4.786<br/></td>
-<td colspan="1" rowspan="1">6.858<br/></td>
-<td colspan="1" rowspan="1">5.477<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P50<br/></td>
-<td colspan="1" rowspan="1">3.282<br/></td>
-<td colspan="1" rowspan="1">3.044<br/></td>
-<td colspan="1" rowspan="1">4.828<br/></td>
-<td colspan="1" rowspan="1">3.318<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P75<br/></td>
-<td colspan="1" rowspan="1">3.948<br/></td>
-<td colspan="1" rowspan="1">4.108<br/></td>
-<td colspan="1" rowspan="1">6.270<br/></td>
-<td colspan="1" rowspan="1">4.678<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P95<br/></td>
-<td colspan="1" rowspan="1">10.921<br/></td>
-<td colspan="1" rowspan="1">9.514<br/></td>
-<td colspan="1" rowspan="1">12.510<br/></td>
-<td colspan="1" rowspan="1">11.946<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P99<br/></td>
-<td colspan="1" rowspan="1">26.610<br/></td>
-<td colspan="1" rowspan="1">51.531<br/></td>
-<td colspan="1" rowspan="1">34.350<br/></td>
-<td colspan="1" rowspan="1">60.272<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P999<br/></td>
-<td colspan="1" rowspan="1">53.407<br/></td>
-<td colspan="1" rowspan="1">118.142<br/></td>
-<td colspan="1" rowspan="1">345.055<br/></td>
-<td colspan="1" rowspan="1">133.056<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">P9999<br/></td>
-<td colspan="1" rowspan="1">119.254<br/></td>
-<td colspan="1" rowspan="1">226.945<br/></td>
-<td colspan="1" rowspan="1">825.883<br/></td>
-<td colspan="1" rowspan="1">217.076<br/></td>
-</tr>
-
-</tbody>
-
+    <thead>
+        <tr>
+            <th colspan="1" rowspan="1">
+                E2E Latency(ms)
+                <br/>
+            </th>
+            <th colspan="2" rowspan="1">
+                1 GiB/s
+                <br/>
+            </th>
+            <th colspan="2" rowspan="1">
+                Throughput Limit
+                <br/>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Comparison Item
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                AutoMQ
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Apache Kafka
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                AutoMQ 2200 MiB/s
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Apache Kafka 1100 MiB/s
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                AVG
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                4.405
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                4.786
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                6.858
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                5.477
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P50
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.282
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.044
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                4.828
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.318
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P75
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3.948
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                4.108
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                6.270
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                4.678
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P95
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                10.921
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                9.514
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                12.510
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                11.946
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P99
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                26.610
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                51.531
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                34.350
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                60.272
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P999
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                53.407
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                118.142
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                345.055
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                133.056
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                P9999
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                119.254
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                226.945
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                825.883
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                217.076
+                <br/>
+            </td>
+        </tr>
+    </tbody>
 </table>
+
 
 #### Analysis
 
@@ -591,83 +884,200 @@ If using Apache Kafka® to build a three-replica cluster to handle a daily peak 
     - Storage bandwidth costs: Bandwidth rate $0.04/MB x additional purchased bandwidth 31MB/s x 23 EBS volumes = $28.52.
 
 <table>
-  
-<thead><tr>
-<th colspan="2" rowspan="1">Cost Category<br/></th>
-<th colspan="1" rowspan="1">Apache Kafka (USD / month)<br/></th>
-<th colspan="1" rowspan="1">AutoMQ (USD / month)<br/></th>
-<th colspan="1" rowspan="1">Multiplier<br/></th>
-</tr></thead>
-<tbody>
-
-<tr>
-<td colspan="1" rowspan="3">Compute<br/></td>
-<td colspan="1" rowspan="1">Controller<br/></td>
-<td colspan="1" rowspan="1">127.26<br/></td>
-<td colspan="1" rowspan="1">127.26<br/></td>
-<td colspan="1" rowspan="1">1.0<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">Broker<br/></td>
-<td colspan="1" rowspan="1">2,927.00<br/></td>
-<td colspan="1" rowspan="1">74.20<br/></td>
-<td colspan="1" rowspan="1">39.4<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">Total<br/></td>
-<td colspan="1" rowspan="1">3,054.26<br/></td>
-<td colspan="1" rowspan="1">201.46<br/></td>
-<td colspan="1" rowspan="1">15.2<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="5">Storage<br/></td>
-<td colspan="1" rowspan="1">EBS Storage<br/></td>
-<td colspan="1" rowspan="1">2,067.19<br/></td>
-<td colspan="1" rowspan="1">0.43<br/></td>
-<td colspan="1" rowspan="1">-<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">EBS Throughput<br/></td>
-<td colspan="1" rowspan="1">28.52<br/></td>
-<td colspan="1" rowspan="1">-<br/></td>
-<td colspan="1" rowspan="1">-<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">S3 Storage<br/></td>
-<td colspan="1" rowspan="1">-<br/></td>
-<td colspan="1" rowspan="1">158.48<br/></td>
-<td colspan="1" rowspan="1">-<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">S3 API<br/></td>
-<td colspan="1" rowspan="1">-<br/></td>
-<td colspan="1" rowspan="1">98.47<br/></td>
-<td colspan="1" rowspan="1">-<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">Total<br/></td>
-<td colspan="1" rowspan="1">2,095.71<br/></td>
-<td colspan="1" rowspan="1">257.38<br/></td>
-<td colspan="1" rowspan="1">8.1<br/></td>
-</tr>
-
-<tr>
-<td colspan="2" rowspan="1">Total<br/></td>
-<td colspan="1" rowspan="1">5,149.97<br/></td>
-<td colspan="1" rowspan="1">458.84<br/></td>
-<td colspan="1" rowspan="1">11.2<br/></td>
-</tr>
-
-</tbody>
-
+    <thead>
+        <tr>
+            <th colspan="2" rowspan="1">
+                Cost Category
+                <br/>
+            </th>
+            <th colspan="1" rowspan="1">
+                Apache Kafka (USD / month)
+                <br/>
+            </th>
+            <th colspan="1" rowspan="1">
+                AutoMQ (USD / month)
+                <br/>
+            </th>
+            <th colspan="1" rowspan="1">
+                Multiplier
+                <br/>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="1" rowspan="3">
+                Compute
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                Controller
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                127.26
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                127.26
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                1.0
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Broker
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2,927.00
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                74.20
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                39.4
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Total
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                3,054.26
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                201.46
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                15.2
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="5">
+                Storage
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                EBS Storage
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2,067.19
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                0.43
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                -
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                EBS Throughput
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                28.52
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                -
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                -
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                S3 Storage
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                -
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                158.48
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                -
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                S3 API
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                -
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                98.47
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                -
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Total
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                2,095.71
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                257.38
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                8.1
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1">
+                Total
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                5,149.97
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                458.84
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                11.2
+                <br/>
+            </td>
+        </tr>
+    </tbody>
 </table>
+
 
 ## Summary
 

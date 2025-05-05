@@ -151,56 +151,136 @@ After deleting the reassignment task, it cannot be recovered. Even if a reassign
 During various stages of the reassignment process, if unexpected exceptions occur and cannot be quickly diagnosed, users can attempt to rollback using the following process and be aware of the impacts caused by the rollback.
 
 <table>
-  
-<thead><tr>
-<th colspan="1" rowspan="1"><strong>Reassignment Stage</strong><br/></th>
-<th colspan="1" rowspan="1"><strong>Rollback Plan</strong><br/></th>
-<th colspan="1" rowspan="1"><strong>Rollback Impact</strong><br/></th>
-</tr></thead>
-<tbody>
+    <thead>
+        <tr>
+            <th colspan="1" rowspan="1">
+                <strong>Reassignment Stage</strong>
+                <br/>
+            </th>
+            <th colspan="1" rowspan="1">
+                <strong>Rollback Plan</strong>
+                <br/>
+            </th>
+            <th colspan="1" rowspan="1">
+                <strong>Rollback Impact</strong>
+                <br/>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 1: Create Task
+                <br/>
+            </td>
+            <td colspan="1" rowspan="2">
+                <ul>
+                    
+<li>Delete Task</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 1: Create Task<br/></td>
-<td colspan="1" rowspan="2"><ul><li>Delete Task</li><li>Delete the Topic and Consumer Group of the target instance, and clean up synchronized data</li></ul></td>
-<td colspan="1" rowspan="2">At this stage, since the application has not yet switched, there is no impact on the application<br/></td>
-</tr>
+                    
+<li>Delete the Topic and Consumer Group of the target instance, and clean up synchronized data</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 2: Monitor Synchronization Progress<br/></td>
-</tr>
+                </ul>
+            </td>
+            <td colspan="1" rowspan="2">
+                At this stage, since the application has not yet switched, there is no impact on the application
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 2: Monitor Synchronization Progress
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 3: Stop Source Cluster Consumers
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>Resume Source Cluster Consumers, roll back to Step 2 stage</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 3: Stop Source Cluster Consumers<br/></td>
-<td colspan="1" rowspan="1"><ul><li>Resume Source Cluster Consumers, roll back to Step 2 stage</li></ul></td>
-<td colspan="1" rowspan="1">Data remains unaffected, only causing consumption pauses and delays<br/></td>
-</tr>
+                </ul>
+            </td>
+            <td colspan="1" rowspan="1">
+                Data remains unaffected, only causing consumption pauses and delays
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 4: The consumer has been switched to the target cluster
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>Stop the target cluster consumer, switch back to the source cluster access point, and roll back to Step 2</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 4: The consumer has been switched to the target cluster<br/></td>
-<td colspan="1" rowspan="1"><ul><li>Stop the target cluster consumer, switch back to the source cluster access point, and roll back to Step 2</li></ul></td>
-<td colspan="1" rowspan="2">Rolling back to the source cluster will reconsume data during the switching period<br/></td>
-</tr>
+                </ul>
+            </td>
+            <td colspan="1" rowspan="2">
+                Rolling back to the source cluster will reconsume data during the switching period
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 5: The source cluster producer has been stopped
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>Resume the source cluster producer, and roll back to Step 4</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 5: The source cluster producer has been stopped<br/></td>
-<td colspan="1" rowspan="1"><ul><li>Resume the source cluster producer, and roll back to Step 4</li></ul></td>
-</tr>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 6: The producer has been switched to the target cluster
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>Stop the target cluster producer, switch back to the source cluster access point, and roll back to Step 4</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 6: The producer has been switched to the target cluster<br/></td>
-<td colspan="1" rowspan="1"><ul><li>Stop the target cluster producer, switch back to the source cluster access point, and roll back to Step 4</li></ul></td>
-<td colspan="1" rowspan="1">During Step 6, messages produced to the target cluster cannot be reverse-synchronized back to the source cluster and require application processing.<br/></td>
-</tr>
+                </ul>
+            </td>
+            <td colspan="1" rowspan="1">
+                During Step 6, messages produced to the target cluster cannot be reverse-synchronized back to the source cluster and require application processing.
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                In Step 7, the reassignment task has been deleted.
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>
+                        After deleting the task
+                        <strong>rollback is not possible</strong>
+                    </li>
 
-<tr>
-<td colspan="1" rowspan="1">In Step 7, the reassignment task has been deleted.<br/></td>
-<td colspan="1" rowspan="1"><ul><li>After deleting the task<strong>rollback is not possible</strong></li></ul></td>
-<td colspan="1" rowspan="1">Not applicable<br/></td>
-</tr>
-
-</tbody>
-
+                </ul>
+            </td>
+            <td colspan="1" rowspan="1">
+                Not applicable
+                <br/>
+            </td>
+        </tr>
+    </tbody>
 </table>
+
 
 
 
