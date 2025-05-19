@@ -4,9 +4,16 @@
 
 
 
+![](https://image.automq.com/wiki/docs/migration/migrating-from-apache-kafka-to-automq/1.png)
+
 
 
 This article details the plan and implementation process for migrating from Apache Kafka® to AutoMQ.
+
+
+AutoMQ Enterprise Edition offers the [Kafka Linking Tool](https://www.automq.com/docs/automq-cloud/migrate-to-automq/overview#overview-of-kafka-linking) that supports byte-for-byte message synchronization, ensuring that message offsets remain identical before and after synchronization, and enables zero-downtime reassignments. If your business scenario requires a more seamless reassignment approach, you can reach out to the AutoMQ team for necessary assistance and best practices through [this form](https://www.automq.com/contact).
+
+
 
 ## Prerequisites
 
@@ -14,9 +21,9 @@ This article details the plan and implementation process for migrating from Apac
 
 Currently, AutoMQ only provides the Kafka Server component and does not offer other ecosystem components. Therefore, before migrating to AutoMQ, you need to confirm whether the following features are used and handle them according to the following guidelines:
 
-- **Kafka Server:** AutoMQ offers a more cost-effective and flexible Kafka Server solution, **compatible with Apache Kafka 0.9.x to 3.4.x versions**. If the version of the Apache Kafka Server you are currently using is not within the supported range, please contact us for support and updates.
+- **Kafka Server:** AutoMQ provides a more cost-effective and flexible Kafka Server solution, **compatible with Apache Kafka versions 0.9.x to 3.9.x**. If your current Apache Kafka Server version falls outside the supported range, please contact us for support and updates.
 
-- **Kafka Client:** AutoMQ is compatible with the original Apache Kafka Client SDK. Just ensure that the original SDK version is within **0.9.x to 3.4.x**, and it will be compatible.
+- **Kafka Client:** AutoMQ is compatible with the original Apache Kafka Client SDK, provided the version of the existing SDK is **between 0.9.x and 3.9.x**.
 
 - **Kafka Connector:** AutoMQ is compatible with the Apache Kafka Connector. If you are currently using Kafka Connector, it is recommended to maintain the existing service and simply replace the Kafka Server endpoint in the Connector configuration with the AutoMQ instance endpoint.
 
@@ -56,13 +63,13 @@ From migrating from Apache Kafka® to AutoMQ, the primary considerations include
 
 The overall migration plan can be referenced in the process diagram below:
 
-![](https://image.automq.com/wiki/docs/migration/migrating-from-apache-kafka-to-automq/1.png)
+
 
 
 
 ### Step 1: **Create a Migration Task and Synchronize Data**
 
-Refer to [Overview▸](https://www.automq.com/docs/automq-cloud/using-automq-for-kafka/migrate-to-automq-for-kafka/overview), AutoMQ recommends using an independent MirrorMaker2 Connector for each batch task to perform data synchronization for better isolation. The following parameters need to be filled based on the actual situation:
+Refer to the [Overview▸](https://www.automq.com/docs/automq-cloud/migrate-to-automq/overview). AutoMQ recommends using a separate MirrorMaker2 Connector for each batch job to better isolate data synchronization tasks. It is necessary to fill in the parameters below based on the actual situation:
 
 - **Source Cluster:** Specify the source cluster that needs reassignment.
 
@@ -126,6 +133,11 @@ Stopping the producers is necessary to prevent the target cluster from receiving
 
 
 
+
+The switch to the producer process must be completely shut down to ensure messages are not processed out of order. AutoMQ Enterprise Edition offers the [Kafka Linking Tool](https://www.automq.com/docs/automq-cloud/migrate-to-automq/overview#overview-of-kafka-linking) that supports byte-for-byte message synchronization, ensuring that message offsets remain identical before and after synchronization, and enables zero-downtime reassignments. If your business scenario requires a more seamless reassignment approach, you can reach out to the AutoMQ team for necessary assistance and best practices through [this form](https://www.automq.com/contact).
+
+
+
 ### Step 6: Switch Producers to the Target Cluster
 
 Monitor the synchronization delay of the reassignment task. Once the synchronization delay is confirmed to be zero, restart the producers with the new endpoint address to connect to the AutoMQ target cluster, completing the entire reassignment task.
@@ -151,56 +163,136 @@ After deleting the reassignment task, it cannot be recovered. Even if a reassign
 During various stages of the reassignment process, if unexpected exceptions occur and cannot be quickly diagnosed, users can attempt to rollback using the following process and be aware of the impacts caused by the rollback.
 
 <table>
-  
-<thead><tr>
-<th colspan="1" rowspan="1"><strong>Reassignment Stage</strong><br/></th>
-<th colspan="1" rowspan="1"><strong>Rollback Plan</strong><br/></th>
-<th colspan="1" rowspan="1"><strong>Rollback Impact</strong><br/></th>
-</tr></thead>
-<tbody>
+    <thead>
+        <tr>
+            <th colspan="1" rowspan="1">
+                <strong>Reassignment Stage</strong>
+                <br/>
+            </th>
+            <th colspan="1" rowspan="1">
+                <strong>Rollback Plan</strong>
+                <br/>
+            </th>
+            <th colspan="1" rowspan="1">
+                <strong>Rollback Impact</strong>
+                <br/>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 1: Create Task
+                <br/>
+            </td>
+            <td colspan="1" rowspan="2">
+                <ul>
+                    
+<li>Delete Task</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 1: Create Task<br/></td>
-<td colspan="1" rowspan="2"><ul><li>Delete Task</li><li>Delete the Topic and Consumer Group of the target instance, and clean up synchronized data</li></ul></td>
-<td colspan="1" rowspan="2">At this stage, since the application has not yet switched, there is no impact on the application<br/></td>
-</tr>
+                    
+<li>Delete the Topic and Consumer Group of the target instance, and clean up synchronized data</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 2: Monitor Synchronization Progress<br/></td>
-</tr>
+                </ul>
+            </td>
+            <td colspan="1" rowspan="2">
+                At this stage, since the application has not yet switched, there is no impact on the application
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 2: Monitor Synchronization Progress
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 3: Stop Source Cluster Consumers
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>Resume Source Cluster Consumers, roll back to Step 2 stage</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 3: Stop Source Cluster Consumers<br/></td>
-<td colspan="1" rowspan="1"><ul><li>Resume Source Cluster Consumers, roll back to Step 2 stage</li></ul></td>
-<td colspan="1" rowspan="1">Data remains unaffected, only causing consumption pauses and delays<br/></td>
-</tr>
+                </ul>
+            </td>
+            <td colspan="1" rowspan="1">
+                Data remains unaffected, only causing consumption pauses and delays
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 4: The consumer has been switched to the target cluster
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>Stop the target cluster consumer, switch back to the source cluster access point, and roll back to Step 2</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 4: The consumer has been switched to the target cluster<br/></td>
-<td colspan="1" rowspan="1"><ul><li>Stop the target cluster consumer, switch back to the source cluster access point, and roll back to Step 2</li></ul></td>
-<td colspan="1" rowspan="2">Rolling back to the source cluster will reconsume data during the switching period<br/></td>
-</tr>
+                </ul>
+            </td>
+            <td colspan="1" rowspan="2">
+                Rolling back to the source cluster will reconsume data during the switching period
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 5: The source cluster producer has been stopped
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>Resume the source cluster producer, and roll back to Step 4</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 5: The source cluster producer has been stopped<br/></td>
-<td colspan="1" rowspan="1"><ul><li>Resume the source cluster producer, and roll back to Step 4</li></ul></td>
-</tr>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                Step 6: The producer has been switched to the target cluster
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>Stop the target cluster producer, switch back to the source cluster access point, and roll back to Step 4</li>
 
-<tr>
-<td colspan="1" rowspan="1">Step 6: The producer has been switched to the target cluster<br/></td>
-<td colspan="1" rowspan="1"><ul><li>Stop the target cluster producer, switch back to the source cluster access point, and roll back to Step 4</li></ul></td>
-<td colspan="1" rowspan="1">During Step 6, messages produced to the target cluster cannot be reverse-synchronized back to the source cluster and require application processing.<br/></td>
-</tr>
+                </ul>
+            </td>
+            <td colspan="1" rowspan="1">
+                During Step 6, messages produced to the target cluster cannot be reverse-synchronized back to the source cluster and require application processing.
+                <br/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">
+                In Step 7, the reassignment task has been deleted.
+                <br/>
+            </td>
+            <td colspan="1" rowspan="1">
+                <ul>
+                    
+<li>
+                        After deleting the task
+                        <strong>rollback is not possible</strong>
+                    </li>
 
-<tr>
-<td colspan="1" rowspan="1">In Step 7, the reassignment task has been deleted.<br/></td>
-<td colspan="1" rowspan="1"><ul><li>After deleting the task<strong>rollback is not possible</strong></li></ul></td>
-<td colspan="1" rowspan="1">Not applicable<br/></td>
-</tr>
-
-</tbody>
-
+                </ul>
+            </td>
+            <td colspan="1" rowspan="1">
+                Not applicable
+                <br/>
+            </td>
+        </tr>
+    </tbody>
 </table>
+
 
 
 

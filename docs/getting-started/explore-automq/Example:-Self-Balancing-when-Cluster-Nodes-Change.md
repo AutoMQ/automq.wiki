@@ -6,37 +6,48 @@
 
 
 
-You can create a Topic with 16 partitions and send a balanced load. When starting and stopping Brokers, observe if partitions are reassigned automatically among different Brokers. This reassignment is a built-in feature of AutoMQ, ensuring automatic self-balancing distribution of data across the cluster. By monitoring the distribution of partitions and the load on Brokers, you can verify if the self-balancing feature works as expected.
+The document introduces the use of Kafka CLI tools to verify support for automatic partition reassignment and data balancing during AutoMQ cluster scaling operations. The Kafka CLI tools run via a Docker image provided by AutoMQ.
 
+1. Create a topic with 16 partitions and send a balanced load.
 
-After successfully installing AutoMQ using [Cluster Deployment on Linux▸](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux), you will get a list of Bootstrap Server addresses similar to the following:
+2. When starting and stopping brokers, observe whether partitions automatically reassign between different brokers.
 
-192.168.0.1:9092,192.168.0.2:9092
-
-
-
-If you installed it via [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally), the Bootstrap Server addresses will be:
-
-broker1:9092,broker2:9092
-
-
-
-In all steps, ensure to replace the Bootstrap Server addresses with the actual addresses you obtained.
-
-
+This automatic data balancing is an inherent feature of AutoMQ, ensuring that data is automatically and evenly distributed across the cluster. By monitoring the distribution of partitions and the load status of brokers, you can verify whether automatic partition balancing is working as expected.
 
 ### Prerequisites
+
+Before performing the automatic partition data rebalancing test, ensure the following conditions are met:
+
+**Complete the installation and deployment of the AutoMQ cluster.** You can refer to the following methods to install and deploy AutoMQ:
+
+- [Deploy Multi-Nodes Test Cluster on Docker▸](https://www.automq.com/docs/automq/getting-started/deploy-automq/deploy-multi-nodes-test-cluster-on-docker)
+
+- [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/getting-started/deploy-automq/deploy-multi-nodes-cluster-on-linux)
+
+- [Deploy Multi-Nodes Cluster on Kubernetes▸](https://www.automq.com/docs/automq/getting-started/deploy-automq/deploy-multi-nodes-cluster-on-kubernetes)
+
+
+If you deploy the cluster using [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/getting-started/deploy-automq/deploy-multi-nodes-cluster-on-linux) or [Deploy Multi-Nodes Cluster on Kubernetes▸](https://www.automq.com/docs/automq/getting-started/deploy-automq/deploy-multi-nodes-cluster-on-kubernetes), ensure that when starting the Controller, set autobalancer.controller.enable to true to enable automatic data rebalancing.
+
+
+
+**Additionally, the host running the test program** must meet the following conditions:
 
 - Linux/Mac/Windows Subsystem for Linux
 
 - Docker
 
 
-If downloading the container image is slow, refer to [Docker Hub Mirror Configuration▸](https://www.automq.com/docs/automq/reference/docker-hub-mirror-configuration)
+If downloading container images is slow, please refer to [Docker Hub Mirror Configuration▸](https://www.automq.com/docs/automq/reference/docker-hub-mirror-configuration).
 
 
 
-- Ensure that the self-balancing feature is enabled for your AutoMQ cluster. If using local deployment mode, this feature is enabled automatically. For other deployment modes, add the parameter --override autobalancer.controller.enable=true when starting the Controller.
+
+
+If the previous AutoMQ cluster was deployed according to [Deploy Multi-Nodes Test Cluster on Docker▸](https://www.automq.com/docs/en/automq/getting-started/deploy-automq/deploy-multi-nodes-test-cluster-on-docker), the obtained cluster bootstrap address will be similar to "**server1:9092,server2:9092,server3:9092**," and the AutoMQ cluster will be located under the "**automq_net**" Docker network.
+
+
+Please replace the bootstrap-server address below with the actual cluster address based on your deployment configuration.
 
 
 
@@ -44,7 +55,7 @@ If downloading the container image is slow, refer to [Docker Hub Mirror Configur
 
 ```
 
-CMD='docker run  --network automq_net  automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --partitions 16 --create --topic self-balancing-topic --bootstrap-server broker1:9092,broker2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run  --network automq_net  automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --partitions 16 --create --topic self-balancing-topic --bootstrap-server server1:9092,server2:9092,server3:9092"
 
 ```
 
@@ -52,7 +63,7 @@ CMD='docker run  --network automq_net  automqinc/automq:latest /bin/bash -c "/op
 
 ```
 
-CMD='docker run  --network automq_net   automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --topic self-balancing-topic --describe --bootstrap-server broker1:9092,broker2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run  --network automq_net   automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --topic self-balancing-topic --describe --bootstrap-server server1:9092,server2:9092,server3:9092"
 
 ```
 
@@ -78,11 +89,11 @@ Topic: self-balancing-topic        TopicId: AjoAB22YRRq7w6MdtZ4hDA        Partit
 
 ```
 
-#### Start the Producer
+#### Start Producer
 
 ```
 
-CMD='docker run  --network automq_net  automqinc/automq:latest /bin/bash -c  "/opt/kafka/kafka/bin/kafka-producer-perf-test.sh --topic self-balancing-topic --num-records=1024000 --throughput 5120 --record-size 1024 --producer-props bootstrap.servers=broker1:9092,broker2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run  --network automq_net  automqinc/automq:latest /bin/bash -c  "/opt/kafka/kafka/bin/kafka-producer-perf-test.sh --topic self-balancing-topic --num-records=1024000 --throughput 5120 --record-size 1024 --producer-props bootstrap.servers=server1:9092,server2:9092,server3:9092 linger.ms=100 batch.size=524288 buffer.memory=134217728 max.request.size=67108864"
 
 ```
 
@@ -90,21 +101,21 @@ CMD='docker run  --network automq_net  automqinc/automq:latest /bin/bash -c  "/o
 
 ```
 
-CMD='docker run --network automq_net  automqinc/automq:1.0.4 /bin/bash -c "/opt/kafka/kafka/bin/kafka-consumer-perf-test.sh --topic self-balancing-topic --show-detailed-stats --timeout 300000 --messages=1024000 --reporting-interval 1000 --bootstrap-server=broker1:9092,broker2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run --network automq_net  automqinc/automq:1.0.4 /bin/bash -c "/opt/kafka/kafka/bin/kafka-consumer-perf-test.sh --topic self-balancing-topic --show-detailed-stats --timeout 300000 --messages=1024000 --reporting-interval 1000 --bootstrap-server=server1:9092,server2:9092,server3:9092"
 
 ```
 
-#### Shutdown Broker
+#### Stop the Broker
 
-Shutdown one Broker, causing its partitions to be reassigned to other Brokers. After shutdown, you can observe the recovery of the producer and consumer.
-
-```
-
-docker stop broker2
+Stop a server to reassign its partitions to other nodes. After stopping, observe the recovery status of producers and consumers.
 
 ```
 
-When shutting down the broker, you will see the following logs from the producer:
+docker stop automq-server3
+
+```
+
+After stopping, you can see the following logs from the producer:
 
 ```
 
@@ -113,7 +124,7 @@ When shutting down the broker, you will see the following logs from the producer
 
 ```
 
-After waiting a few seconds, you will see that production and consumption return to normal.
+After waiting for several seconds, you can see that production and consumption have returned to normal.
 
 ```
 
@@ -126,13 +137,13 @@ After waiting a few seconds, you will see that production and consumption return
 
 ```
 
-#### View Partition Distribution again
+#### Re-examining Partition Distribution
 
-After the producer resumes writing, we check the partition distribution again and see that all partitions are distributed on broker1. AutoMQ automatically and quickly completes the reassignment of partitions from the stopped Broker and the self-balancing of traffic.
+After the producer resumes writing, we re-examine the partition distribution and observe that all partitions are now located on broker1. AutoMQ quickly and efficiently completes the reassignment of partitions from the stopped node and rebalances the traffic.
 
 ```
 
-CMD='docker run --network automq_net  automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --topic self-balancing-topic --describe --bootstrap-server broker1:9092,broker2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run --network automq_net  automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --topic self-balancing-topic --describe --bootstrap-server server1:9092,server2:9092,server3:9092"
 
 ```
 
@@ -159,17 +170,17 @@ Topic: self-balancing-topic        TopicId: AjoAB22YRRq7w6MdtZ4hDA        Partit
 ```
 
 #### 
-Restart the broker.
+Restart the Broker
 
-Restart broker2 again to trigger automatic partition reassignment; the producer and consumer can resume after several seconds of retrying.
-
-```
-
-docker start broker2
+Restarting automq-server3 triggers the automatic reassignment of partitions. After a few seconds of retries, the producer and consumer can resume operations.
 
 ```
 
-At this point, confirm the partition distribution again, and you will see that the partitions have completed automatic reassignment.
+docker start automq-server3
+
+```
+
+At this point, we confirm the partition distribution again and find that the partitions have successfully undergone automatic reassignment.
 
 ```
 
@@ -194,19 +205,26 @@ Topic: self-balancing-topic        TopicId: AjoAB22YRRq7w6MdtZ4hDA        Partit
 ```
 
 
-#### Create Topic.
+If the previous AutoMQ cluster was set up according to [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/en/automq/getting-started/deploy-automq/deploy-multi-nodes-cluster-on-linux), the resulting cluster Bootstrap address would look like "**192.168.0.1:9092,192.168.0.2:9092,192.168.0.3:9092**".
+
+
+Please substitute the bootstrap-server address below with the real address from your deployed cluster configuration.
+
+
+
+#### Create Topic
 
 ```
 
-CMD='docker run automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --partitions 16 --create --topic self-balancing-topic --bootstrap-server 192.168.0.1:9092,192.168.0.2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --partitions 16 --create --topic self-balancing-topic --bootstrap-server 192.168.0.1:9092,192.168.0.2:9092,192.168.0.3:9092"
 
 ```
 
-#### Check Partition Distribution.
+#### Check Partition Distribution
 
 ```
 
-CMD='docker run  automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --topic self-balancing-topic --describe --bootstrap-server 192.168.0.1:9092,192.168.0.2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run  automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --topic self-balancing-topic --describe --bootstrap-server 192.168.0.1:9092,192.168.0.2:9092,192.168.0.3:9092"
 
 ```
 
@@ -232,25 +250,25 @@ Topic: self-balancing-topic        TopicId: 7mYxhYliSMq-FCrl4pcD5Q        Partit
 
 ```
 
-#### Start the Producer.
+#### Start Producer
 
 ```
 
-CMD='docker run  automqinc/automq:latest /bin/bash -c  "/opt/kafka/kafka/bin/kafka-producer-perf-test.sh --topic self-balancing-topic --num-records=1024000 --throughput 5120 --record-size 1024 --producer-props bootstrap.servers=192.168.0.1:9092,192.168.0.2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run automqinc/automq:latest /bin/bash -c  "/opt/kafka/kafka/bin/kafka-producer-perf-test.sh --topic self-balancing-topic --num-records=1024000 --throughput 5120 --record-size 1024 --producer-props bootstrap.servers=192.168.0.1:9092,192.168.0.2:9092,192.168.0.3:9092 linger.ms=100 batch.size=524288 buffer.memory=134217728 max.request.size=67108864"
 
 ```
 
-#### Start the Consumer.
+#### Start the Consumer
 
 ```
 
-CMD='docker run  automqinc/automq:1.0.4 /bin/bash -c "/opt/kafka/kafka/bin/kafka-consumer-perf-test.sh --topic self-balancing-topic --show-detailed-stats --timeout 300000 --messages=1024000 --reporting-interval 1000 --bootstrap-server=192.168.0.1:9092,192.168.0.2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run automqinc/automq:1.0.4 /bin/bash -c "/opt/kafka/kafka/bin/kafka-consumer-perf-test.sh --topic self-balancing-topic --show-detailed-stats --timeout 300000 --messages=1024000 --reporting-interval 1000 --bootstrap-server=192.168.0.1:9092,192.168.0.2:9092,192.168.0.3:9092"
 
 ```
 
-#### Shutdown Broker
+#### Stop the Broker
 
-Shut down a Broker to reassign its partitions to other Brokers. After shutting it down, you can observe the recovery process of producers and consumers.
+Stop a broker so that its partitions are reassigned to other brokers. After stopping, you can observe the recovery of producers and consumers.
 
 ```
 
@@ -258,7 +276,7 @@ jps | grep Kafka | awk '{print $1}' | xargs kill
 
 ```
 
-When shutting down the broker, you will see the following logs from the producer:
+When stopping the broker, the producer logs the following:
 
 ```
 
@@ -267,7 +285,7 @@ When shutting down the broker, you will see the following logs from the producer
 
 ```
 
-After waiting for a few seconds, you will see the production and consumption return to normal.
+After waiting for several seconds, you can see that production and consumption return to normal.
 
 ```
 
@@ -281,13 +299,13 @@ After waiting for a few seconds, you will see the production and consumption ret
 
 ```
 
-#### Recheck the Partition Distribution
+#### Review Partition Distribution Again
 
-After the producer resumes writing, recheck the partition distribution. You will see all partitions are now distributed on broker1. AutoMQ automatically and swiftly completed the reassignment of partitions and the self-balancing of the traffic from the stopped Broker.
+After the producer resumes writing, we review the partition distribution and observe that all partitions are concentrated on broker1. AutoMQ swiftly and automatically redistributes the partitions from the broker that was stopped and rebalances the traffic.
 
 ```
 
-CMD='docker run  automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --topic self-balancing-topic --describe --bootstrap-server 192.168.0.1:9092,192.168.0.2:9092"'; [ "$(uname)" = "Linux" ] && eval "sudo $CMD" || eval $CMD
+docker run automqinc/automq:latest /bin/bash -c "/opt/kafka/kafka/bin/kafka-topics.sh --topic self-balancing-topic --describe --bootstrap-server 192.168.0.1:9092,192.168.0.2:9092,192.168.0.3:9092"
 
 ```
 
@@ -313,14 +331,14 @@ Topic: self-balancing-topic        TopicId: 7mYxhYliSMq-FCrl4pcD5Q        Partit
 
 ```
 
-#### Restart the Broker
+#### Restarting the Broker
 
-Restart broker2 to trigger the automatic reassignment of partitions. After several seconds of retries, the producers and consumers will resume normal operation.
+When broker2 is restarted, it triggers the automatic reassignment of partitions. After several seconds of retrying, producers and consumers can resume operations.
 
-> Refer to [Cluster Deployment on Linux▸](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) for the method to start Broker2.
+> For details on starting broker2, refer to [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/getting-started/deploy-automq/deploy-multi-nodes-cluster-on-linux)
 
 
-At this point, recheck the partition distribution, and you will find that the partitions have already completed automatic reassignment.
+At this point, confirming the partition distribution shows that the partitions have already undergone automatic reassignment.
 
 ```
 

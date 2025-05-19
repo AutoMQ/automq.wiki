@@ -4,6 +4,42 @@
 
 
 
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/1.gif)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/2.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/3.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/4.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/5.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/6.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/7.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/8.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/9.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/10.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/11.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/12.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/13.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/14.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/15.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/16.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/17.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/18.png)
+
 
 
 
@@ -18,7 +54,7 @@ AutoMQ is a cloud-based redesigned stream processing system that maintains 100% 
 
 The design philosophy and technical advantages of AutoMQ make it an ideal choice for replacing existing Kafka clusters in enterprises. By adopting AutoMQ, enterprises can significantly reduce storage costs, simplify operations, and achieve automatic cluster scaling and traffic self-balancing, thereby more efficiently responding to changes in business demands. Additionally, AutoMQ’s architecture supports efficient cold read operations and zero service interruption, ensuring stable system operation under high load and sudden traffic conditions. Its storage structure is as follows:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/1.gif)
+
 
 
 
@@ -26,7 +62,7 @@ The design philosophy and technical advantages of AutoMQ make it an ideal choice
 
 The Nightingale Monitoring System (Nightingale) is an open-source, cloud-native observability and analysis tool that adopts an All-in-One design philosophy, integrating data collection, visualization, monitoring alerts, and data analysis into one platform. Its main advantages include efficient data collection capabilities, flexible alert strategies, and rich visualization features. Nightingale is closely integrated with various cloud-native ecosystems, supporting multiple data sources and storage backends, and providing low-latency, high-reliability monitoring services. By using Nightingale, enterprises can achieve comprehensive monitoring and management of complex distributed systems, quickly identify and resolve issues, thereby optimizing system performance and enhancing business continuity.
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/2.png)
+
 
 
 
@@ -44,7 +80,7 @@ To monitor the status of the cluster, you will need the following setup:
 
 ### Deploy AutoMQ
 
-Refer to the AutoMQ documentation: [Cluster Deployment | AutoMQ](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) [5]. Before starting the deployment, add the following configuration parameters to enable the Prometheus scrape interface. After starting the AutoMQ cluster with these parameters, each node will open an additional HTTP interface to pull AutoMQ monitoring metrics. These metrics follow the Prometheus Metrics format.
+Refer to the AutoMQ documentation: [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/en/automq/getting-started/deploy-automq/deploy-multi-nodes-cluster-on-linux). Before deployment, add the following configuration parameters to enable the Prometheus pull interface. After starting the AutoMQ cluster with these parameters, each node will additionally open an HTTP interface to fetch AutoMQ monitoring metrics. These metrics follow the format of Prometheus Metrics.
 
 ```
 
@@ -56,7 +92,7 @@ bin/kafka-server-start.sh ...\
 
 ```
 
-When AutoMQ monitoring metrics are enabled, you can pull Prometheus-formatted monitoring metrics from any node via HTTP protocol at the address: ``` http://{node_ip}:8890 ```. An example of the response is as follows:
+Once AutoMQ monitoring metrics are enabled, metrics in Prometheus format can be pulled via HTTP from any node using the address: ``` http://{node_ip}:8890 ```. An example of the response results is as follows:
 
 ```
 
@@ -67,7 +103,7 @@ kafka_request_time_mean_milliseconds{otel_scope_name="io.opentelemetry.jmx",type
 
 ```
 
-For more information on the metrics, refer to the AutoMQ official documentation: [Metrics | AutoMQ](https://www.automq.com/docs/automq/observability/metrics) [6].
+For more information about the metrics, refer to the AutoMQ official documentation: [Prometheus Metrics▸](https://www.automq.com/docs/en/automq/observability/prometheus-metrics).
 
 ### Deploying Prometheus
 
@@ -162,9 +198,9 @@ scrape_configs:
 
 ```
 
-After deployment, you can access Prometheus through a browser to check if the AutoMQ Metrics data is being collected correctly by visiting ``` http://{client_ip}:9090/targets ```:
+Once the deployment is completed, you can access Prometheus through a browser to determine if AutoMQ's Metrics data has been successfully collected by visiting ```http://{client_ip}:9090/targets```:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/3.png)
+
 
 
 
@@ -205,11 +241,11 @@ docker run -d \
 
 ```
 
-This way, you will have a Prometheus service collecting AutoMQ Metrics. For more information on integrating AutoMQ Metrics with Prometheus, refer to: [Integrate Metrics with Prometheus | AutoMQ](https://www.automq.com/docs/automq/observability/integrating-metrics-with-prometheus) [7].
+This will direct you to a Prometheus service that collects AutoMQ Metrics. For more information on integrating AutoMQ Metrics with Prometheus, refer to: [Integrating Metrics with Prometheus▸](https://www.automq.com/docs/automq/observability/integrating-metrics-with-prometheus).
 
 ### Deploy Nightingale Monitoring
 
-Nightingale Monitoring can be deployed in the following three ways. For more detailed deployment instructions, refer to the [official documentation](https://flashcat.cloud/docs/content/flashcat-monitor/nightingale-v7/install/intro/) \[8\]:
+Nightingale monitoring can be deployed in the following three ways. For more detailed deployment instructions, please refer to the [official documentation](https://flashcat.cloud/docs/content/flashcat-monitor/nightingale-v7/install/intro/) \[5\]:
 
 - Deploy using Docker compose
 
@@ -221,7 +257,7 @@ Next, I will proceed with the deployment using a binary method.
 
 #### Download Nightingale
 
-Please choose an appropriate version to download from the Nightingale [Github releases](https://github.com/ccfos/nightingale) [9] page. The version used here is ``` v7.0.0-beta.14 ```. If you are on an AMD architecture machine, you can directly execute the following command:
+Please select the appropriate version to download from the Nightingale [GitHub releases](https://github.com/ccfos/nightingale) \[6\] page. The version used here is ```v7.0.0-beta.14```. If you are on an amd architecture machine, you can directly execute the following command:
 
 ```
 
@@ -330,13 +366,13 @@ Url = "http://{client_ip}:9090/api/v1/write"
 
 #### Start Nightingale
 
-In the root directory of Nightingale ``` /home/flashcat ```, execute: ``` ./n9e ```. Upon successful startup, you can access it in a browser at ``` http://{client_ip}:17000 ```. The default login credentials are:
+In the root directory of Nightingale ```/home/flashcat```, execute: ```./n9e```. After a successful start, you can access it in your browser at ```http://{client_ip}:17000```, with the default login username and password being:
 
 - Username: ``` root ```
 
 - Password: ``` root.2020 ```
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/4.png)
+
 
 
 
@@ -344,7 +380,7 @@ In the root directory of Nightingale ``` /home/flashcat ```, execute: ``` ./n9e 
 
 Left sidebar Integration -> Data Source -> Prometheus.
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/5.png)
+
 
 
 
@@ -358,25 +394,25 @@ Next, we will introduce some of the features provided by Nightingale monitoring 
 
 Select built-in AutoMQ metrics:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/6.png)
+
 
 
 
 You can try querying some data, such as the average fetch request processing time ``` kafka_request_time_50p_milliseconds ```:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/7.png)
 
 
 
 
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/8.png)
+
+
 
 
 
 Additionally, you can customize some metrics and use expressions to aggregate these metrics:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/9.png)
+
 
 
 
@@ -392,19 +428,19 @@ sum by(job, instance) (rate(kafka_network_io_bytes_total{direction="in"}[1m]))
 
 Setting Alert Rules:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/10.png)
+
 
 
 
 Data preview：
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/11.png)
+
 
 
 
 You can also configure groups to be notified when an alert occurs:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/12.png)
+
 
 
 
@@ -487,13 +523,13 @@ public class KafkaTest {
 
 You can then see the alarm information in the Nightingale console:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/13.png)
+
 
 
 
 Alert Details:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/14.png)
+
 
 
 
@@ -501,31 +537,31 @@ Alert Details:
 
 First, you can use the known metrics to create your own dashboard. Below is an example of a statistical dashboard for AutoMQ message request processing time, total message count, and network IO bits:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/15.png)
+
 
 
 
 Additionally, you can use the built-in dashboards provided by the official source. Left sidebar -> Aggregate -> Template Center:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/16.png)
+
 
 
 
 Choosing AutoMQ, you will see several DashBoards available:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/17.png)
+
 
 
 
 Select the Topic Metrics dashboard, and the content is displayed as follows:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/flashcat/18.png)
+
 
 
 
 This dashboard shows the message input and output utilization, message input and request rates, and message sizes of the AutoMQ cluster over a recent period. These metrics are used to monitor and optimize the performance and stability of the AutoMQ cluster: By assessing the message input and output utilization, you can evaluate the load on producers and consumers, ensuring the cluster can handle the message flow properly. The message input rate is used for real-time monitoring of the rate at which producers send messages, identifying potential bottlenecks or sudden spikes in traffic. The request rate helps understand the frequency of client requests, optimizing resource allocation and processing capabilities. The message size metric analyzes the average size of messages to adjust configurations for optimizing storage and network transmission efficiency. Monitoring these metrics allows you to detect and resolve performance issues promptly, ensuring the efficient and stable operation of the AutoMQ cluster.
 
-At this point, the integration process of FlashCat is complete. For more usage methods, you can refer to the official documentation of Nightingale for an experience.
+The integration process of FlashCat is now complete. For additional usage options, please refer to Nightingale's [official documentation](https://flashcat.cloud/docs/content/flashcat-monitor/nightingale-v7/overview/) \[7\] to explore and experience further.
 
 ## Summary
 
@@ -541,17 +577,11 @@ This article elaborates on how to comprehensively monitor an AutoMQ cluster usin
 
 \[4\] Prometheus：https://prometheus.io/docs/prometheus/latest/getting_started/
 
-\[5\] Cluster Deployment | AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
+\[5\] Deployment Instructions: https://flashcat.cloud/docs/content/flashcat-monitor/nightingale-v7/install/intro/
 
-\[6\] Metrics | AutoMQ：https://www.automq.com/docs/automq/observability/metrics
+\[6\] Nightingale GitHub releases: https://github.com/ccfos/nightingale
 
-\[7\] Integrating Metrics into Prometheus: https://www.automq.com/docs/automq/observability/integrating-metrics-with-prometheus
-
-\[8\] Deployment Instructions: https://flashcat.cloud/docs/content/flashcat-monitor/nightingale-v7/install/intro/
-
-\[9\] Nightingale GitHub Releases: https://github.com/ccfos/nightingale
-
-\[10\] Nightingale Official Documentation: https://flashcat.cloud/docs/content/flashcat-monitor/nightingale-v7/overview/
+\[7\] Nightingale Official Documentation: https://flashcat.cloud/docs/content/flashcat-monitor/nightingale-v7/overview/
 
 
 

@@ -4,6 +4,10 @@
 
 
 
+![](https://image.automq.com/wiki/docs/integrations/data-analysis/flink/1.png)
+
+![](https://image.automq.com/wiki/docs/integrations/data-analysis/flink/2.png)
+
 
 
 ## Introduction
@@ -20,7 +24,7 @@ This document uses Flink version v1.19.0. Follow the official documentation [Fli
 
 ### Install and Launch AutoMQ
 
-Refer to the [AutoMQ Quick Start](https://www.automq.com/docs/automq/getting-started/deploy-locally) documentation to deploy an AutoMQ cluster locally. This example uses AutoMQ version v1.0.4.
+Refer to the [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/getting-started/deploy-automq/deploy-multi-nodes-cluster-on-linux) documentation to deploy an AutoMQ cluster. In this example, the AutoMQ version used is v1.0.4.
 
 
 
@@ -309,7 +313,7 @@ Execute the following command to submit the task jar to Flink. Through the conso
 
 ```
 
-![](https://image.automq.com/wiki/docs/integrations/data-analysis/flink/1.png)
+
 
 
 
@@ -379,7 +383,7 @@ lemon 3
 
 We can also see on the console that 20 data entries were correctly received and processed:
 
-![](https://image.automq.com/wiki/docs/integrations/data-analysis/flink/2.png)
+
 
 
 
