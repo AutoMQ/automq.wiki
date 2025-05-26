@@ -10,18 +10,23 @@
 * [Difference with WarpStream](https://github.com/automq/automq/wiki/Difference-with-WarpStream)
 * [Difference with Tiered Storage](https://github.com/automq/automq/wiki/Difference-with-Tiered-Storage)
 * [Compatibility with Apache Kafka](https://github.com/automq/automq/wiki/Compatibility-with-Apache-Kafka)
-* [Licensing](https://github.com/automq/automq/wiki/Licensing)
+* [Licensing and Enterprise Features](https://github.com/automq/automq/wiki/Licensing-and-Enterprise-Features)
 
 ### Getting started
 
-* [Deploy Locally](https://github.com/automq/automq/wiki/Deploy-Locally)
-* [Cluster Deployment on Linux](https://github.com/automq/automq/wiki/Cluster-Deployment-on-Linux)
-* [Cluster Deployment on Kubernetes](https://github.com/automq/automq/wiki/Cluster-Deployment-on-Kubernetes)
-* [Example: Produce & Consume Message](https://github.com/automq/automq/wiki/Example:-Produce-&-Consume-Message)
-* [Example: Simple Benchmark](https://github.com/automq/automq/wiki/Example:-Simple-Benchmark)
-* [Example: Partition Reassignment in Seconds](https://github.com/automq/automq/wiki/Example:-Partition-Reassignment-in-Seconds)
-* [Example: Self Balancing when Cluster Nodes Change](https://github.com/automq/automq/wiki/Example:-Self-Balancing-when-Cluster-Nodes-Change)
-* [Example: Continuous Data Self Balancing](https://github.com/automq/automq/wiki/Example:-Continuous-Data-Self-Balancing)
+* Deploy automq
+
+  * [Deploy Single Node Test Cluster on Docker](https://github.com/automq/automq/wiki/Deploy-Single-Node-Test-Cluster-on-Docker)
+  * [Deploy Multi Nodes Test Cluster on Docker](https://github.com/automq/automq/wiki/Deploy-Multi-Nodes-Test-Cluster-on-Docker)
+  * [Deploy Multi Nodes Cluster on Linux](https://github.com/automq/automq/wiki/Deploy-Multi-Nodes-Cluster-on-Linux)
+  * [Deploy Multi Nodes Cluster on Kubernetes](https://github.com/automq/automq/wiki/Deploy-Multi-Nodes-Cluster-on-Kubernetes)
+* Explore automq
+
+  * [Example: Produce & Consume Message](https://github.com/automq/automq/wiki/Example:-Produce-&-Consume-Message)
+  * [Example: Partition Reassignment in Seconds](https://github.com/automq/automq/wiki/Example:-Partition-Reassignment-in-Seconds)
+  * [Example: Self Balancing when Cluster Nodes Change](https://github.com/automq/automq/wiki/Example:-Self-Balancing-when-Cluster-Nodes-Change)
+  * [Example: Continuous Data Self Balancing](https://github.com/automq/automq/wiki/Example:-Continuous-Data-Self-Balancing)
+  * [AutoMQ Benchmark](https://github.com/automq/automq/wiki/AutoMQ-Benchmark)
 
 ### Architecture
 
@@ -44,11 +49,12 @@
 ### Deployment
 
 * [Deployment: Overview](https://github.com/automq/automq/wiki/Deployment:-Overview)
-* [Runs on Cloud](https://github.com/automq/automq/wiki/Runs-on-Cloud)
-* [Runs on CEPH](https://github.com/automq/automq/wiki/Runs-on-CEPH)
-* [Runs on CubeFS](https://github.com/automq/automq/wiki/Runs-on-CubeFS)
-* [Runs on MinIO](https://github.com/automq/automq/wiki/Runs-on-MinIO)
-* [Runs on HDFS](https://github.com/automq/automq/wiki/Runs-on-HDFS)
+* [Use Cloud Provider Object Storage](https://github.com/automq/automq/wiki/Use-Cloud-Provider-Object-Storage)
+* Use storage software
+
+  * [Runs on CEPH](https://github.com/automq/automq/wiki/Runs-on-CEPH)
+  * [Runs on CubeFS](https://github.com/automq/automq/wiki/Runs-on-CubeFS)
+  * [Runs on MinIO](https://github.com/automq/automq/wiki/Runs-on-MinIO)
 * [Configuration](https://github.com/automq/automq/wiki/Configuration)
 
 ### Migration
@@ -58,8 +64,11 @@
 
 ### Observability
 
-* [Metrics](https://github.com/automq/automq/wiki/Metrics)
+* [Observability: Overview](https://github.com/automq/automq/wiki/Observability:-Overview)
 * [Integrating Metrics with Prometheus](https://github.com/automq/automq/wiki/Integrating-Metrics-with-Prometheus)
+* [Dashboard Configuration](https://github.com/automq/automq/wiki/Dashboard-Configuration)
+* [Alert Rule Configuration](https://github.com/automq/automq/wiki/Alert-Rule-Configuration)
+* [Prometheus Metrics](https://github.com/automq/automq/wiki/Prometheus-Metrics)
 
 ### Integrations
 
@@ -70,6 +79,7 @@
   * [Apache Doris](https://github.com/automq/automq/wiki/Apache-Doris)
   * [Flink](https://github.com/automq/automq/wiki/Flink)
   * [StarRocks](https://github.com/automq/automq/wiki/StarRocks)
+  * [Timeplus](https://github.com/automq/automq/wiki/Timeplus)
 * Object storage
 
   * [MinIO](https://github.com/automq/automq/wiki/MinIO)
@@ -83,9 +93,12 @@
 
   * [Flashcat](https://github.com/automq/automq/wiki/Flashcat)
   * [Guance Cloud](https://github.com/automq/automq/wiki/Guance-Cloud)
+  * [Prometheus/VictoriaMetrics](https://github.com/automq/automq/wiki/Prometheus_VictoriaMetrics)
 * Data integration
 
+  * [Airbyte](https://github.com/automq/automq/wiki/Airbyte)
   * [CloudCanal](https://github.com/automq/automq/wiki/CloudCanal)
+  * [Debezium](https://github.com/automq/automq/wiki/Debezium)
 
 ### Releases
 
@@ -100,7 +113,6 @@
 
 * [Glossary](https://github.com/automq/automq/wiki/Glossary)
 * [Docker Hub Mirror Configuration](https://github.com/automq/automq/wiki/Docker-Hub-Mirror-Configuration)
-* [Try AutoMQ Cloud on the Cloud Marketplace](https://github.com/automq/automq/wiki/Try-AutoMQ-Cloud-on-the-Cloud-Marketplace)
 
 
 ### Articles

@@ -4,6 +4,40 @@
 
 
 
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/1.gif)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/2.png)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/3.png)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/4.png)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/5.jpg)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/6.png)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/7.png)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/8.png)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/9.jpg)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/10.jpg)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/11.jpg)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/12.jpg)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/13.jpg)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/14.jpg)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/15.jpg)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/16.jpg)
+
+![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/17.jpg)
+
 
 
 ## **Introduction**
@@ -16,7 +50,7 @@ AutoMQ has redesigned Kafka based on the cloud by decoupling storage to object s
 
 The design philosophy and technical advantages of AutoMQ make it an ideal choice for replacing existing Kafka clusters in enterprises. By adopting AutoMQ, enterprises can significantly reduce storage costs, simplify operations, and achieve automatic scaling and traffic self-balancing of clusters, thus more efficiently responding to changes in business demands.
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/1.gif)
+
 
 
 
@@ -44,7 +78,7 @@ Before performing the data migration, ensure the following prerequisites are met
 
 ### Deploying AutoMQ
 
-Refer to the official AutoMQ documentation: [QuickStart | AutoMQ](https://www.automq.com/docs/automq/getting-started/deploy-locally) \[3\]
+Reference AutoMQ official documentation: [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/getting-started/deploy-automq/deploy-multi-nodes-cluster-on-linux)
 
 ### Deploying Kafka
 
@@ -75,7 +109,7 @@ Log in to the [CloudCanal official website](https://www.clougence.com/?src=cc-do
 
 cd /opt
 # Download
-wget -cO cloudcanal.7z "${software_package_download_link}"
+wget -cO cloudcanal.7z "${software package download link}"
 # Extract
 7z x cloudcanal.7z -o./cloudcanal_home
 cd cloudcanal_home/install_on_docker
@@ -94,7 +128,7 @@ cd cloudcanal_home/install_on_docker
 
 Ensure the following ports are not occupied.
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/2.png)
+
 
 
 
@@ -118,13 +152,13 @@ bash install.sh
 
 The following indicator will confirm a successful installation.
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/3.png)
+
 
 
 
 #### Activate CloudCanal.
 
-After a successful installation, you can access the CloudCanal console in your browser via ``` http://{ip}:8111 ```.
+After successful installation, you can access the CloudCanal console in the browser via ``` http://{ip}:8111 ```.
 
 > Note: If you cannot access the page properly, try updating the current version of CloudCanal via script with the following commands:
 > 
@@ -149,7 +183,7 @@ After a successful installation, you can access the CloudCanal console in your b
 
 2. After successfully logging in, you need to activate your CloudCanal account to use it normally. Apply for a free license and activate: [License Acquisition | CloudCanal](https://www.clougence.com/cc-doc/license/license_use) [7]. Once activation is successful, the main interface status will be:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/4.png)
+
 
 
 
@@ -185,7 +219,7 @@ import java.util.concurrent.ExecutionException;
 
 public class KafkaTest {
 
-    private static final String BOOTSTRAP_SERVERS = "${kafka_broker_ip:port}"; // Modify to your own Kafka node address
+    private static final String BOOTSTRAP_SERVERS = "${kafka_broker_ip:port}"; //Modify to your own Kafka node address
     private static final int NUM_TOPICS = 50;
     private static final int NUM_MESSAGES = 500;
 
@@ -243,7 +277,7 @@ public class KafkaTest {
 
 After creation, you can use various visualization tools to check the Kafka node status, such as [Redpanda Console](https://redpanda.com/redpanda-console-kafka-ui) \[9\] and [Kafdrop](https://github.com/obsidiandynamics/kafdrop) \[10\]. Here, using Redpanda Console as an example, you can see there are already 50 Topics, and each Topic has 500 initial messages.
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/5.jpg)
+
 
 
 
@@ -289,7 +323,7 @@ The message format is JSON:
 
 Additionally, the AutoMQ node currently has no data:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/6.png)
+
 
 
 
@@ -297,13 +331,13 @@ Additionally, the AutoMQ node currently has no data:
 
 On the CloudCanal interface, go to Data Source Management -> Add Data Source
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/7.png)
+
 
 
 
 Similarly, adding a Kafka data source and testing connections on both nodes yields the following results:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/8.png)
+
 
 
 
@@ -311,37 +345,37 @@ Similarly, adding a Kafka data source and testing connections on both nodes yiel
 
 1. On the CloudCanal interface, navigate to Sync Tasks -> Create Task
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/9.jpg)
+
 
 
 
 2. Select task specifications based on the volume of data you need to reassign:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/10.jpg)
+
 
 
 
 3. Choose the Topics for data reassignment:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/11.jpg)
+
 
 
 
 4. Confirm the task:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/12.jpg)
+
 
 
 
 5. Once the task is created, it will automatically start by default, and you will be redirected to the task list. You need to modify the source data source configuration to enable heartbeat settings to update task status promptly. Steps: Task Details -> Source Data Source Configuration -> Modify Configuration -> Apply Configuration:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/13.jpg)
+
 
 
 
 6. After the task restarts, you will see the following situation:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/14.jpg)
+
 
 
 
@@ -350,7 +384,7 @@ Similarly, adding a Kafka data source and testing connections on both nodes yiel
 
 7. Verify whether the Topic structure has been correctly created in AutoMQ
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/15.jpg)
+
 
 
 
@@ -379,13 +413,13 @@ The task is already running normally, and the next step is to prepare incrementa
 
 Verify whether AutoMQ has correctly synchronized the messages:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/16.jpg)
+
 
 
 
 Repeatedly adding new data still completes the reassignment normally:
 
-![](https://image.automq.com/wiki/docs/integrations/data-integration/cloudcanal/17.jpg)
+
 
 
 
@@ -399,11 +433,11 @@ We hope this article offers valuable reference and guidance for your data reassi
 
 ## References
 
-\[1\] AutoMQ: https://www.automq.com/docs/automq/what-is-automq/overview
+\[1\] AutoMQ: https://docs.automq.com/automq/what-is-automq/overview
 
 \[2\] CloudCanal: https://www.clougence.com/?src=cc-doc
 
-\[3\] QuickStart | AutoMQ: https://www.automq.com/docs/automq/getting-started/deploy-locally
+\[3\] QuickStart | AutoMQ: https://docs.automq.com/automq/getting-started
 
 \[4\] QuickStart | Kafka: https://kafka.apache.org/quickstart
 
