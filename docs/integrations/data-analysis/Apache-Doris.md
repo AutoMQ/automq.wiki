@@ -10,13 +10,13 @@
 
 
 
-This article will introduce how to use Apache Doris Routine Load to import data from AutoMQ into Apache Doris. For detailed information about Routine Load, please refer to the [Routine Load Basic Principles](https://doris.apache.org/docs/data-operate/import/import-way/routine-load-manual) documentation.
+This document will introduce how to use Apache Doris Routine Load to import data from AutoMQ into Apache Doris. For a detailed understanding of Routine Load, please refer to the [Routine Load Basic Principles](https://doris.apache.org/zh-CN/docs/data-operate/import/routine-load-manual#%E5%88%9B%E5%BB%BA%E5%AF%BC%E5%85%A5%E4%BD%9C%E4%B8%9A) documentation.
 
 ## Environment Preparation
 
 ### Prepare Apache Doris and Test Data
 
-Ensure an available Apache Doris cluster is prepared. For demonstration purposes, we have deployed a test Apache Doris environment on Linux, following the [Docker Deployment of Doris](https://doris.apache.org/docs/gettingStarted/quick-start) documentation.
+Ensure that a usable Apache Doris cluster is ready. For demonstration purposes, a test Apache Doris environment has been deployed on Linux, as referenced in the [Docker Deployment of Doris](https://doris.apache.org/zh-CN/docs/install/cluster-deployment/run-docker-cluster) documentation.
 
 Create a database and test table:
 
@@ -40,9 +40,9 @@ Download the latest TGZ package from [AutoMQ Releases](https://github.com/AutoMQ
 
 ### Prepare AutoMQ and Test Data
 
-Refer to the AutoMQ [official deployment documentation](https://www.automq.com/docs/automq/getting-started/deploy-locally) to deploy a functional cluster. Ensure that the network connectivity between AutoMQ and Apache Doris is maintained.
+Refer to the AutoMQ [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/deployment/deploy-multi-nodes-cluster-on-linux) to deploy a usable cluster and ensure network connectivity between AutoMQ and Apache Doris.
 
-Quickly create a topic named `example_topic` in AutoMQ and write a test JSON data into it by following the steps below.
+Quickly create a topic named ```example_topic``` in AutoMQ and write a test JSON data into it, following the steps below.
 
 #### **Create Topic**
 
@@ -55,7 +55,7 @@ $AUTOMQ_HOME/bin/kafka-topics.sh --create --topic exampleto_topic --bootstrap-se
 ```
 
 
-When executing the command, replace `topic` and `bootstrap-server` with the actual AutoMQ Bootstrap Server address.
+When executing the command, you need to replace the topic and bootstrap-server with the actual AutoMQ Bootstrap Server address.
 
 
 
@@ -107,7 +107,7 @@ When executing the command, you need to replace the topic and bootstrap-server w
 
 ## Create Routine Load Import Job
 
-In the Apache Doris command line, create a Routine Load job that receives JSON data to continuously import data from an AutoMQ Kafka topic. For detailed parameters of Routine Load, please refer to [Doris Routine Load](https://doris.apache.org/docs/data-operate/import/import-way/routine-load-manual).
+Create a Routine Load job in the Apache Doris command line that receives JSON data, to continuously import data from the AutoMQ Kafka topic. For specific Routine Load parameter details, please refer to [Doris Routine Load](https://doris.apache.org/docs/data-operate/import/routine-load-manual).
 
 ```
 

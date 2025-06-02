@@ -32,7 +32,7 @@ Since WAL storage can use EBS as storage media, developers might think it has si
 | Storage Space<br/> | Occupies less space, around 10GiB, with deterministic storage needs.<br/> | Occupies large and uncertain space, requiring capacity assessment, with single nodes typically needing several hundred GiB.<br/> |
 | Storage Medium<br/> | Can choose block storage, object storage, or file storage provided by cloud providers based on latency level and durability requirements.<br/> | Usually recommended to use local hard drives or block storage services provided by cloud vendors.<br/> |
 | Durability Guarantee<br/> | Utilizing multiple replicas or EC (Erasure Coding) technologies in cloud storage services, data durability can generally reach reliability levels between 99.999% and 99.999999999%.<br/> | Apache Kafka's ISR replica mechanism provides reliability but does not guarantee durability metrics.<br/> |
-| Multi-AZ Disaster Recovery<br/> | Cloud providers offer regional EBS, object storage, and file storage (such as AWS EFS and FSx) with multi-AZ data durability, and they waive cross-AZ replication traffic fees.<br/> | Using ISR to implement cross-AZ data replication will incur cross-AZ traffic replication fees.<br/> |
+| Multi-AZ Disaster Recovery<br/> | Cloud providers offer regional EBS, object storage, and file storage (such as AWS EFS and FSx) with multi-AZ data durability, and they waive Inter-Zone replication traffic fees.<br/> | Using ISR to implement Inter-Zone data replication will incur Inter-Zone traffic replication fees.<br/> |
 
 ## Cost Advantage
 

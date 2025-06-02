@@ -4,6 +4,18 @@
 
 
 
+![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/1.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/2.gif)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/3.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/4.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/5.png)
+
+![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/6.png)
+
 
 
 ## Preface
@@ -14,7 +26,7 @@
 
 As a powerful data analytics platform, Guance Cloud includes several core modules, such as DataKit [2], a unified data collector, and the DataFlux Func data processing development platform.
 
-![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/1.png)
+
 
 
 
@@ -22,7 +34,7 @@ As a powerful data analytics platform, Guance Cloud includes several core module
 
 [AutoMQ](https://www.automq.com/zh) [3] is a new generation of Apache Kafka® distribution redesigned based on cloud-native concepts. It provides up to 10 times cost and elasticity advantages while being 100% compatible with the Apache Kafka protocol. AutoMQ stores data entirely on S3, allowing for rapid response to sudden traffic spikes without the need for data replication during cluster expansion. In contrast, Apache Kafka requires significant bandwidth for partition data replication after scaling, making it difficult to handle sudden traffic. AutoMQ achieves high system autonomy through features like automatic scaling, self-balancing, and automatic fault recovery, achieving higher availability without human intervention. AutoMQ's shared storage architecture:
 
-![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/2.gif)
+
 
 
 
@@ -36,7 +48,7 @@ Furthermore, based on metrics observability data, it is also possible to query e
 
 ### Enable Metric Fetching Interface in AutoMQ
 
-Refer to the AutoMQ documentation: [Cluster Deployment | AutoMQ](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) \[4\]. Before deployment and startup, add the following configuration parameters to enable the Prometheus scraping interface. After starting the AutoMQ cluster with the following parameters, each node will additionally open an HTTP interface for scraping AutoMQ monitoring metrics. The format of the metrics follows the Prometheus metrics format.
+Refer to the AutoMQ documentation: [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/deployment/deploy-multi-nodes-cluster-on-linux) Before starting the deployment, add the following configuration parameters to enable Prometheus pull interfaces. After starting the AutoMQ cluster with these parameters, each node will further expose an HTTP interface for pulling AutoMQ monitoring metrics. The format of these metrics follows the Prometheus Metrics format.
 
 ```
 
@@ -48,7 +60,7 @@ bin/kafka-server-start.sh ...\
 
 ```
 
-Once the AutoMQ monitoring metrics are enabled, you can pull Prometheus-formatted monitoring metrics from any node via the HTTP protocol at the address: ``` http:// ``` ``` {node_ip} ``` ``` :8890 ```. An example of the response is as follows:
+Once AutoMQ monitoring metrics are enabled, the Prometheus format monitoring metrics can be pulled via the HTTP protocol on any node. The address is: ```http://{node_ip}:8890```. An example of the response is as follows:
 
 ```
 
@@ -59,7 +71,7 @@ kafka_request_time_mean_milliseconds{otel_scope_name="io.opentelemetry.jmx",type
 
 ```
 
-For more information about metrics, refer to the AutoMQ official documentation: [Metrics | AutoMQ](https://www.automq.com/docs/automq/observability/metrics) \[5\].
+For an introduction to metrics, refer to the AutoMQ official documentation: [Prometheus Metrics▸](https://www.automq.com/docs/automq/observability/integrating-metrics-with-prometheus/prometheus-metrics).
 
 ### Install and Configure DataKit Collection Tool
 
@@ -87,7 +99,7 @@ Copy the above command and run it on all nodes in the cluster to complete the Da
 
 After successfully executing the installation command, use the command ``` datakit monitor ``` to verify if DataKit is successfully installed.
 
-![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/3.png)
+
 
 
 
@@ -138,7 +150,7 @@ The monitoring platform has integrated AutoMQ and provides multiple default dash
 
 The main display shows the number of currently active Brokers, the total number of Topics, Partitions, etc. Additionally, you can specify which node to query specifically by selecting in the Cluster_id.
 
-![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/4.png)
+
 
 
 
@@ -148,7 +160,7 @@ By monitoring the status of the Kafka cluster, potential issues such as node fai
 
 The cloud observability ``` AutoMQ Broker ``` dashboard describes several metrics of all Brokers, such as the number of connections, partitions, the number of messages received per second (ops), and the amount of data input and output per second, measured in Bytes.
 
-![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/5.png)
+
 
 
 
@@ -156,7 +168,7 @@ The cloud observability ``` AutoMQ Broker ``` dashboard describes several metric
 
 This section provides an overview of all the Topics contained within all nodes. As previously mentioned, you can also specify a node to query the Topic information. These metrics primarily include the space occupied by each Topic, the number of messages received, and Request Throughput, which indicates the ability to process requests per unit of time.
 
-![](https://image.automq.com/wiki/docs/integrations/observability/guance-cloud/6.png)
+
 
 
 
@@ -174,13 +186,9 @@ This article introduced how to seamlessly integrate the cloud observability plat
 
 \[3\] AutoMQ: https://www.automq.com
 
-\[4\] Cluster Deployment of AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
+\[4\] Host Installation - Observability Cloud Documentation: https://docs.guance.com/datakit/datakit-install/
 
-\[5\] Host Installation - Observability Cloud Documentation: https://docs.guance.com/datakit/datakit-install/
-
-\[6\] Metrics | AutoMQ：https://www.automq.com/docs/automq/observability/metrics
-
-\[7\] Dashboard Example: https://console.guance.com/scene/dashboard/createDashboard?w=wksp_63b96920660e4962a07429b65ef163e7&lak=Scene 
+\[5\] Dashboard Example: https://console.guance.com/scene/dashboard/createDashboard?w=wksp_63b96920660e4962a07429b65ef163e7&lak=Scene 
 
 
 

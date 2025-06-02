@@ -6,15 +6,15 @@
 
 
 
-[RisingWave](https://risingwave.com/) is a distributed streaming database offering a standard SQL interface compatible with the PostgreSQL ecosystem, allowing integration without code changes. RisingWave treats streams as tables, enabling users to write complex queries on both streaming and historical data in an elegant manner. With RisingWave, users can focus on query analysis logic without needing to learn Java or the underlying API of a specific system.
+[RisingWave](https://risingwave.com/) \[1\] is a distributed stream database that provides a standard SQL interface compatible with the PostgreSQL ecosystem, allowing integration without the need for code modification. RisingWave treats streams as tables, enabling users to write complex queries on both streaming and historical data seamlessly. With RisingWave, users can concentrate on query analytical logic without having to learn Java or the underlying API of specific systems.
 
-This article will introduce how to import data from AutoMQ into the RisingWave database through [RisingWave Cloud](https://cloud.risingwave.com/).
+This article will guide you on how to import data from AutoMQ into the RisingWave database using [RisingWave Cloud](https://cloud.risingwave.com/) \[2\].
 
 ## Prepare AutoMQ and Test Data
 
-Refer to [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally) to deploy AutoMQ, ensuring network connectivity between AutoMQ and RisingWave.
+Refer to [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/deployment/deploy-multi-nodes-cluster-on-linux) for instructions on deploying AutoMQ, ensuring network connectivity between AutoMQ and RisingWave.
 
-Quickly create a Topic named `example_topic` in AutoMQ and write a test JSON message into it by following these steps.
+Quickly create a topic named `example_topic` in AutoMQ, and write a test JSON data to it by following these steps.
 
 #### **Create Topic**
 
@@ -27,7 +27,7 @@ Use the Apache Kafka command line tool to create the Topic. Ensure you have acce
 ```
 
 
-When executing the command, replace `topic` and `bootstrap-server` with the actual Kafka server address in use.
+When executing the command, replace the `topic` and `bootstrap-server` with the actual Kafka server address.
 
 
 
@@ -79,9 +79,9 @@ When executing the command, replace the `topic` and `bootstrap-server` with the 
 
 ## Creating an AutoMQ Source on RisingWave Cloud
 
-1. Go to RisingWave Cloud [Clusters](https://cloud.risingwave.com/clusters/) to create a cluster.
+1. Go to RisingWave Cloud [Clusters](https://cloud.risingwave.com/clusters/) \[3\] to set up a cluster.
 
-2. Navigate to RisingWave Cloud [Source](https://cloud.risingwave.com/source/) to create a source.
+2. Go to RisingWave Cloud [Source](https://cloud.risingwave.com/source/) \[4\] to set up a source.
 
 3. Specify the cluster and database, and log in to the database.
 
@@ -92,7 +92,7 @@ When executing the command, replace the `topic` and `bootstrap-server` with the 
 6. Confirm the generated SQL statement and click **Confirm** to complete the creation of the source.
 
 
-AutoMQ's default port is 9092, and SSL is not enabled by default. To enable SSL, please refer to the [Apache Kafka Documentation](https://kafka.apache.org/documentation/#security_ssl).
+The default port for AutoMQ is 9092, and SSL is not enabled. If you need SSL, please consult the [Apache Kafka Documentation](https://kafka.apache.org/documentation/#security_ssl) \[5\].
 
 In this example, you can set the startup mode to earliest and use JSON format to access all data from the topic from the beginning.
 
@@ -100,7 +100,7 @@ In this example, you can set the startup mode to earliest and use JSON format to
 
 ## Query Data
 
-1. Navigate to the RisingWave Cloud [Console](https://cloud.risingwave.com/console/) and log into your cluster.
+1. Go to RisingWave Cloud [Console](https://cloud.risingwave.com/console/) \[6\] and log into your cluster.
 
 2. Run the following SQL statement to access the imported data, replacing the variable your_source_name with the custom name specified when creating the source.
 
@@ -109,6 +109,20 @@ In this example, you can set the startup mode to earliest and use JSON format to
 SELECT * from {your_source_name} limit 1;
 
 ```
+
+## Citation
+
+\[1\] RisingWave: https://risingwave.com/
+
+\[2\] RisingWave Cloud: https://cloud.risingwave.com/
+
+\[3\] Clusters: https://cloud.risingwave.com/clusters/
+
+\[4\] Source: https://cloud.risingwave.com/source/
+
+\[5\] Apache Kafka Documentation: https://kafka.apache.org/documentation/#security_ssl
+
+\[6\] Console: https://cloud.risingwave.com/console/
 
 
 
