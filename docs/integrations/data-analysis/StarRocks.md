@@ -38,9 +38,9 @@ PROPERTIES (
 
 ### Prepare AutoMQ and Test Data
 
-Refer to [Deploy Locally▸](https://www.automq.com/docs/automq/getting-started/deploy-locally) to deploy AutoMQ, ensuring that the network connectivity between AutoMQ and StarRocks is maintained.
+Refer to [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/deployment/deploy-multi-nodes-cluster-on-linux) to deploy AutoMQ and ensure network connectivity between AutoMQ and StarRocks.
 
-In AutoMQ, quickly create a topic named `example_topic` and write test JSON data into it by following these steps.
+Quickly create a topic named ```example_topic``` in AutoMQ and write a test JSON data to it following these steps.
 
 #### **Create Topic**
 
@@ -53,7 +53,7 @@ Use the Apache Kafka® command-line tool to create a topic. Ensure you have acce
 ```
 
 
-When executing the command, replace `topic` and `bootstrap-server` with the actual Kafka server address you are using.
+When executing the command, replace `topic` and `bootstrap-server` with the actual Kafka server address.
 
 
 
@@ -136,14 +136,14 @@ When executing the command, replace `kafka_broker_list` with the actual Kafka se
 
 #### **Data Format**
 
-The data format must be specified as JSON in the PROPERTIES clause with "format" = "json".
+The data format needs to be specified as JSON in the ```PROPERTIES``` clause with ```"format" = "json"```.
 
 #### **Data Extraction and Transformation**
 
-To specify the mapping and transformation between the source data and the target table columns, you can configure the COLUMNS and jsonpaths parameters. In COLUMNS, the column names correspond to the target table's column names, and the order of columns matches the order of columns in the source data. The jsonpaths parameter is used to extract the required field data from the JSON data, similar to generating a new CSV file. Then, the COLUMNS parameter temporarily names the columns according to the field order in jsonpaths. For more details on data transformation, please refer to [Data Transformation Documentation during Import](https://docs.starrocks.io/en/docs/3.0/loading/Etl_in_loading/).
+If you need to specify a mapping and conversion relationship between the source data and the target table columns, you can configure the ```COLUMNS``` and ```jsonpaths``` parameters. In ```COLUMNS```, the column names correspond to the column names of the **target table**, and the order of columns corresponds to the order of columns in **source data**. The ```jsonpaths``` parameter is used to extract the necessary field data from the JSON data, similar to newly generated CSV data. Subsequently, the ```COLUMNS``` parameter will temporarily name the fields in the order specified by ```jsonpaths```. For more information on data conversion, please refer to [Data Conversion Implementation During Import](https://docs.starrocks.io/docs/3.0/loading/Etl_in_loading/).
 
 
-If each JSON object per row has keys that match the target table's columns in name and quantity (order does not need to match), there is no need to configure COLUMNS.
+If each line contains a JSON object where the names and number of keys correspond to the columns in the target table (order does not need to match), the ``` COLUMNS ``` configuration is not required.
 
 
 

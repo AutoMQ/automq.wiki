@@ -4,6 +4,14 @@
 
 
 
+![](https://image.automq.com/wiki/docs/integrations/kafka-ui/redpanda-console/1.png)
+
+![](https://image.automq.com/wiki/docs/integrations/kafka-ui/redpanda-console/2.png)
+
+![](https://image.automq.com/wiki/docs/integrations/kafka-ui/redpanda-console/3.png)
+
+![](https://image.automq.com/wiki/docs/integrations/kafka-ui/redpanda-console/4.png)
+
 
 
 ### Manage Kafka/AutoMQ Clusters More Conveniently Through Kafka Web UI
@@ -26,7 +34,7 @@ Thanks to AutoMQ’s complete compatibility with Kafka, it can seamlessly integr
 
 This tutorial will teach you how to start the Redpanda Console service and use it in conjunction with AutoMQ clusters to achieve cluster status monitoring and management.
 
-![](https://image.automq.com/wiki/docs/integrations/kafka-ui/redpanda-console/1.png)
+
 
 
 
@@ -38,7 +46,7 @@ This tutorial will teach you how to start the Redpanda Console service and use i
 
 ### Deploy AutoMQ Cluster
 
-Please refer to the official AutoMQ documentation: [Cluster Deployment | AutoMQ](https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux) \[3\].
+Please refer to the AutoMQ official documentation: [Deploy Multi-Nodes Cluster on Linux▸](https://www.automq.com/docs/automq/deployment/deploy-multi-nodes-cluster-on-linux) \[3\].
 
 ### Deploy Redpanda Console
 
@@ -118,7 +126,7 @@ export CONFIG_FILEPATH="/etc/redpanda/redpanda-console-config.yaml"
 
 ## Access the Console Page
 
-After completing the deployment steps above, you can access the console service by entering the address in your browser (e.g., [http://{console_ip}:8080](http://localhost:8080)). The display will look like this:
+After completing the deployment steps above, you can access the console service by entering the address in your browser (e.g., [http://console_ip:8080](http://localhost:8080)). The display will look like this:
 
 ### **Cluster Overview**
 
@@ -134,7 +142,6 @@ The Cluster Overview page provides users with a macro view, displaying core info
 
 - Number of Topics and Replicas: Provides information on the number of Topics and Replicas, helping users understand the cluster's scale and data replication status.
 
-![](https://image.automq.com/wiki/docs/integrations/kafka-ui/redpanda-console/2.png)
 
 
 
@@ -144,7 +151,7 @@ Monitoring the cluster status is crucial for ensuring the stability and performa
 
 On the Topic list page, users can see a list of all Topics in the current AutoMQ cluster, including key information for each Topic such as the number of partitions and replication strategy. Users can quickly browse and manage Topics through this page.
 
-![](https://image.automq.com/wiki/docs/integrations/kafka-ui/redpanda-console/3.png)
+
 
 
 
@@ -164,7 +171,7 @@ Clicking on a specific Topic, users will be taken to the detailed page of that T
 
 Additionally, Redpanda Console allows users to manually create and publish messages, which is highly valuable for testing or injecting messages in specific scenarios.
 
-![](https://image.automq.com/wiki/docs/integrations/kafka-ui/redpanda-console/4.png)
+
 
 
 
@@ -180,7 +187,7 @@ This article introduced the integration process of Redpanda Console with AutoMQ,
 
 \[2\] Redpanda: https://redpanda.com/
 
-\[3\] Cluster Deployment of AutoMQ: https://www.automq.com/docs/automq/getting-started/cluster-deployment-on-linux
+\[3\] Cluster Deployment Mode for AutoMQ: https://www.automq.com/docs/automq/getting-started/deploy-multi-nodes-test-cluster-on-docker
 
 \[4\] Quick Start: https://github.com/redpanda-data/console?tab=readme-ov-file#quick-start
 

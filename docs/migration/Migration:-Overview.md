@@ -4,61 +4,22 @@
 
 
 
+![](https://image.automq.com/wiki/docs/migration/overview/1.png)
 
+
+
+# Migration
 
 AutoMQ is a next-generation Kafka release redesigned based on cloud-native concepts, and it is compatible with Apache Kafka®. This article will detail how to migrate from Apache Kafka® or other Kafka distributions to AutoMQ.
 
-## Migration Scenarios
-
-AutoMQ is compatible with Apache Kafka®, supporting seamless reassignment from other Kafka distributions provided by different vendors. The relevant information is listed below:
-
-<table>
-  
-<thead><tr>
-<th colspan="1" rowspan="1"><strong>Source Cluster</strong><br/></th>
-<th colspan="1" rowspan="1"><strong>Target Cluster</strong><br/></th>
-<th colspan="1" rowspan="1"><strong>Reassignment Support</strong><br/></th>
-</tr></thead>
-<tbody>
-
-<tr>
-<td colspan="1" rowspan="1">Apache Kafka<br/></td>
-<td colspan="1" rowspan="5">AutoMQ<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">AWS MSK<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">Confluent Platform<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">Alibaba Cloud Message Queue Kafka Edition<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-<tr>
-<td colspan="1" rowspan="1">Tencent Cloud CKafka Edition<br/></td>
-<td colspan="1" rowspan="1">Supported<br/></td>
-</tr>
-
-</tbody>
-
-</table>
-
-
-If the Kafka release you are currently using is not listed above, please contact the community for support and assistance.
-
-
-
 ## Migration Tool
 
-AutoMQ recommends using the MirrorMaker2 tool for cluster reassignment, supporting reassignment from Apache Kafka® or other Kafka distributions to AutoMQ.
+The AutoMQ open-source version recommends using the MirrorMaker2 tool for cluster reassignment, supporting transitions from Apache Kafka or other Kafka distributions to AutoMQ.
+
+
+AutoMQ Enterprise Edition provides a [Kafka Linking tool](https://www.automq.com/docs/automq-cloud/migrate-to-automq/overview#overview-of-kafka-linking), which supports Byte-to-Byte message synchronization (ensuring that message offsets remain completely consistent before and after synchronization) and enables zero-downtime reassignment. If your business scenario requires a smoother reassignment solution, you can reach out to the AutoMQ team via [this form](https://www.automq.com/contact) for assistance and best practices.
+
+
 
  MirrorMaker2 migration tool has the following capabilities:
 
@@ -70,7 +31,7 @@ AutoMQ recommends using the MirrorMaker2 tool for cluster reassignment, supporti
 
 The technical architecture of MirrorMaker2 is as follows:
 
-![](https://image.automq.com/wiki/docs/migration/overview/1.png)
+
 
 
 
@@ -113,7 +74,7 @@ If offset rollbacks occur when switching consumers, a small number of messages w
 
 After understanding the background of cluster reassignment, it is recommended to choose the corresponding solution based on the current cluster situation:
 
-- **Migrating from Apache Kafka to AutoMQ:** Refer to the reassignment plan and implement the reassignment step by step in batches. [Migrating from Apache Kafka to AutoMQ▸](https://www.automq.com/docs/automq/migration/migrating-from-apache-kafka-to-automq)
+- **Migrating from Apache Kafka to AutoMQ:** Follow the reassignment plan and execute the reassignment step by step in batches. [Migrating from Apache Kafka to AutoMQ▸](https://www.automq.com/docs/automq/migration/migrating-from-apache-kafka-to-automq)
 
 
 
