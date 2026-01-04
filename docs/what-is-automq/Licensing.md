@@ -12,24 +12,15 @@ The usage scenarios of AutoMQ can be categorized based on deployment forms as fo
 
 - **Purchasing the Business Edition:** By utilizing the Business Edition and services provided by the AutoMQ Team, you can receive technical support and operations services from the AutoMQ Team. The Business Edition comes in two forms:
 
-    - **AutoMQ Cloud** 
-    A fully managed cloud service version provided by the AutoMQ Team, particularly suitable for Public Cloud environments.
+    - **AutoMQ BYOC** 
+    A fully managed cloud service version provided by the AutoMQ Team, particularly suitable for Public Cloud environments. AutoMQ will be deployed into your own VPC.
 
-    - **AutoMQ Enterprise** 
-    A Business Edition software for Private Cloud, referred to as **AutoMQ Enterprise.**
+    - **AutoMQ Software** 
+    A Business Edition software for Private Cloud, referred to as **AutoMQ Software.**
 
 ## Community Edition
 
-The AutoMQ Community Edition is governed by the [AutoMQ BSL License](https://github.com/AutoMQ/automq/blob/main/LICENSE), and the source code for all related features can be viewed in the [GitHub project](https://github.com/AutoMQ/automq).
-
-
-**Note:** 
-
-Any user can freely access the code and artifacts of the AutoMQ Community Edition. It should be noted that providing commercial services such as message queues and stream storage to third parties requires a commercial license from AutoMQ Inc.
-
-Each Community Edition source code under the [BSL](https://github.com/AutoMQ/automq/blob/main/LICENSE) license automatically converts to the [Apache V2.0 License](https://www.apache.org/licenses/LICENSE-2.0) four years after release.
-
-The legal entity referred to as "The AutoMQ Team" or "AutoMQ Inc." is AutoMQ HK Limited.
+The AutoMQ Community Edition is governed by the [Apache License 2.0](https://github.com/AutoMQ/automq/blob/main/LICENSE)
 
 
 
@@ -50,7 +41,7 @@ The AutoMQ Business Edition is designed for enterprise-level needs, offering ful
 <td colspan="1" rowspan="1"><strong>Product Name</strong><br/></td>
 <td colspan="1" rowspan="1"><strong>AutoMQ</strong><br/></td>
 <td colspan="2" rowspan="1"><strong>AutoMQ Cloud</strong><br/></td>
-<td colspan="1" rowspan="1"><strong> AutoMQ Enterprise</strong><br/></td>
+<td colspan="1" rowspan="1"><strong> AutoMQ Software</strong><br/></td>
 </tr>
 
 <tr>
@@ -129,7 +120,7 @@ The AutoMQ Business Edition is designed for enterprise-level needs, offering ful
 
 - [2] Refers to deploying both the control plane and data plane of AutoMQ Cloud within the customer's main account VPC.
 
-- [3] Refers to deploying both the control plane and data plane of AutoMQ Enterprise within the customer's Private Cloud, with the customer responsible for operations and maintenance, while AutoMQ Inc. provides technical support and version upgrades.
+- [3] Refers to deploying both the control plane and data plane of AutoMQ Software within the customer's Private Cloud, with the customer responsible for operations and maintenance, while AutoMQ Inc. provides technical support and version upgrades.
 
 - [4] During the operation of AutoMQ Server, logs, metrics, and diagnostic data generated will be stored in a separate object storage bucket. The customer needs to grant cross-account authorization for this bucket to the main account of The AutoMQ Team. The AutoMQ SaaS platform will analyze the customer's cluster logs and metrics in real-time, ensuring the stable operation of the customer's cluster by AutoMQ's professional development team in the background.
 
