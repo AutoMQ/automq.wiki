@@ -9,6 +9,8 @@ AutoMQ is a cloud-native, stateless fork of Apache Kafka® that offloads storage
   📧&nbsp <a href="https://www.automq.com/contact?utm_source=github_wiki" target="_blank"><b>Contact Us</b></a>
 </p>
 
+> **📢 This Wiki provides a brief overview only.** For comprehensive documentation, tutorials, and the latest updates, please visit our **[Documentation Site](https://www.automq.com/docs/automq/what-is-automq/overview?utm_source=github_wiki)**. Have questions? Join our **[Slack Community](https://go.automq.com/slack)** to connect with the team and other users.
+
 ## Why AutoMQ
 
 - **10x Cost Effective** — Object storage as primary storage, no multi-replica overhead, zero cross-AZ traffic. [See cost comparison →](https://www.automq.com/docs/automq/benchmarks/cost-effective-automq-vs-apache-kafka?utm_source=github_wiki)
