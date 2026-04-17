@@ -2,12 +2,7 @@
 
 AutoMQ is a cloud-native, stateless fork of Apache Kafka® that offloads storage to S3 (or any S3-compatible storage like MinIO). It delivers **10x cost savings** and **scaling in seconds** while maintaining **100% Kafka compatibility**.
 
-<p>
-  📖&nbsp <a href="https://www.automq.com/docs/automq/what-is-automq/overview?utm_source=github_wiki" target="_blank"><b>Documentation</b></a>&nbsp&nbsp&nbsp
-  🔥&nbsp <a href="https://account.automq.cloud?utm_source=github&utm_medium=wiki&utm_campaign=playground" target="_blank"><b>Explore AutoMQ Playground</b></a>&nbsp&nbsp&nbsp
-  💬&nbsp <a href="https://go.automq.com/slack" target="_blank"><b>Slack Community</b></a>&nbsp&nbsp&nbsp
-  📧&nbsp <a href="https://www.automq.com/contact?utm_source=github_wiki" target="_blank"><b>Contact Us</b></a>
-</p>
+📖 [Documentation](https://www.automq.com/docs/automq/what-is-automq/overview?utm_source=github_wiki) · 🔥 [Explore AutoMQ Playground](https://account.automq.cloud?utm_source=github&utm_medium=wiki&utm_campaign=playground) · 💬 [Slack Community](https://go.automq.com/slack) · 📧 [Contact Us](https://www.automq.com/contact?utm_source=github_wiki)
 
 > **📢 This Wiki provides a brief overview only.** For comprehensive documentation, tutorials, and the latest updates, please visit our **[Documentation Site](https://www.automq.com/docs/automq/what-is-automq/overview?utm_source=github_wiki)**. Have questions? Join our **[Slack Community](https://go.automq.com/slack)** to connect with the team and other users.
 
